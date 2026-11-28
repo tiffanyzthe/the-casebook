@@ -1,0 +1,32 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.stamp {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1.5px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -4px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  line-height: 1.6;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--paper-sheet) 70%, transparent);
+}
+
+.red {
+  color: var(--accent-red);
+}
+.forest {
+  color: var(--accent-forest);
+}
+.ink {
+  color: var(--ink-charcoal);
+}
+.burgundy {
+  color: var(--accent-burgundy);
+}
+.brown {
+  color: var(--ink-brown);
+}

@@ -1,0 +1,100 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.clip {
+  position: relative;
+  padding: 12px 14px 12px;
+  background: var(--paper-sheet);
+  border: 1px solid var(--rule-light);
+  box-shadow: var(--shadow-lift);
+  text-align: left;
+  color: var(--ink-black);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--ink-charcoal);
+  margin-bottom: 6px;
+}
+
+.body {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-h-s);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.caption {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule-light);
+  font-style: italic;
+  font-size: var(--text-caption);
+  color: var(--ink-brown);
+}
+
+.compact .body {
+  font-size: 15px;
+}
+
+/* testimony: burgundy rule down the left, the claim in quote italics */
+.testimony {
+  border-left: 3px solid var(--accent-burgundy);
+}
+.testimony .label {
+  color: var(--accent-burgundy);
+}
+.testimony .body,
+.conjecture .body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--text-lead);
+}
+.testimony .caption,
+.conjecture .caption {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* conjecture: a dotted red edge, the reader's own hunch */
+.conjecture {
+  border: 1.5px dotted var(--accent-red);
+  background: color-mix(in srgb, var(--paper-sheet) 70%, var(--paper-aged));
+  box-shadow: none;
+}
+.conjecture .label {
+  color: var(--accent-red);
+}
+
+/* unfiled: dashed edge, still waiting to be sorted */
+.unfiled {
+  border: 1.5px dashed var(--ink-faint);
+  box-shadow: none;
+}
+.unfiled .label {
+  color: var(--ink-brown);
+}
+
+.selected {
+  border: 1.5px solid var(--ink-black);
+  box-shadow: var(--shadow-raised);
+}
+.testimony.selected {
+  border-left: 3px solid var(--accent-burgundy);
+}
+
+.pin {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  border: 1px solid var(--accent-burgundy);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}

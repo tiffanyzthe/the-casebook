@@ -1,0 +1,64 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.dialog {
+  max-width: calc(100vw - 64px);
+  max-height: calc(100vh - 64px);
+  padding: 0;
+  border: 1px solid var(--rule-light);
+  background: var(--paper-sheet);
+  color: var(--ink-black);
+  box-shadow: var(--shadow-pop);
+}
+
+.dialog::backdrop {
+  background: rgba(28, 26, 23, 0.32);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 66px);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 28px 14px;
+  border-bottom: 2px solid var(--accent-red);
+}
+
+.title {
+  font-size: var(--text-h-l);
+  font-weight: 900;
+  margin-right: auto;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  font-style: italic;
+  color: var(--ink-brown);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px;
+}
+
+.close:hover {
+  color: var(--accent-burgundy);
+}
+
+.body {
+  padding: 18px 28px 20px;
+  overflow: auto;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 14px 28px 22px;
+}

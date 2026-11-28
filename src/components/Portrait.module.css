@@ -1,0 +1,48 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.portrait {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 1.5px solid var(--ink-charcoal);
+  border-radius: 999px / 1000px;
+  background-color: var(--paper-aged);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(117, 101, 79, 0.18) 0 1px,
+    transparent 1px 5px
+  );
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.s {
+  width: 34px;
+  height: 42px;
+  font-size: 15px;
+}
+.m {
+  width: 46px;
+  height: 58px;
+  font-size: 21px;
+}
+.l {
+  width: 60px;
+  height: 74px;
+  font-size: 26px;
+}
+
+.ink {
+  color: var(--ink-charcoal);
+}
+.burgundy {
+  color: var(--accent-burgundy);
+}
+.forest {
+  color: var(--accent-forest);
+}
+.faint {
+  color: var(--ink-faint);
+}

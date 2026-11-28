@@ -1,0 +1,10 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.cap {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 0.82;
+  padding: 6px 8px 0 0;
+  color: var(--accent-burgundy);
+}

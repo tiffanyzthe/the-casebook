@@ -1,0 +1,203 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.mast {
+  padding: 28px 0 24px;
+  border-bottom: 2px solid var(--rule-strong);
+}
+.back {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+.h1 {
+  margin-top: 18px;
+  font-size: var(--text-masthead);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.sub {
+  font-style: italic;
+  color: var(--ink-brown);
+}
+.section {
+  padding: 30px 0;
+  border-bottom: 1px solid var(--rule-light);
+}
+.sectionTitle {
+  font-size: var(--text-h-l);
+  font-style: italic;
+  margin-bottom: 6px;
+}
+.note {
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-brown);
+  margin-bottom: 14px;
+}
+.faces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.faceName {
+  font-size: 30px;
+  font-weight: 700;
+}
+.weight {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+.textStyles {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 28px;
+}
+.textStyle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tokenName {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-brown);
+}
+.dropDemo {
+  margin-top: 22px;
+  max-width: 560px;
+  font-size: 16.5px;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+}
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.chip {
+  height: 54px;
+  border: 1px solid var(--rule-light);
+}
+.hex {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+}
+.icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 80px;
+}
+.textures {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.texture {
+  height: 96px;
+  padding: 10px;
+  font-style: italic;
+  font-size: 13.5px;
+  border: 1px solid var(--rule-light);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin: 14px 0;
+}
+.clips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 16px;
+}
+.clipPair {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.threads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin-bottom: 14px;
+}
+.thread {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-style: italic;
+}
+.threadLabel,
+.threadLabelSuspect {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-style: normal;
+  padding: 2px 6px;
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-lift);
+}
+.threadLabelSuspect {
+  background: var(--accent-red);
+  color: var(--ink-inverse);
+}
+.headDemo {
+  max-width: 1000px;
+}
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 32px;
+  align-items: start;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.popWrap {
+  position: relative;
+}
+.menuLabel {
+  font-style: italic;
+  text-decoration: underline;
+}
+.papers {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+.paper {
+  margin: 0;
+  padding: 22px 16px 12px;
+  border: 1px solid var(--rule-light);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 170px;
+}
+.paperCaption {
+  font-style: italic;
+  font-size: 13px;
+}

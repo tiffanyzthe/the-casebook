@@ -1,0 +1,87 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+
+.input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink-charcoal);
+  background: transparent;
+  padding: 5px 0 6px;
+  font-size: 16px;
+  border-radius: 0;
+}
+
+.input::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent-red);
+  box-shadow: 0 1.5px 0 var(--accent-red);
+}
+
+.l {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 22px;
+}
+
+.area {
+  min-height: 72px;
+  resize: vertical;
+  line-height: 1.5;
+  background-image: linear-gradient(
+    transparent calc(1.5em + 4px),
+    var(--rule-light) calc(1.5em + 4px),
+    var(--rule-light) calc(1.5em + 5px),
+    transparent calc(1.5em + 5px)
+  );
+  background-size: 100% 1.5em;
+  border-bottom: 1.5px solid var(--ink-charcoal);
+}
+
+.select {
+  appearance: none;
+  padding-right: 22px;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-charcoal) 50%),
+    linear-gradient(135deg, var(--ink-charcoal) 50%, transparent 50%);
+  background-position:
+    calc(100% - 9px) 55%,
+    calc(100% - 5px) 55%;
+  background-size:
+    4px 4px,
+    4px 4px;
+  background-repeat: no-repeat;
+}
+
+.invalid {
+  border-bottom-color: var(--accent-red);
+}
+
+.hint {
+  font-size: var(--text-caption);
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+.error {
+  font-size: var(--text-caption);
+  font-style: italic;
+  color: var(--accent-red);
+}

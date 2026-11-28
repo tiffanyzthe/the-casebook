@@ -1,0 +1,79 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid var(--ink-black);
+  background: none;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 120ms,
+    color 120ms;
+}
+
+.m {
+  min-height: 38px;
+  padding: 8px 18px;
+}
+
+.s {
+  min-height: 30px;
+  padding: 4px 12px;
+}
+
+.ink,
+.outline {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ink {
+  background: var(--ink-black);
+  color: var(--ink-inverse);
+}
+
+.ink:hover:not(:disabled) {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-burgundy);
+}
+
+.outline {
+  background: transparent;
+  color: var(--ink-black);
+}
+
+.outline:hover:not(:disabled) {
+  background: var(--tint-ink);
+}
+
+.link,
+.quiet {
+  border: 0;
+  padding: 2px 0;
+  min-height: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--text-body);
+  color: var(--ink-black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.quiet {
+  text-decoration: none;
+}
+
+.link:hover:not(:disabled),
+.quiet:hover:not(:disabled) {
+  color: var(--accent-burgundy);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+}

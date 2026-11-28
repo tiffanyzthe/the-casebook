@@ -1,0 +1,42 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.pop {
+  position: absolute;
+  z-index: 30;
+  width: 330px;
+  padding: 18px 20px 20px;
+  background: var(--paper-sheet);
+  border: 1px solid var(--ink-charcoal);
+  box-shadow: var(--shadow-pop);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.heading {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-burgundy);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: 0;
+  background: none;
+  padding: 2px;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+
+.close:hover {
+  color: var(--accent-burgundy);
+}
