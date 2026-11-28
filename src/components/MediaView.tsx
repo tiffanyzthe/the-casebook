@@ -27,14 +27,20 @@ export function MediaView({
       </p>
     )
   }
-  if (!url) return null
+  // Reserve the photo's space while it loads, so cards don't jump under the pointer.
+  if (!url)
+    return compact && kind === 'photo' ? <div style={{ height: 90 }} aria-hidden="true" /> : null
   if (kind === 'photo')
     return (
       <img
         src={url}
         alt={alt}
         className={className}
-        style={{ maxHeight: compact ? 90 : 260, objectFit: 'contain' }}
+        style={
+          compact
+            ? { height: 90, width: '100%', objectFit: 'contain' }
+            : { maxHeight: 260, objectFit: 'contain' }
+        }
       />
     )
   return (

@@ -22,12 +22,12 @@
 }
 .tray {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
-  gap: 18px;
+  gap: 14px 18px;
   margin-top: 16px;
   padding: 14px 16px;
   background: var(--paper-aged);
-  overflow-x: auto;
   min-height: 120px;
 }
 .trayLabel {

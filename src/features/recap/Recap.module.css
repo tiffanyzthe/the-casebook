@@ -1,0 +1,242 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: linear-gradient(
+    90deg,
+    transparent calc(50% - 14px),
+    rgba(117, 101, 79, 0.12) calc(50% - 1px),
+    var(--rule-light) 50%,
+    rgba(117, 101, 79, 0.12) calc(50% + 1px),
+    transparent calc(50% + 14px)
+  );
+}
+.left,
+.right {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 60px 26px;
+}
+.back {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+.kicker {
+  margin-top: 30px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-burgundy);
+}
+.title {
+  margin-top: 2px;
+  font-size: 54px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+.range {
+  margin-top: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--ink-charcoal);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+.uptoLabel {
+  margin-left: 6px;
+}
+.upto {
+  border: 0;
+  border-bottom: 1px solid var(--ink-charcoal);
+  background: transparent;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-black);
+  cursor: pointer;
+}
+.prose {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.lineup {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 10px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1.5px solid var(--ink-charcoal);
+  border-bottom: 1.5px solid var(--ink-charcoal);
+}
+.lineup li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-left: 1px solid var(--rule-light);
+}
+.lineup li:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.lineupN {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 34px;
+  color: var(--ink-faint);
+}
+.lineupFirst {
+  color: var(--accent-burgundy);
+}
+.lineupName {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.1;
+}
+.lineupTrait {
+  display: block;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-brown);
+}
+.questions {
+  margin-top: 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-red);
+}
+.qTitle {
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-bottom: 4px;
+}
+.q {
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.qNone {
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-brown);
+}
+.leftFoot,
+.rightFoot {
+  margin-top: auto;
+  padding-top: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.folio {
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+.chronoTitle {
+  margin-top: 4px;
+  padding-bottom: 8px;
+  border-bottom: 3px double var(--ink-charcoal);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--rule-light);
+}
+.entryCh {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1;
+  text-align: right;
+  padding-right: 8px;
+  color: var(--ink-faint);
+}
+.entryCat {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-forest);
+}
+.testimony .entryCat {
+  color: var(--accent-burgundy);
+}
+.conjecture .entryCat {
+  color: var(--accent-red);
+}
+.inbox .entryCat {
+  color: var(--ink-brown);
+}
+.entryBody {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.testimony .entryBody,
+.conjecture .entryBody {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: italic;
+}
+.conjecture .entryBody {
+  color: var(--accent-red);
+}
+.entryWho {
+  display: block;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-brown);
+}
+.group {
+  margin-top: 14px;
+}
+.groupH {
+  font-size: 18px;
+  font-style: italic;
+  padding-bottom: 2px;
+}
+.continue {
+  padding: 10px 18px;
+  border: 0;
+  background: var(--ink-black);
+  color: var(--ink-inverse);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.continue:hover {
+  background: var(--accent-burgundy);
+}

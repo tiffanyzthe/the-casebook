@@ -10,16 +10,20 @@ export function EmptyState({
   action,
   className,
   compact,
+  heading = 'p',
 }: {
   title: ReactNode
   children?: ReactNode
   action?: ReactNode
   className?: string
   compact?: boolean
+  /** Use 'h1' when the empty state is the whole page. */
+  heading?: 'p' | 'h1' | 'h2'
 }) {
+  const Title = heading
   return (
     <div className={cx(s.empty, compact && s.compact, className)}>
-      <p className={s.title}>{title}</p>
+      <Title className={s.title}>{title}</Title>
       {children && <p className={s.body}>{children}</p>}
       {action && <div className={s.action}>{action}</div>}
     </div>

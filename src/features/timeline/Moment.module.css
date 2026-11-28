@@ -1,0 +1,258 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.page {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 300px;
+  gap: 0;
+  margin-top: 20px;
+  min-height: calc(100vh - 170px);
+}
+.times {
+  padding-right: 22px;
+  border-right: 1px solid var(--rule-light);
+}
+.back {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+.big {
+  margin-top: 22px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--ink-charcoal);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--accent-red);
+}
+.ampm {
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  margin-left: 6px;
+  letter-spacing: 0.06em;
+}
+.list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.step {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 2px 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule-light);
+  background: none;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-align: left;
+}
+.step:hover {
+  color: var(--accent-burgundy);
+}
+.stepOn {
+  color: var(--accent-red);
+  border-left: 3px solid var(--accent-red);
+  padding-left: 8px;
+}
+.dagger {
+  color: var(--accent-red);
+}
+.footnote {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--ink-brown);
+}
+.main {
+  padding: 0 26px;
+  border-right: 1px solid var(--rule-light);
+}
+.title {
+  font-size: 36px;
+  font-weight: 900;
+  padding-bottom: 12px;
+  border-bottom: 3px double var(--ink-charcoal);
+}
+.grid {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--rule-light);
+}
+.grid li {
+  border-bottom: 1px solid var(--rule-light);
+}
+.grid li:nth-child(odd) {
+  border-right: 1px solid var(--rule-light);
+}
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 14px 12px 14px 14px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  text-align: left;
+}
+.entry:hover {
+  background: var(--tint-ink);
+}
+.entryOn {
+  border-left-color: var(--accent-red);
+}
+.place {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 20px;
+}
+.shown .place {
+  color: var(--accent-forest);
+}
+.claimed .place {
+  color: var(--accent-burgundy);
+}
+.who {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+}
+.meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-brown);
+}
+.key {
+  margin-top: 10px;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-brown);
+}
+.key span {
+  margin-left: 14px;
+}
+.detail {
+  margin-left: 22px;
+  padding: 22px 20px;
+  background: var(--paper-aged);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.detailTitle {
+  padding-top: 10px;
+  border-top: 1px solid var(--ink-charcoal);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.said {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.change {
+  font-style: italic;
+  font-size: 13.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ruled {
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-red);
+  font-size: 15px;
+}
+.block {
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-light);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.blockH {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-brown);
+}
+.link {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--accent-burgundy);
+}
+.link:hover {
+  text-decoration: underline;
+}
+.obs {
+  font-style: italic;
+  color: var(--accent-red);
+  font-size: 15px;
+}
+.none {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+.addForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.obsInput {
+  border: 0;
+  border-bottom: 1.5px solid var(--ink-charcoal);
+  background: transparent;
+  font-style: italic;
+  resize: vertical;
+}
+.addActions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.use {
+  margin-top: auto;
+  padding-top: 16px;
+}
+.useBtn {
+  display: block;
+  padding: 10px 16px;
+  background: var(--ink-black);
+  color: var(--ink-inverse);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.use :global(button[aria-haspopup]) {
+  width: 100%;
+}
+.use > div {
+  display: block;
+}

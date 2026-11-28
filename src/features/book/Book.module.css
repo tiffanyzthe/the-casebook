@@ -1,0 +1,394 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 250px;
+  margin-top: 20px;
+}
+.left {
+  padding-right: 22px;
+  border-right: 1px solid var(--rule-light);
+}
+.chapterSelect {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0 14px 0 0;
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-burgundy);
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--accent-burgundy) 50%),
+    linear-gradient(135deg, var(--accent-burgundy) 50%, transparent 50%);
+  background-position:
+    calc(100% - 6px) 55%,
+    calc(100% - 2px) 55%;
+  background-size:
+    4px 4px,
+    4px 4px;
+  background-repeat: no-repeat;
+}
+.chapterTitle {
+  margin-top: 8px;
+  font-size: 26px;
+  line-height: 1.15;
+}
+.pageOf {
+  margin-top: 6px;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-brown);
+}
+.progress {
+  margin-top: 8px;
+  height: 3px;
+  background: var(--rule-light);
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink-black);
+}
+.leftH,
+.rightH {
+  margin-top: 22px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule-light);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.legend {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.swatch {
+  display: inline-block;
+  width: 22px;
+  height: 13px;
+}
+.fact {
+  background: var(--mark-fact);
+}
+.testimony {
+  background: var(--mark-testimony);
+}
+.hunch {
+  background: var(--mark-hunch);
+}
+.linked {
+  margin: 8px 0 6px;
+  font-size: 13.5px;
+  color: var(--ink-charcoal);
+}
+.center {
+  padding: 0 24px;
+}
+.sheet {
+  position: relative;
+  padding: 26px 44px 18px;
+  background: var(--paper-sheet);
+  border: 1px solid var(--rule-light);
+  box-shadow: var(--shadow-lift);
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+}
+.runningHead {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-light);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-brown);
+}
+.text {
+  position: relative;
+  margin-top: 16px;
+  font-size: 17.5px;
+  line-height: 1.75;
+  flex: 1;
+}
+.text p {
+  text-indent: 1.4em;
+}
+.text p:first-child {
+  text-indent: 0;
+}
+.mark {
+  color: inherit;
+  padding: 2px 0;
+  cursor: pointer;
+}
+.mark.fact {
+  background: var(--mark-fact);
+}
+.mark.testimony {
+  background: var(--mark-testimony);
+}
+.mark.hunch {
+  background: var(--mark-hunch);
+}
+.mark[data-n]::after {
+  content: attr(data-n);
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: super;
+  color: var(--accent-burgundy);
+  margin-left: 1px;
+}
+.markOn {
+  outline: 1.5px solid var(--ink-black);
+}
+.toolbar,
+.hlBar {
+  position: absolute;
+  z-index: 10;
+  width: 360px;
+}
+.hlBar {
+  position: sticky;
+  bottom: 8px;
+  width: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-top: 14px;
+  padding: 4px;
+  background: var(--ink-black);
+}
+.hlKind,
+.hlNote {
+  padding: 0 10px;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-inverse);
+}
+.toolRow {
+  display: flex;
+  background: var(--ink-black);
+  box-shadow: var(--shadow-pop);
+}
+.tool {
+  border: 0;
+  border-right: 1px solid rgba(246, 240, 226, 0.2);
+  background: transparent;
+  color: var(--ink-inverse);
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tool:hover,
+.toolOn {
+  background: rgba(246, 240, 226, 0.16);
+}
+.toolClip {
+  background: var(--accent-burgundy);
+  border-right: 0;
+  margin-left: auto;
+}
+.toolClip:hover {
+  background: var(--accent-red);
+}
+.clipMenu,
+.noteForm {
+  margin-top: 4px;
+  padding: 10px 12px;
+  background: var(--paper-sheet);
+  border: 1px solid var(--ink-charcoal);
+  box-shadow: var(--shadow-pop);
+}
+.clipMenu {
+  margin-left: auto;
+  width: 220px;
+}
+.clipItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 15px;
+  text-indent: 0;
+}
+.clipItem:hover {
+  background: var(--paper-aged);
+}
+.clipMeta {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule-light);
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--ink-brown);
+  text-indent: 0 !important;
+}
+.noteForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.noteForm textarea {
+  border: 0;
+  border-bottom: 1.5px solid var(--ink-charcoal);
+  background: transparent;
+  font-style: italic;
+  font-size: 15px;
+  resize: vertical;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.done {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--accent-forest);
+}
+.pageFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-light);
+}
+.turn {
+  border: 0;
+  background: none;
+  font-style: italic;
+  font-size: 15px;
+  padding: 4px;
+}
+.turn:hover:not(:disabled) {
+  color: var(--accent-burgundy);
+}
+.turn:disabled {
+  opacity: 0.3;
+}
+.instr {
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-brown);
+}
+.right {
+  padding-left: 22px;
+  border-left: 1px solid var(--rule-light);
+}
+.right .rightH:first-child {
+  margin-top: 0;
+}
+.notes {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.noteBtn {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+.noteN {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--accent-burgundy);
+}
+.noteKind {
+  display: block;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.noteText {
+  display: block;
+  font-style: italic;
+  font-size: 14.5px;
+  color: var(--ink-charcoal);
+}
+.noteBtn:hover .noteText {
+  text-decoration: underline;
+}
+.clipped {
+  list-style: none;
+  margin: 10px 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.muted {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+.loading {
+  margin-top: 60px;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-brown);
+}
+.emptyWrap {
+  max-width: 620px;
+  margin: 60px auto;
+}
+.sourceForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fileRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 22px;
+}
+.error {
+  font-style: italic;
+  color: var(--accent-red);
+}
+.sourceFoot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  align-items: center;
+}

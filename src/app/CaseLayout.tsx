@@ -66,6 +66,7 @@ export function CaseLayout() {
       <Page>
         <div style={{ paddingTop: 80 }}>
           <EmptyState
+            heading="h1"
             title="This case isn't in your casebook"
             action={<ButtonLink to="/">Return to the front page</ButtonLink>}
           >

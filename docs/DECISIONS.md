@@ -35,7 +35,7 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 - **Lineup history** is snapshotted for the current chapter whenever the reader reorders it, and when they move to a chapter that has no snapshot yet.
 - **"Leaves unexplained"** is deterministic. It lists clues filed as fact or testimony, up to the reader's chapter, that another theory cites or that involve this theory's suspect, and that this theory doesn't cite. This reproduces what frame 10 shows.
 - **"Does not agree with"** (frame 09) lists accounts that put the same person in a different place at an overlapping time. It's never labelled a contradiction (R7).
-- **Styles seed:** the reader is at Chapter 6 of 13 with 35 clues from chapters 1–6. Notes were checked against the text, and a unit test fails if any clue contains quotation marks. Times are minutes from midnight on 17 July, and the "crime window" is the reader's own estimate (8 p.m. to 4 a.m.).
+- **Styles seed:** the reader is at Chapter 6 of 13 with 35 clues from chapters 1–6. Notes were checked against the text, and a unit test fails if any clue contains quotation marks. Times are minutes from midnight on 17 July, and the "crime window" is the reader's own estimate (8:45 p.m., when Emily went up to bed, to 4 a.m.).
 - **Hound seed:** Chapter 4 of 15, with no timed clues, so its timeline shows the designed empty state.
 - **Club members** (Priya, Ben, Sofía) are invented first names, not real people.
 
@@ -82,3 +82,45 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 - **"Use this paper for every case"** applies the current paper, pattern and thread colour to every case and makes them the default for new ones. Unticking it clears the default.
 - **React Flow's attribution badge is hidden** (`proOptions.hideAttribution`), which is allowed for non-commercial projects. React Flow is credited in the README instead.
 - **Pan and zoom:** scroll to zoom and drag the empty board to pan (React Flow defaults). No zoom buttons were added, because the frame has none.
+
+## Cast, Timeline, Theories, Recap, The Book, Club
+- **Cast stamps:** "Suspect no. N" follows the lineup rank. Witnesses get a forest "Witness" stamp and victims an ink "Victim" stamp. Others get none. The top suspect's card carries the red left rule (frame 07). "Key figures" means victims plus anyone marked "key figure".
+- **"Open →" on a person** (no frame) opens a panel with their relationships in words, in both directions, plus notes and every linked clue (said by them or naming them), each of which opens the clue editor. Edit and "Pin to the board" are there too.
+- **Timeline rows** are people. A clue naming several people appears on each of their rows, and clues naming nobody sit on a "Not tied to anyone" row. A span's label is its place plus "— per <speaker>" for claims. A single moment shows a short description instead.
+- **Timeline line styles:** a reader's own hunch with a time is drawn dotted red, a third style beside frame 08's "shown by the story" (solid) and "someone's claim" (dashed), so all three categories differ by line, not colour alone.
+- **Overlapping accounts** (two places for the same person at the same time) are hatched with the caption "two accounts overlap", never "contradiction" (R7). The crime window is shaded with the reader's own label.
+- **Timeline range:** a menu of 4-hour windows plus "2 PM – 6 AM". The rename link edits the title in place.
+- **The time marker** can be dragged, clicked on the axis, or moved with the arrow keys. Pressing it opens "What is known at this moment?" (frame 09), and a one-line hint under the chart says so.
+- **Dragging an unplaced clue onto the timeline** sets its time (snapped to 15 minutes) and adds the row's person. The clue editor is the keyboard alternative.
+- **Moment view (frame 09):**
+  - "change status" switches between Verified and Unverified.
+  - "Use in a theory →" lists your theories and adds the clue as supporting evidence. With no theories it offers "Start a theory".
+  - The panel title is the clue's own text, because clues have no separate title.
+- **Theories:**
+  - Each theory column shows the first four clues it accounts for and four it leaves unexplained, with "and N more".
+  - "Revise the case" opens an editor whose second tab, "Make your case", assembles the argument, motive, means and opportunity with their cited clues, plus everything still unexplained (R8).
+  - Up/down buttons next to each suspect are the keyboard alternative to dragging.
+  - "Answer in the margin" saves your answer under that suspect and chapter.
+  - "Share with the club" only appears for a case that has a club.
+- **"+ Draft a new hypothesis"** asks which suspect it's about. A case with no suspects offers "+ Mark a suspect first", linking to Cast.
+- **Recap:**
+  - It sits outside the case shell, as frame 03 shows no running head.
+  - The as-of chapter is a select in the "Chapters I–N" line and defaults to where you are.
+  - The prose uses a fixed template over spoiler-safe clues only.
+  - "Open questions" are your hunches that contain a question, shown whole.
+  - Grouping by Character / Time / Place changes the right-hand page.
+  - "Continue to Chapter N" opens The Book there. Page numbers at the foot are decorative.
+- **The Book:**
+  - Pages are about 1,800 characters of the chapter, numbered through the whole book.
+  - The chapter name at the top is a menu for jumping chapters.
+  - Reading past your current chapter asks first, because it moves your place (and so the spoiler line) forward.
+  - "Highlight" makes a hunch-coloured mark. "Add a note" puts a numbered note in the margin.
+  - "Clip as evidence" files the selected passage as a clue with the chapter and page, guessing "said by" from the first cast name in the paragraph (editable later).
+  - Clicking a mark lets you change its kind or remove it.
+  - "Open them on the board" pins the chapter's clips to the board.
+  - Selections spanning paragraphs are clipped to the first paragraph.
+  - Keyboard users can still capture from the book via Quick Capture, because a browser can't select text in a non-editable page from the keyboard.
+- **Club page (no frame):**
+  - It shows you and each member, how far they've read, and their shared lineup (locked, with an explanation, until your chapter reaches theirs).
+  - "Meeting mode" lines up the unlocked lineups side by side. It also lists questions and unchecked accounts from your notes, only up to the lowest chapter anyone present has reached, through the same spoiler gate as the recap.
+- **Screens load on demand** (code-split routes), so the front page doesn't wait for the board library.

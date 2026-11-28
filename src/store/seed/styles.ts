@@ -32,9 +32,9 @@ export const stylesCase: Case = {
   totalChapters: 13,
   currentChapter: 6,
   crimeWindow: {
-    start: 1200,
+    start: 1245,
     end: 1680,
-    label: 'when the poison could have been given, my estimate from Ch. VI',
+    label: 'when the poison was likely taken, my estimate from Ch. VI',
   },
   boardBackground: 'parchment',
   boardPattern: 'plain',

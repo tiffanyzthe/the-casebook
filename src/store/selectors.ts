@@ -72,9 +72,10 @@ export interface TimelineItem {
   certainty: TimelineCertainty
 }
 
+/** Builds new objects each call: use with useMemo over `evidence`, not with useShallow. */
 export const selectTimelineItems =
   (caseId: string) =>
-  (s: CaseData): TimelineItem[] => {
+  (s: Pick<CaseData, 'evidence'>): TimelineItem[] => {
     const items: TimelineItem[] = []
     for (const e of Object.values(s.evidence)) {
       if (e.caseId !== caseId || !e.time) continue
@@ -176,7 +177,7 @@ export const selectCitedEvidence =
   }
 
 /** Lineup dots: filled when any theory about this suspect cites evidence in that slot. */
-export function mmoStatus(s: CaseData, caseId: string, suspectId: string) {
+export function mmoStatus(s: Pick<CaseData, 'theories'>, caseId: string, suspectId: string) {
   const ts = Object.values(s.theories).filter(
     (t) => t.caseId === caseId && t.suspectId === suspectId,
   )

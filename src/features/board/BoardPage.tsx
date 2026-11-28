@@ -494,7 +494,11 @@ function Tray({ c }: { c: Case }) {
           </div>
         ))}
         {clips.length === 0 && people.length === 0 && (
-          <p className={s.trayEmpty}>Everything is on the board.</p>
+          <p className={s.trayEmpty}>
+            {nodes.length
+              ? 'Everything is on the board.'
+              : 'Nothing in the in-tray yet. Capture a clue or enter a person to start.'}
+          </p>
         )}
       </div>
       <Button variant="link" onClick={() => ui.openCapture({ tab: 'text' })}>
