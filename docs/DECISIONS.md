@@ -65,3 +65,20 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 - **Photos:** file picker or drag and drop, with a preview. Non-images are refused with a message. Photos over 3 MB are scaled to 2000px JPEG before saving so the app stays fast.
 - **Clue editor** (no frame): a modal in the Quick Capture style, opened from any clipping, for every field on a clue plus observations and delete (with a confirmation that names what else it removes).
 - **Character editor** (no frame): the same style. The trait is the headline field, then name, role, first chapter, notes, and relationships in the reader's own words.
+
+## Sort and Board
+- **Sorting from the keyboard:** a clipping takes focus. Enter opens it (file it from the "Filed as" choice in the editor) and Space picks it up to drag with the arrow keys. No extra buttons were added to the cards.
+- **Sort order** (Chapter / Person / Newest) applies to the in-tray and to every column. Columns have no hand-ordering, because the frame shows none.
+- **The board's in-tray** lists every clue and every person not yet pinned, in any category (frame 04 shows a filed testimony there). Order: newest first, oldest first, or by chapter.
+- **The dashed slot at the top of the board's in-tray** (empty in frame 04) is where you drop a card to take it off the board. It says so in small italic. The Delete key also removes a selected card from the board. The clue itself is never deleted from the board.
+- **Pin to the board / Take it off the board** in the clue and person editors is the keyboard alternative to dragging. The card goes to a clear spot.
+- **Drawing a thread:**
+  - In Move mode, hovering a card shows its ○ handle with "Drag from here to connect".
+  - In Draw thread mode, the whole card starts a thread and cards don't move.
+  - While a thread is being drawn, letting go anywhere on another card connects it, with the 04a tooltip.
+- **New-thread verbs** are suggested by the kinds of cards being joined (person→clue: found, hid, wrote, mentioned, lied about; person→person: argued with, married to, vouches for, accuses, was seen with; and so on). The source defaults to the current chapter.
+- **A suspected thread with no label** shows "?" (like "WROTE?" in frame 04). Thread labels sit above cards so they can always be clicked.
+- **Arrange (Person / Chapter / Type)** sorts the cards into columns by that key and saves the positions. Underlining shows the last arrangement used. Dragging cards afterwards is still free.
+- **"Use this paper for every case"** applies the current paper, pattern and thread colour to every case and makes them the default for new ones. Unticking it clears the default.
+- **React Flow's attribution badge is hidden** (`proOptions.hideAttribution`), which is allowed for non-commercial projects. React Flow is credited in the README instead.
+- **Pan and zoom:** scroll to zoom and drag the empty board to pan (React Flow defaults). No zoom buttons were added, because the frame has none.

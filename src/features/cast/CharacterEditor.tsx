@@ -11,6 +11,7 @@ import { toRoman } from '../../lib/roman'
 import { useCaseCharacters } from '../../store/hooks'
 import { useStore } from '../../store/store'
 import type { Character, Relationship, Role } from '../../store/types'
+import { PinToggle } from '../board/PinToggle'
 import s from '../capture/ClueEditor.module.css'
 
 export const NEW_CHARACTER = 'new'
@@ -221,6 +222,7 @@ function CharacterForm({
             Remove from the cast
           </Button>
         )}
+        {existing && <PinToggle caseId={caseId} refTo={{ type: 'character', id: existing.id }} />}
         <Button variant="quiet" onClick={onClose}>
           Cancel
         </Button>

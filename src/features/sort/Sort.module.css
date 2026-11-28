@@ -1,0 +1,159 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.page {
+  padding-top: 18px;
+}
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.title {
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.sub {
+  margin-top: 6px;
+  max-width: 470px;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-brown);
+}
+.tray {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--paper-aged);
+  overflow-x: auto;
+  min-height: 120px;
+}
+.trayLabel {
+  flex: none;
+  width: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.trayCaps {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.trayCount {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 22px;
+}
+.slot {
+  flex: none;
+  width: 240px;
+  border: 1.5px dashed var(--ink-faint);
+}
+.trayEmpty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  font-style: italic;
+  color: var(--ink-brown);
+}
+.tray .card {
+  flex: none;
+  width: 240px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 26px;
+}
+.col {
+  padding: 0 20px 40px;
+  border-left: 1px solid var(--rule-light);
+  min-height: 360px;
+}
+.col:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.col:last-child {
+  padding-right: 0;
+}
+.colHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink-charcoal);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 28px;
+}
+.numeral {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.fact .numeral {
+  color: var(--accent-forest);
+}
+.testimony .numeral {
+  color: var(--accent-burgundy);
+}
+.conjecture .numeral {
+  color: var(--accent-red);
+}
+.count {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--ink-faint);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+.card {
+  cursor: grab;
+  border-radius: 0;
+}
+.card:focus-visible {
+  outline: var(--focus);
+  outline-offset: 3px;
+}
+.card:hover > div {
+  border-color: var(--ink-charcoal);
+}
+.dragging {
+  opacity: 0.35;
+}
+.overlay {
+  width: 300px;
+  cursor: grabbing;
+}
+.dropHint {
+  display: none;
+  height: 76px;
+  border: 1.5px dashed var(--accent-red);
+  background-color: var(--tint-red);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(163, 57, 43, 0.12) 0 1px,
+    transparent 1px 7px
+  );
+}
+.droppable.over .dropHint {
+  display: block;
+}
+.tray.over {
+  outline: 1.5px dashed var(--accent-red);
+  outline-offset: -4px;
+}

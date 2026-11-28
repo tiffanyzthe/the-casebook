@@ -511,14 +511,14 @@ const n = (
 })
 
 export const stylesNodes: BoardNode[] = [
-  n('s-n-alfred', 'character', 's-alfred', 300, 230),
-  n('s-n-emily', 'character', 's-emily', 640, 30),
-  n('s-n-evelyn', 'character', 's-evelyn', 20, 40),
-  n('s-n-bauerstein', 'character', 's-bauerstein', 40, 430),
-  n('s-n-e12', 'evidence', 's-e12', 640, 210),
-  n('s-n-e35', 'evidence', 's-e35', 600, 400),
-  n('s-n-e26', 'evidence', 's-e26', 950, 120),
-  n('s-n-e19', 'evidence', 's-e19', 330, 20),
+  n('s-n-alfred', 'character', 's-alfred', 330, 250),
+  n('s-n-emily', 'character', 's-emily', 640, 0),
+  n('s-n-evelyn', 'character', 's-evelyn', 300, 500),
+  n('s-n-bauerstein', 'character', 's-bauerstein', 0, 420),
+  n('s-n-e12', 'evidence', 's-e12', 690, 210),
+  n('s-n-e35', 'evidence', 's-e35', 660, 420),
+  n('s-n-e26', 'evidence', 's-e26', 980, 100),
+  n('s-n-e19', 'evidence', 's-e19', 300, 10),
 ]
 
 const k = (

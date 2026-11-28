@@ -1,7 +1,7 @@
 // AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
 // The seeded "photo" (a sketch of the first-floor plan from the start of Ch. III) is generated
 // here and written to IndexedDB, so the demo works offline and after a reset.
-import { getMedia, putMedia } from '../../lib/media'
+import { getMedia, mediaWriting, putMedia } from '../../lib/media'
 import { PLAN_MEDIA_ID } from './styles'
 
 const PLAN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
@@ -23,7 +23,13 @@ const PLAN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="42
 <text x="40" y="395" font-family="Georgia, serif" font-size="13" fill="#75654f">Doors between the rooms were bolted on the night.</text>
 </svg>`
 
-export async function ensureSeedMedia(): Promise<void> {
+export function ensureSeedMedia(): Promise<void> {
+  const p = writeSeedMedia()
+  mediaWriting(p)
+  return p
+}
+
+async function writeSeedMedia(): Promise<void> {
   try {
     const existing = await getMedia(PLAN_MEDIA_ID)
     if (existing) return

@@ -8,7 +8,15 @@ export async function putMedia(blob: Blob, id: string = newId('media')): Promise
   return id
 }
 
+let pending: Promise<unknown> = Promise.resolve()
+
+/** Reads wait for this (the demo media being written on first load). */
+export function mediaWriting(p: Promise<unknown>): void {
+  pending = p.catch(() => undefined)
+}
+
 export async function getMedia(id: string): Promise<Blob | undefined> {
+  await pending
   try {
     return await get<Blob>(id)
   } catch {

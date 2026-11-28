@@ -30,3 +30,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   testimony: 'Testimony',
   conjecture: 'Conjecture',
 }
+
+export function chapterShort(label: 'Chapter' | 'Episode' | undefined): string {
+  return label === 'Episode' ? 'Ep.' : 'Ch.'
+}

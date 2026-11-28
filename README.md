@@ -53,3 +53,4 @@ This app's code was written with **Claude Code** (Anthropic's Claude), directed 
 - Demo clues are short reader's notes written in our own words. They don't quote the books.
 - Typefaces (SIL Open Font License, self-hosted through Fontsource): Playfair Display, Newsreader, Courier Prime.
 - Icons: [Lucide](https://lucide.dev) (ISC licence).
+- Evidence board built with [React Flow](https://reactflow.dev) (MIT); drag and drop with [dnd kit](https://dndkit.com) (MIT).

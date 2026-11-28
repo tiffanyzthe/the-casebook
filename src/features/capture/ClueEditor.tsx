@@ -15,6 +15,7 @@ import { formatTime, timeSteps } from '../../lib/time'
 import { useCaseCharacters } from '../../store/hooks'
 import { useStore } from '../../store/store'
 import type { Category, Evidence, Verification } from '../../store/types'
+import { PinToggle } from '../board/PinToggle'
 import s from './ClueEditor.module.css'
 
 export function ClueEditor({
@@ -265,6 +266,7 @@ function ClueForm({ e, onClose }: { e: Evidence; onClose: () => void }) {
         <Button variant="link" className={s.delete} onClick={() => setConfirm(true)}>
           Delete this clipping
         </Button>
+        <PinToggle caseId={e.caseId} refTo={{ type: 'evidence', id: e.id }} />
         <Button variant="quiet" onClick={onClose}>
           Cancel
         </Button>
