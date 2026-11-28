@@ -18,3 +18,19 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 ## Visual system
 - **Three typefaces, taken from the Figma "Editorial system" frame (94:1418):** Playfair Display (headlines), Newsreader (body, italics, small caps), Courier Prime (stamps and labels).
 - **Icons:** the frames use almost no icons (close ×, arrows, a search glyph, a drag grip). These come from `lucide-react`, sized and stroked to sit with the type.
+
+## Data and demo content
+- **Book texts** are bundled as chapter JSON in `public/books/`, generated from the Project Gutenberg plain-text files by `scripts/prepare-book.mjs`. The main Gutenberg site was down for maintenance on 2026-11-28, so the files came from the official pglaf.org mirror (same files). Underscore italics are dropped so highlight offsets line up with the text on screen.
+- **Additive fields** beyond the CLAUDE.md data model, all defaulted in `src/store/normalize.ts` (persist version 1):
+  - Case: medium, mystery type, timeline title and range, board pattern, thread colour, book source, reading position.
+  - Evidence: verification (frame 09's "Unverified" stamp), observations (frame 09), page, and a free-text source note for speakers who aren't in the cast (e.g. the chemist's assistant).
+  - Connection: source, "what the story says", "my interpretation" (frames 04b/04c).
+  - Lineup: margin notes for the devil's advocate answers.
+  - New tables: highlights (frame 11), clubs (pre-loaded members), and settings.
+- **The lineup follows the cast.** Anyone marked a suspect joins the lineup at the bottom. Changing their role removes them.
+- **Lineup history** is snapshotted for the current chapter whenever the reader reorders it, and when they move to a chapter that has no snapshot yet.
+- **"Leaves unexplained"** is deterministic. It lists clues filed as fact or testimony, up to the reader's chapter, that another theory cites or that involve this theory's suspect, and that this theory doesn't cite. This reproduces what frame 10 shows.
+- **"Does not agree with"** (frame 09) lists accounts that put the same person in a different place at an overlapping time. It's never labelled a contradiction (R7).
+- **Styles seed:** the reader is at Chapter 6 of 13 with 35 clues from chapters 1–6. Notes were checked against the text, and a unit test fails if any clue contains quotation marks. Times are minutes from midnight on 17 July, and the "crime window" is the reader's own estimate (8 p.m. to 4 a.m.).
+- **Hound seed:** Chapter 4 of 15, with no timed clues, so its timeline shows the designed empty state.
+- **Club members** (Priya, Ben, Sofía) are invented first names, not real people.

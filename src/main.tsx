@@ -2,9 +2,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './app/App'
+import { ensureSeedMedia } from './store/seed/media'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Root element missing')
+
+void ensureSeedMedia()
 
 createRoot(root).render(
   <StrictMode>
