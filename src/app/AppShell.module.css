@@ -1,0 +1,36 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.chapter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--ink-charcoal);
+}
+
+.chapterLabel,
+.chapterOf {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+
+.chapterSelect {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0 14px 0 0;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-charcoal) 50%),
+    linear-gradient(135deg, var(--ink-charcoal) 50%, transparent 50%);
+  background-position:
+    calc(100% - 6px) 55%,
+    calc(100% - 2px) 55%;
+  background-size:
+    4px 4px,
+    4px 4px;
+  background-repeat: no-repeat;
+}

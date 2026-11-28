@@ -1,0 +1,321 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.dateline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0 8px;
+  border-bottom: 1px solid var(--ink-charcoal);
+}
+.date {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+.dateRight {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.count {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-brown);
+}
+.settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+}
+.settings:hover {
+  color: var(--accent-burgundy);
+}
+.mast {
+  text-align: center;
+  padding: 18px 0 12px;
+  border-bottom: 3px solid var(--rule-strong);
+  position: relative;
+}
+.mast::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 1px;
+  background: var(--rule-strong);
+}
+.title {
+  font-size: 76px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.motto {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-brown);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 14px;
+  padding: 6px 0 10px;
+  border-bottom: 1px solid var(--rule-light);
+}
+.barRight {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--ink-charcoal);
+}
+.searchInput {
+  border: 0;
+  background: transparent;
+  width: 240px;
+  padding: 4px 0;
+  font-style: italic;
+}
+.searchInput:focus-visible {
+  outline: none;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 0.78fr);
+  gap: 0;
+  margin-top: 22px;
+}
+.lead {
+  padding-right: 30px;
+  border-right: 1px solid var(--rule-light);
+}
+.others {
+  padding: 0 28px;
+  border-right: 1px solid var(--rule-light);
+}
+.side {
+  padding-left: 26px;
+}
+.kicker {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-burgundy);
+}
+.leadTitle {
+  margin-top: 10px;
+  font-size: 60px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+.leadTitle a,
+.otherTitle a {
+  text-decoration: none;
+}
+.leadTitle a:hover,
+.otherTitle a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.standfirst {
+  margin-top: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule-light);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 23px;
+  line-height: 1.25;
+}
+.body {
+  margin-top: 16px;
+  columns: 2;
+  column-gap: 30px;
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+.body p + p {
+  margin-top: 0;
+}
+.progress {
+  margin-top: 22px;
+}
+.ticks {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 16px;
+  border-bottom: 1px solid var(--ink-charcoal);
+}
+.tick {
+  width: 1px;
+  height: 8px;
+  background: var(--ink-faint);
+}
+.tickRead {
+  width: 1.5px;
+  height: 15px;
+  background: var(--ink-black);
+}
+.progressLabel {
+  display: block;
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule-light);
+}
+.stats {
+  margin-top: 14px;
+}
+.colLabel,
+.colHead {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-brown);
+}
+.colHead {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink-charcoal);
+  margin-bottom: 4px;
+}
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 10px 0 0;
+}
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.statNum {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 38px;
+  line-height: 1;
+}
+.statLabel {
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-brown);
+}
+.other {
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--rule-light);
+}
+.otherKicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-brown);
+}
+.otherTitle {
+  margin-top: 6px;
+  font-size: 25px;
+}
+.otherBody {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.resume {
+  display: inline-block;
+  margin-top: 8px;
+  font-style: italic;
+  text-underline-offset: 3px;
+}
+.resume:hover {
+  color: var(--accent-burgundy);
+}
+.club {
+  border: 1.5px solid var(--ink-charcoal);
+  padding: 6px;
+  margin-bottom: 26px;
+}
+.clubInner {
+  border: 1px solid var(--ink-charcoal);
+  padding: 14px 14px 16px;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.clubName {
+  font-style: italic;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.clubLink {
+  display: inline-block;
+  margin-top: 10px;
+  font-style: italic;
+  text-underline-offset: 3px;
+}
+.how {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.how li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+}
+.howNum {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--accent-burgundy);
+  font-size: 16px;
+}
+.howTitle {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+.howText {
+  font-size: 14px;
+  color: var(--ink-charcoal);
+}
+.results {
+  margin-top: 22px;
+  max-width: 720px;
+}
+.emptyAll {
+  margin: 60px auto;
+  max-width: 640px;
+}
+.emptyActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}

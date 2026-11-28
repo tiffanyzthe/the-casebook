@@ -9,13 +9,25 @@ export function Checkbox({
   label,
   className,
   type = 'checkbox',
+  mark,
   ...rest
-}: { label: ReactNode; type?: 'checkbox' | 'radio' } & Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  'type'
->) {
+}: {
+  label: ReactNode
+  type?: 'checkbox' | 'radio'
+  /** ☒ (default for checkboxes, frame 02) or a filled square (default for radios, frame 04b). */
+  mark?: 'x' | 'fill'
+} & Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
+  const m = mark ?? (type === 'radio' ? 'fill' : 'x')
   return (
-    <label className={cx(s.wrap, rest.checked && s.on, rest.disabled && s.disabled, className)}>
+    <label
+      className={cx(
+        s.wrap,
+        m === 'fill' ? s.fill : s.cross,
+        rest.checked && s.on,
+        rest.disabled && s.disabled,
+        className,
+      )}
+    >
       <input type={type} className={s.input} {...rest} />
       <span className={s.box} aria-hidden="true" />
       <span className={s.text}>{label}</span>

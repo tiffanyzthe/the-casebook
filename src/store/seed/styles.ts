@@ -40,7 +40,7 @@ export const stylesCase: Case = {
   boardPattern: 'plain',
   threadColour: 'burgundy',
   createdAt: T0,
-  lastOpenedAt: at(60 * 24 * 20),
+  lastOpenedAt: at(60 * 24 * 26), // most recently opened: the demo resumes here
   medium: 'book',
   mysteryType: 'whodunit',
   timelineTitle: 'The Night of the Murder',

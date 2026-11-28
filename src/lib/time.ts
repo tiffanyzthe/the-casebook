@@ -69,3 +69,10 @@ export function contains(r: TimeRange, minute: number): boolean {
 export function snap(minutes: number, step = 15): number {
   return Math.round(minutes / step) * step
 }
+
+/** 15-minute steps from noon on the day through 6 A.M. the next morning (for pickers). */
+export function timeSteps(from = 12 * 60, to = 30 * 60, step = 15): number[] {
+  const out: number[] = []
+  for (let m = from; m <= to; m += step) out.push(m)
+  return out
+}

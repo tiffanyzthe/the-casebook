@@ -41,13 +41,13 @@
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-.input[type='radio']:checked + .box::before {
+.fill .input:checked + .box::before {
   width: 7px;
   height: 7px;
   transform: translate(-50%, -50%);
   background: var(--accent-burgundy);
 }
-.input[type='radio']:checked + .box::after {
+.fill .input:checked + .box::after {
   display: none;
 }
 

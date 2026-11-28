@@ -15,7 +15,7 @@ export function Modal({
   footer,
   width = 600,
   className,
-  hideTitle,
+  bare,
 }: {
   open: boolean
   onClose: () => void
@@ -25,7 +25,8 @@ export function Modal({
   footer?: ReactNode
   width?: number
   className?: string
-  hideTitle?: boolean
+  /** Render children only (they draw their own header); `title` becomes the accessible name. */
+  bare?: boolean
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
@@ -51,7 +52,8 @@ export function Modal({
       ref={ref}
       className={cx(s.dialog, className)}
       style={{ width }}
-      aria-labelledby={titleId}
+      aria-labelledby={bare ? undefined : titleId}
+      aria-label={bare && typeof title === 'string' ? title : undefined}
       onCancel={(e) => {
         e.preventDefault()
         onClose()
@@ -60,9 +62,10 @@ export function Modal({
         if (e.target === ref.current) onClose()
       }}
     >
-      {open && (
+      {open && bare && <div className={s.inner}>{children}</div>}
+      {open && !bare && (
         <div className={s.inner}>
-          <header className={cx(s.head, hideTitle && 'visually-hidden')}>
+          <header className={s.head}>
             <h2 id={titleId} className={s.title}>
               {title}
             </h2>

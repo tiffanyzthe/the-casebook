@@ -20,7 +20,7 @@ export const houndCase: Case = {
   boardPattern: 'dotted',
   threadColour: 'ink',
   createdAt: T0,
-  lastOpenedAt: at(60 * 24 * 3),
+  lastOpenedAt: at(60 * 24 * 1), // before Styles, so Styles is the current case
   medium: 'book',
   mysteryType: 'supernatural',
   timelineRange: { start: 19 * 60, end: 23 * 60 },

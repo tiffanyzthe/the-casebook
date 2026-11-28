@@ -38,3 +38,30 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 - **Styles seed:** the reader is at Chapter 6 of 13 with 35 clues from chapters 1–6. Notes were checked against the text, and a unit test fails if any clue contains quotation marks. Times are minutes from midnight on 17 July, and the "crime window" is the reader's own estimate (8 p.m. to 4 a.m.).
 - **Hound seed:** Chapter 4 of 15, with no timed clues, so its timeline shows the designed empty state.
 - **Club members** (Priya, Ben, Sofía) are invented first names, not real people.
+
+## App shell, Home, New case
+- **New case asks for an author** (R6 requires title, author and chapter count). Frame 02 has no author field, so a plain "Author" field sits under the particulars. For non-book media it reads "By (writer, studio or host)" and is optional.
+- **Media and chapter words:** television and podcasts count in episodes. Books, games and real-life cases count in chapters. The "as far as" verb follows the medium (read, watched, played, listened, followed).
+- **Mystery type vocabulary** (frame 02's side panel): the preview lists only the words that change. Frame 02's example names the missing person ("Nora"), but the form doesn't ask for a victim's name, so Casebook says "they". A non-murder type also renames the timeline (e.g. "The day they vanished").
+- **After filing a case** the reader lands on its Board, which is also where a case opens by default. The frame doesn't specify a destination.
+- **Front page:**
+  - The lead story is the most recently opened case.
+  - Its standfirst is the latest fact up to the current chapter.
+  - The two-column paragraph is built from a fixed template: notes, people, theories, the top suspect, the latest unverified testimony, and the in-tray count.
+  - Numbers up to twenty are spelled out, newspaper style.
+- **Front page shelves** (All, Novels, Television, Video games, Podcasts, True cases) filter by medium. An empty shelf shows an empty state.
+- **"Search the archive"** opens an inline search over titles, authors, and the cast's names and traits. Escape or Done closes it.
+- **Settings** is a small menu at the right of the dateline, not prominent, as CLAUDE.md asks. It holds "Reset demo data…" (with a confirmation), "Delete" for the current case (with a confirmation), and a link to the style guide.
+- **"Read to CHAPTER VI of XIII"** is a native select in the running head (keyboard friendly). Chapter numbers use roman numerals as in the frames.
+- **The Book tab keeps its name for every medium.** For a TV or podcast case it shows the "link a text" empty state (a transcript can be loaded as `.txt`).
+- **Quick Capture:**
+  - Opened by the "+ Capture" button on every case screen, or the C key when you're not typing.
+  - "File as" is optional (nothing ticked means unsorted), and the clip always lands in the in-tray.
+  - "Said by" can add "Someone new…" (name + trait), who joins the cast as a witness.
+  - "When, in the story" offers 15-minute steps from noon to 6 a.m., with an optional "Until".
+  - "Where" is optional.
+  - People named in the note (by first name, full name or trait) are linked automatically, and can be edited later in the clue editor.
+- **Voice notes:** Record, Stop, playback, Re-record. The waveform comes from the live microphone level. A blocked microphone shows an explanation and a "Write it instead" link.
+- **Photos:** file picker or drag and drop, with a preview. Non-images are refused with a message. Photos over 3 MB are scaled to 2000px JPEG before saving so the app stays fast.
+- **Clue editor** (no frame): a modal in the Quick Capture style, opened from any clipping, for every field on a clue plus observations and delete (with a confirmation that names what else it removes).
+- **Character editor** (no frame): the same style. The trait is the headline field, then name, role, first chapter, notes, and relationships in the reader's own words.

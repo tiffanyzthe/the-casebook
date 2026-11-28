@@ -116,3 +116,11 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+.recap-link {
+  font-style: italic;
+  text-underline-offset: 3px;
+}
+.recap-link:hover {
+  color: var(--accent-burgundy);
+}

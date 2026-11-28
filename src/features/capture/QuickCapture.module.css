@@ -1,0 +1,221 @@
+/* AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use". */
+.card {
+  padding: 22px 30px 24px;
+  overflow: auto;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent-red);
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.close {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  font-style: italic;
+  color: var(--ink-brown);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tabs {
+  display: flex;
+  gap: 24px;
+  margin-top: 14px;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.tab {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 6px 0 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-brown);
+  margin-bottom: -1px;
+}
+
+.tabOn {
+  color: var(--ink-black);
+  border-bottom-color: var(--ink-black);
+}
+
+.panel {
+  padding: 16px 0 4px;
+  min-height: 150px;
+}
+
+.voice,
+.photo,
+.event {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule-light);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-brown);
+  min-width: 128px;
+}
+
+.recDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+
+.recOn {
+  color: var(--accent-red);
+}
+
+.recOn .recDot {
+  background: var(--accent-red);
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+  flex: 1;
+}
+
+.wave span {
+  width: 2px;
+  background: var(--rule-light);
+}
+
+.wave .barOn {
+  background: var(--ink-charcoal);
+}
+
+.audio {
+  width: 100%;
+  height: 36px;
+}
+
+.notice {
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent-red);
+  background: var(--tint-red);
+  font-size: 14.5px;
+}
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 150px;
+  padding: 14px;
+  border: 1.5px dashed var(--ink-faint);
+  font-style: italic;
+  color: var(--ink-brown);
+}
+
+.dropOn {
+  border-color: var(--accent-red);
+  background: var(--tint-red);
+}
+
+.preview {
+  max-height: 220px;
+  max-width: 100%;
+  object-fit: contain;
+  box-shadow: var(--shadow-lift);
+}
+
+.people {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.legend {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-brown);
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+  margin-top: 12px;
+}
+
+.when {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.fileAs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 18px;
+}
+
+.fileLabel {
+  font-style: italic;
+  color: var(--ink-brown);
+}
+
+.hint {
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-brown);
+}
+
+.error {
+  margin-top: 10px;
+  font-style: italic;
+  color: var(--accent-red);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  margin-top: 20px;
+}

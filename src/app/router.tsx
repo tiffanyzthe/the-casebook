@@ -12,6 +12,7 @@ import { StyleguidePage } from '../features/styleguide/StyleguidePage'
 import { TheoriesPage } from '../features/theories/TheoriesPage'
 import { TimelineMomentPage } from '../features/timeline/TimelineMomentPage'
 import { TimelinePage } from '../features/timeline/TimelinePage'
+import { CaseLayout } from './CaseLayout'
 import { NotFound } from './NotFound'
 
 export const router = createBrowserRouter([
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
   { path: '/styleguide', element: <StyleguidePage /> },
   {
     path: '/case/:caseId',
+    element: <CaseLayout />,
     children: [
       { index: true, element: <Navigate to="board" replace /> },
       { path: 'book', element: <BookPage /> },
