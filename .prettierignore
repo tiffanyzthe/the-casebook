@@ -1,0 +1,7 @@
+dist
+node_modules
+public/books
+design
+test-results
+playwright-report
+package-lock.json
