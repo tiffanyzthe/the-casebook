@@ -7,19 +7,25 @@ https://www.figma.com/design/y22hxb6OS1nPPtvOdAFvU9/A5-Murder-Mystery-Evidence?n
 In Figma, right-click each frame → Copy link to selection, then paste the link here. Claude Code uses these with the Figma MCP.
 PNG exports of every frame also live in `design/hifi/` as a fallback.
 
-| Screen | Figma link | PNG |
-|---|---|---|
-| Home / Bookshelf | | design/hifi/home.png |
-| Quick Capture | | |
-| In-tray / Sort | | |
-| Evidence Board | | |
-| Connection pop-up | | |
-| Timeline (The Night Of) | | |
-| Cast | | |
-| Theories / Lineup | | |
-| Recap | | |
-| Club / Share | | |
-| Style guide | | |
+| Screen | Figma link | PNG | What the frame shows |
+|---|---|---|---|
+| Home / Bookshelf | | `design/hifi/01_Home.png` | Current case with chapter progress, "Resume the case" / "Read the recap first", evidence counts, other open cases, Thursday Mystery Club card, "How Casebook works" steps, "+ Open a new case". |
+| New case | | `design/hifi/02_New case.png` | "What are you investigating?": where the mystery lives (book / TV / game / podcast / real life), mystery type, title + chapter/episode count + progress, "File the case". Side panel previews how the wording changes (e.g. Chapter → Episode). |
+| Recap ("Previously, in…") | | `design/hifi/03_Recap.png` | Spoiler-safe recap for chapters read: prose summary, current lineup, open questions, chronology of notes by category, Character / Time / Place grouping, "Continue to Chapter X". |
+| Evidence Board (default) | | `design/hifi/04_Evidence board.png` | In-tray, Move / Draw thread toggle, Arrange by person / chapter / type, Paper button, first-use "How to draw a thread" hint, line-style legend (confirmed / suspected / testimony). |
+| Board: drawing a thread | | `design/hifi/04a_Board.png` | Mid-drag from a card's handle to another card, with the hint "Let go on the letter to connect it to Ellie Park". |
+| Board: new-thread pop-up | | `design/hifi/04b_Board.png` | Connection pop-up after dropping: verb with suggestions, certainty (confirmed / suspected / testimony), source, "What the story actually says", "My interpretation", "Pin the thread" / Cancel. |
+| Board: edit-thread pop-up | | `design/hifi/04c_Board.png` | Same pop-up opened by clicking an existing thread label, with Save / Cancel / "Remove thread". |
+| Board: background picker | | `design/hifi/04d_Board.png` | "Make the board your own" pop-up: paper (Ivory / Parchment / Kraft / Cork / Slate), pattern (plain / ruled / squared / dotted), thread colour, "Use this paper for every case", "Reset to ivory". |
+| Quick Capture | | `design/hifi/05_Quick capture.png` | Modal over the board with tabs Voice note / Photo of a page / Written note / Time & place, chapter stamp, recording + transcript, said by, when in the story, file as, "Save to the in-tray". |
+| In-tray / Sort | | `design/hifi/06_Sorting the evidence.png` | In-tray strip above Facts / Testimony / Conjecture columns with counts, a clipping being dragged into Testimony, sort by chapter / person / newest. |
+| Cast ("Dramatis Personae") | | `design/hifi/07_Cast.png` | Trait-first character cards with role stamps (Suspect No. 1–3, Witness), filters by role, sort by role / first seen / notes, search by name or trait, "Enter a new person". |
+| Timeline ("The Night of the Murder") | | `design/hifi/08_Timeline.png` | One row per character over a 7–11 PM axis, solid spans = shown by the story, dashed = someone's claim, shaded estimated time of death, 9:30 scrubber, "Not yet placed" tray with a card being dragged on. |
+| Timeline expanded ("What is known at this moment?") | | `design/hifi/09_Timeline_expanded.png` | Picked time (9:30 P.M.) from a time list, who was where at that moment, and a detail panel for one account (status, what it disagrees with, observations, "Use in a theory"). |
+| Theories / Lineup ("Hypotheses") | | `design/hifi/10_Theories.png` | Drag-ranked lineup with motive / means / opportunity markers, two theories with "Accounts for" / "Leaves unexplained", confidence slider, devil's advocate prompt, "Replay my lineup", "Share with the club" (locked at Chapter X). |
+| The Book (e-book reader) ⚠ | | `design/hifi/11_The book.png` | "I. The Book" tab: an in-app reader for the current chapter (page X of Y) with highlights colour-coded fact / testimony / hunch, a selection toolbar (Highlight / Add a note / Clip as evidence → file as fact / testimony / conjecture, with said-by and page), margin notes, clips from this chapter, and a "Linked e-book" panel (EPUB "synced from your e-book library", "Change the source"). **Team to decide:** this relates to the open E-book integration decision and goes well beyond option (b) "Import highlight". "I. The Book" is also in the nav on every case screen, so whatever we decide has to keep that tab working or remove it. |
+
+No frame in `design/hifi/` yet for: **Club / Share** (only the Home club card and the "Share with the club" button on Theories) and **Style guide** (`/styleguide`, R2).
 
 ## Hi-fi critique feedback (must be visibly addressed)
 1. People thought it was a game → make the purpose obvious: tracking evidence while reading a mystery (onboarding line, labels, copy).
