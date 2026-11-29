@@ -40,9 +40,9 @@ const SPEECH_NOTES: Record<string, string> = {
   network:
     "Transcription needs an internet connection, so this note wasn't transcribed. Your recording is kept; type the gist below if you like.",
   'not-allowed':
-    "Chrome didn't allow live transcription. Your recording is kept; type the gist below if you like.",
+    "The iPad didn't allow live transcription. Your recording is kept; type the gist below if you like.",
   'service-not-allowed':
-    "Chrome didn't allow live transcription. Your recording is kept; type the gist below if you like.",
+    "The iPad didn't allow live transcription. Your recording is kept; type the gist below if you like.",
   'no-speech': 'No speech was picked up for the transcript. Your recording is kept.',
   'audio-capture': "Transcription couldn't hear the microphone. Your recording is kept.",
   'language-not-supported': "Transcription doesn't support this language. Your recording is kept.",
@@ -102,7 +102,7 @@ export function useRecorder(onFinalText: (text: string) => void) {
     const Ctor = speechCtor()
     if (!Ctor) {
       setSpeechNote(
-        "This browser can't transcribe voice notes. Your recording is kept; type the gist below if you like.",
+        "Live transcription isn't available on this iPad. Your recording is kept; type the gist below if you like.",
       )
       return
     }
