@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // A small anchored panel (paper picker, thread pop-up). Escape or a click outside closes it.
 import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { X } from 'lucide-react'

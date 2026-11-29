@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Maps a text selection on the page to (paragraph, start, end) offsets in the chapter text.
 // Margin-note numbers are drawn with CSS, so they never count as text.
 

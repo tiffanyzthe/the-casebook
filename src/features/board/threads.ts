@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Verb suggestions for a new thread (frame 04b), by what kind of cards it joins.
 export type End = 'character' | 'evidence'
 

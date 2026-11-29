@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Demo case 2: Arthur Conan Doyle, The Hound of the Baskervilles (1902, public domain).
 // Lighter and earlier in the book (Chapter 4 of 15). It exists to show that each case keeps
 // its own progress. Reader's own words only; checked against chapters 1–4.

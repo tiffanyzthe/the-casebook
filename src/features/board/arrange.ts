@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // "Arrange: Person / Chapter / Type" (frame 04): lays the board's cards out in columns, grouped
 // by that key. Deterministic, so the same board always arranges the same way.
 import type { BoardNode, CaseData } from '../../store/types'

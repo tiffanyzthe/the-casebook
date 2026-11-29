@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Quick Capture (frame 05): a voice note, a photo of a page, a written note, or a time-and-place
 // event, stamped with the current chapter and saved to the in-tray in a few seconds.
 import { useEffect, useRef, useState, type DragEvent } from 'react'

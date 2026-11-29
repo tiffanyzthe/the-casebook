@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Board paper presets (frame 04d) and the text colour that stays readable on each.
 import type { CSSProperties } from 'react'
 import type { PaperId, PatternId, ThreadColourId } from '../store/types'

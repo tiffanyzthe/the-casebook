@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Pure state transitions. Each takes the current CaseData and returns the next one, so the
 // cascades can be unit-tested without React or storage. The zustand store just calls these.
 import { newId } from '../lib/ids'

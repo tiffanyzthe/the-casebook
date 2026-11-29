@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // A short sample of a thread's line style (legend, style guide). Confirmed = solid,
 // suspected = dashed, testimony = dotted: never colour alone.
 import { DASH } from '../lib/display'

@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The running head on every case screen (Ed/Running head): "Casebook  <title>", the chapter
 // control, Recap, + CAPTURE, and the I–VI section nav under a double rule.
 import type { ReactNode } from 'react'

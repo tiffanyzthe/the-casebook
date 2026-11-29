@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Sorting the evidence (frame 06): drag clippings from the in-tray into Facts, Testimony or
 // Conjecture (or between columns). Enter opens a clipping to file it from the keyboard.
 import {

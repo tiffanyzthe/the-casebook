@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // "Revise the case": the theory's argument, motive / means / opportunity (each confirmed or
 // suspected, with cited clues), supporting clues and confidence. "Make your case" assembles it
 // all into one argument and lists what it still doesn't explain (R8). Deterministic, no AI.

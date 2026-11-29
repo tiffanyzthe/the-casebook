@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Voice notes: MediaRecorder for the audio (fully local), plus Chrome's Web Speech API for a
 // live transcript. If transcription is missing, offline or fails, the recording is kept and
 // the reader can type the gist instead.

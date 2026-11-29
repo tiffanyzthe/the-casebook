@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // "What is known at this moment?" (frame 09): pick a time and see who was where, then look at
 // one account closely: its status, what doesn't agree with it, your observations, and use it
 // in a theory.

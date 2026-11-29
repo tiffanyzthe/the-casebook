@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The seeded "photo" (a sketch of the first-floor plan from the start of Ch. III) is generated
 // here and written to IndexedDB, so the demo works offline and after a reset.
 import { getMedia, mediaWriting, putMedia } from '../../lib/media'

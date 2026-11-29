@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The one data model every view reads from. Keep changes additive: new fields need a default in
 // `normalizeState` (persist migrate) and a bump of STORE_VERSION in store.ts.
 

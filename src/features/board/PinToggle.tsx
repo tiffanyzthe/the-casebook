@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Keyboard-friendly alternative to dragging: pin a clue or person to the board, or take it off.
 import { useShallow } from 'zustand/react/shallow'
 import { Button } from '../../components/Button'

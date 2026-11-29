@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // /styleguide: the "Hello styles" requirement (R2). Every typeface and weight, colour token,
 // icon, texture, clipping state, thread style, pop-up, and board paper with its contrast.
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react'

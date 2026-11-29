@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // A clipping card (Ed/Clipping): fact, testimony, conjecture or unfiled, default or selected.
 // The kinds differ by label and line style, never by colour alone.
 import type { HTMLAttributes, ReactNode } from 'react'

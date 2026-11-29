@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // A TA who won't follow the script: long text, deleting things that are used everywhere,
 // odd chapters, refreshes, and a non-image "photo".
 import { expect, test } from '@playwright/test'

@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The evidence board (frames 04, 04a–04d): an in-tray of everything not yet pinned, a canvas
 // of people and clippings joined by labelled threads, Move / Draw thread modes, Arrange, and
 // the paper picker.

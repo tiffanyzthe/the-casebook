@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The main narrative scenario from docs/SPEC.md, end to end.
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { fakeMicrophone, noErrors, savedState, watchErrors } from './helpers'

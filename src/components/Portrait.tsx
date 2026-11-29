@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 import { cx } from '../lib/cx'
 import { initials } from '../lib/display'
 import s from './Portrait.module.css'

@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Read-side helpers. Every function takes ids first and returns a selector over the state, so
 // views can use them with `useStore(useShallow(selectX(...)))`.
 //

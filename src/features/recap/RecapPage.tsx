@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // "Previously, in…" (frame 03): a spoiler-safe recap as a two-page spread. Everything on it
 // comes through selectVisibleEvidence for the chosen chapter, so nothing later can appear.
 import { useState } from 'react'

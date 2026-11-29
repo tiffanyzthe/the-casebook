@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Modal built on the native <dialog>: focus is trapped, Escape closes it, focus returns to
 // whatever opened it.
 import { useEffect, useId, useRef, type ReactNode } from 'react'

@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Case-wide actions any screen can call: open Quick Capture (optionally pre-filled) or open
 // the clue editor for one clue.
 import { createContext, useContext } from 'react'

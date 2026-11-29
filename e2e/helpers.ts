@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 import { expect, type Page } from '@playwright/test'
 
 /** Fails the test if the page logs a console error or throws. */

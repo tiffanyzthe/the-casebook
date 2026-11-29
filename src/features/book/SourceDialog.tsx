@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // "Change the source": link a bundled public-domain book or a plain-text file to this case.
 import { useState } from 'react'
 import { Button } from '../../components/Button'

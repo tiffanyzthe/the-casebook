@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The book club (no frame; option (a) from SPEC): pre-loaded members, each with how far they've
 // read and the lineup they shared. A lineup stays locked until your chapter reaches theirs.
 // Meeting mode lines lineups up side by side and only shows notes that are safe for everyone

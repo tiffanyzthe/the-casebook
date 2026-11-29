@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // "Replay my lineup, chapter by chapter": step through the ranking as it stood at each chapter.
 import { useState } from 'react'
 import { Button } from '../../components/Button'

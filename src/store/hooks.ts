@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Convenience hooks over the store.
 import { useParams } from 'react-router-dom'
 import { useShallow } from 'zustand/react/shallow'

@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // How Casebook speaks of a case, by medium and kind of mystery (frame 02's side panel).
 import type { ChapterLabel, Medium, MysteryType } from '../store/types'
 

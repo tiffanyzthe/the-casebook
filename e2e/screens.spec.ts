@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Visits every route at both target sizes, fails on console errors, saves screenshots.
 import { expect, test } from '@playwright/test'
 

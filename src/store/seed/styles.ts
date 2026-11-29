@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Demo case 1: Agatha Christie, The Mysterious Affair at Styles (1920, public domain in the US).
 // The reader is at Chapter 6 (The Inquest). Every clue is a short note in the reader's own
 // words, checked against chapters 1–6 of the text. Nothing here quotes the book or reveals

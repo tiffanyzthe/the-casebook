@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // "The Night of the Murder" (frame 08): every clue with a time becomes a span on that person's
 // row. What the story shows is a solid line, a claim is dashed, a hunch is dotted. The crime
 // window is shaded; overlapping accounts are hatched but never called a contradiction.

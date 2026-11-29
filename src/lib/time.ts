@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Times are minutes from midnight at the start of the case's "day of". Values past 1440 run
 // into the small hours of the next day, so a night can be one continuous axis.
 import type { TimeRange } from '../store/types'

@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The single store. Structured data persists to localStorage; photos and voice notes live in
 // IndexedDB (src/lib/media.ts) and only their ids are kept here.
 import { create } from 'zustand'

@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Choose clues to cite: the ones already cited as removable chips, plus a select to add more.
 import { useId } from 'react'
 import { toRoman } from '../../lib/roman'

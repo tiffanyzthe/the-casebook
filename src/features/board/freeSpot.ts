@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 import type { BoardNode } from '../../store/types'
 
 /** Somewhere clear to pin a card that wasn't dropped at a position (keyboard "Pin to the board"). */

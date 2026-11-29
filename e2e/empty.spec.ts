@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Every tab of a brand-new case, and of the lighter Hound case, renders a designed empty state
 // without console errors.
 import { expect, test } from '@playwright/test'

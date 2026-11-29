@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // A row of small-caps options with an underline on the active one ("ALL · NOVELS",
 // "CHAPTER PERSON NEWEST"). Buttons with aria-pressed, so it works from the keyboard.
 import type { ReactNode } from 'react'

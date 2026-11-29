@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Dramatis Personæ (frame 07): trait-first cards, so people are remembered the way readers
 // remember them ("the nosy cook"), with role stamps, filters, search, and every linked clue.
 import { useMemo, useState } from 'react'

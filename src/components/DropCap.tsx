@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 import s from './DropCap.module.css'
 
 /** A paragraph with a large burgundy first letter (frames 01, 03). */

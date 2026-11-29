@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // "What are you investigating?" (frame 02): where the mystery lives, what sort it is, the
 // particulars, and a live preview of how Casebook will speak of it.
 import { useState, type FormEvent } from 'react'

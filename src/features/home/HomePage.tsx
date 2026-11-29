@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The front page (frame 01): the current case as the lead story, other open cases, the club
 // notice, and how Casebook works. Reads as a reading companion, not a game (critique 1).
 import { useMemo, useState } from 'react'

@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 import { defineConfig, devices } from '@playwright/test'
 
 // E2E_BASE_URL points the tests at another server (e.g. `npm run preview`) instead of dev.

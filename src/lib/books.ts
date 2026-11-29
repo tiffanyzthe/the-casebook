@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Loads the text for The Book: the bundled public-domain JSON (public/books/*.json, made by
 // scripts/prepare-book.mjs) or a plain .txt file the reader supplies.
 

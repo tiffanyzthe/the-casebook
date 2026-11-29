@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Loads the case's linked text: a bundled public-domain book, or a .txt the reader supplied.
 import { useEffect, useMemo, useState } from 'react'
 import {

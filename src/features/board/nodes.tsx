@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Board cards: a person (portrait, trait, name) and a clue (a clipping). Each has a visible
 // connect handle (○); while a thread is being drawn, the whole card becomes a drop target.
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react'

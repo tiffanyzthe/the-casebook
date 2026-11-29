@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // One person in full (no frame; a minimal panel in the style of frame 09's side panel):
 // relationships in words, notes, and every clue linked to them, straight from the store.
 import { useShallow } from 'zustand/react/shallow'

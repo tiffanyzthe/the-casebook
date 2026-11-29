@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Hypotheses (frame 10): rank suspects by dragging, test each theory against the evidence
 // (what it accounts for, what it leaves unexplained), set confidence, hear the devil's advocate,
 // replay the lineup by chapter, and share it with the club. Deterministic; no AI.

@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Turns a Project Gutenberg plain-text file into the chapter JSON the reader loads.
 // Usage: node scripts/prepare-book.mjs <raw.txt> <id> "<title>" "<author>" <ebook-number>
 // Strips the Project Gutenberg header, licence and trademark text (allowed by the PG licence

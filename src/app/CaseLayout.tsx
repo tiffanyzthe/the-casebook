@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Shell for every case screen (frames 04–11): running head, section nav, Quick Capture
 // reachable from anywhere (button or the C key), and the shared clue / person editors.
 import { useCallback, useEffect, useMemo, useState } from 'react'

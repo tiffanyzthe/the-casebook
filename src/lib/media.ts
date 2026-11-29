@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Photo and voice blobs live in IndexedDB; zustand only keeps their ids.
 import { del, get, set } from 'idb-keyval'
 import { newId } from './ids'

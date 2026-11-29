@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Fills in defaults for anything missing from persisted data. Used by the persist `migrate`,
 // so older saved data (or a hand-edited localStorage) always comes back in the current shape.
 import type {

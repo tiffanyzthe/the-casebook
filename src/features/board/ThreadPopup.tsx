@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The thread pop-up (frames 04b "New thread" and 04c "The thread"): name how two cards are
 // linked, how sure you are, where it comes from, and what you make of it.
 import { useState } from 'react'

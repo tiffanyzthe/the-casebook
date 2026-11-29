@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // A thread between two cards: line style by certainty (solid / dashed / dotted), a label you
 // can click to edit or remove it (critique: the panel became a pop-up).
 import { EdgeLabelRenderer, getStraightPath, type Edge, type EdgeProps } from '@xyflow/react'

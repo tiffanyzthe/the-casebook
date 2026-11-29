@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // "Make the board your own" (frame 04d): paper colour, pattern and thread colour. Changes
 // apply as you choose them; "Use this paper for every case" also sets the default.
 import type { RefObject } from 'react'

@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Add or edit a person (no frame for the form; minimal, in the Quick Capture style).
 // Pass characterId "new" to add someone.
 import { useState } from 'react'

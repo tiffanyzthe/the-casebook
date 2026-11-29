@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // A clue shown as a clipping: "TESTIMONY · CH. IV", the note, and who it came from.
 import type { HTMLAttributes } from 'react'
 import { CATEGORY_LABEL, chapterShort, variantOf } from '../lib/display'

@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Loads a photo or recording from IndexedDB as an object URL (revoked on unmount).
 import { useEffect, useState } from 'react'
 import { getMedia } from '../lib/media'

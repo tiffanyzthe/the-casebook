@@ -1,4 +1,4 @@
-// AI-assisted: generated with Claude Code (Claude), reviewed by Tiffany He. See README "AI use".
+// AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The Book (frame 11): read the linked text beside your notes. Select a passage to highlight
 // it, add a margin note, or clip it as evidence (filed and stamped with the chapter and page).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
