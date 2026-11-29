@@ -49,7 +49,7 @@
   --text-display: 56px;
   --text-masthead: 72px;
   --tracking-caps: 0.08em;
-  --tracking-mono: 0.12em;
+  --tracking-mono: 0.02em; /* Ed/Mono: 2% (0.23px at 11.5px) */
 
   /* spacing */
   --space-1: 4px;

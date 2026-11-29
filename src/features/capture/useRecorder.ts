@@ -3,6 +3,7 @@
 // live transcript. If transcription is missing, offline or fails, the recording is kept and
 // the reader can type the gist instead.
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { revokeLater } from '../../lib/media'
 
 export type RecorderState =
   'idle' | 'requesting' | 'recording' | 'recorded' | 'denied' | 'unsupported' | 'error'
@@ -94,7 +95,7 @@ export function useRecorder(onFinalText: (text: string) => void) {
 
   useEffect(() => {
     return () => {
-      if (url) URL.revokeObjectURL(url)
+      if (url) revokeLater(url)
     }
   }, [url])
 
