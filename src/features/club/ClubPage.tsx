@@ -3,19 +3,19 @@
 // read and the lineup they shared. A lineup stays locked until your chapter reaches theirs.
 // Meeting mode lines lineups up side by side and only shows notes that are safe for everyone
 // present, through the same spoiler gate as the recap.
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useShallow } from 'zustand/react/shallow'
 import { Button, ButtonLink } from '../../components/Button'
 import { EmptyState } from '../../components/EmptyState'
 import { Stamp } from '../../components/Stamp'
 import { cx } from '../../lib/cx'
+import { chapterShort } from '../../lib/display'
 import { toRoman } from '../../lib/roman'
 import { plural, capitalise } from '../../lib/words'
 import { useCurrentCase } from '../../store/hooks'
-import { isUnlocked, selectVisibleEvidence } from '../../store/selectors'
-import { useStore } from '../../store/store'
-import type { Character } from '../../store/types'
+import { isUnlocked, meetingLineup, selectVisibleEvidence } from '../../store/selectors'
+import { pickData, useStore } from '../../store/store'
+import type { Case, Character } from '../../store/types'
 import s from './Club.module.css'
 
 const NONE: string[] = []
@@ -38,16 +38,28 @@ function Ranking({ ids, people }: { ids: string[]; people: Record<string, Charac
   )
 }
 
+/** Remount per case, so meeting mode never carries over to another case. */
 export function ClubPage() {
   const c = useCurrentCase()
+  return <Club key={c.id} c={c} />
+}
+
+function Club({ c }: { c: Case }) {
   const club = useStore((st) => st.clubs[c.id])
   const people = useStore((st) => st.characters)
   const ranked = useStore((st) => st.lineups[c.id]?.rankedSuspectIds ?? NONE)
   const shareLineup = useStore((st) => st.shareLineup)
-  const [meeting, setMeeting] = useState(false)
+  // Meeting mode lives in the URL (?meeting=1), so a refresh mid-meeting stays in it.
+  const [params, setParams] = useSearchParams()
+  const meeting = params.get('meeting') === '1'
+  const setMeeting = (on: boolean) => setParams(on ? { meeting: '1' } : {}, { replace: true })
   const members = club?.members ?? []
   const safeChapter = Math.min(c.currentChapter, ...members.map((m) => m.readTo))
   const safeNotes = useStore(useShallow(selectVisibleEvidence(c.id, safeChapter)))
+  // In a meeting, your column shows your lineup as it stood at the safe chapter, and only
+  // people introduced by then, so a slower reader never learns of a later suspect from it.
+  const safeLineup = useStore(useShallow((st) => meetingLineup(pickData(st), c.id, safeChapter)))
+  const short = chapterShort(c.chapterLabel)
   const unit = c.chapterLabel
   const when = (ts: number) =>
     new Date(ts).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
@@ -87,7 +99,7 @@ export function ClubPage() {
         </div>
         <Button
           variant={meeting ? 'outline' : 'ink'}
-          onClick={() => setMeeting((m) => !m)}
+          onClick={() => setMeeting(!meeting)}
           aria-pressed={meeting}
         >
           {meeting ? 'Leave meeting mode' : 'Meeting mode'}
@@ -167,7 +179,12 @@ export function ClubPage() {
           <div className={s.side}>
             <section className={s.col}>
               <h2 className={s.colH}>You</h2>
-              <Ranking ids={ranked} people={people} />
+              <Ranking ids={safeLineup} people={people} />
+              {safeChapter < c.currentChapter && (
+                <p className={s.muted}>
+                  As it stood at {unit.toLowerCase()} {toRoman(safeChapter)}.
+                </p>
+              )}
             </section>
             {unlocked.map((m) => (
               <section key={m.id} className={s.col}>
@@ -198,7 +215,7 @@ export function ClubPage() {
                     <li key={e.id}>
                       {e.body}{' '}
                       <span className={s.muted}>
-                        ({unit.slice(0, 2)}. {toRoman(e.chapter)})
+                        ({short} {toRoman(e.chapter)})
                       </span>
                     </li>
                   ))}
@@ -215,7 +232,7 @@ export function ClubPage() {
                     <li key={e.id}>
                       {e.body}{' '}
                       <span className={s.muted}>
-                        ({unit.slice(0, 2)}. {toRoman(e.chapter)})
+                        ({short} {toRoman(e.chapter)})
                       </span>
                     </li>
                   ))}
