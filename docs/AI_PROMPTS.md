@@ -43,3 +43,23 @@ Answers given during planning:
 - "Open the club" opens a small club page with meeting mode.
 - The Book bundles both Gutenberg texts, and new cases can load a `.txt` file.
 - Live Web Speech transcription is acceptable.
+
+## 2026-11-28 · Phase 2: The Book (Hemosoo)
+
+Started with "Start The Book", following the team's Phase 2 screen prompt:
+
+```
+I own The Book screen (design/hifi/11_The book.png). Read CLAUDE.md and docs/SPEC.md. Then:
+1. Open my screen in the running app and compare it with the PNG and its Figma frame.
+   List every difference in layout, spacing, type, color, and wording.
+2. Go through each SPEC check I own and list anything that doesn't fully work.
+3. Act as a TA who won't follow a script: empty and very long inputs, refresh
+   mid-flow, deleting things used on other screens, a brand-new empty case,
+   switching cases. List every bug.
+Make a plan to fix all of it, then fix it. Log anything the design doesn't
+specify in docs/DECISIONS.md. Run typecheck, lint, and tests, check the console is
+clean, then commit, push my branch, and open a pull request.
+```
+
+The plan was approved as written (Figma wasn't connected, so the comparison used the PNG).
+

@@ -1,11 +1,11 @@
 /* AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use". */
 .layout {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr) 250px;
+  grid-template-columns: 240px minmax(0, 1fr) 300px;
   margin-top: 20px;
 }
 .left {
-  padding-right: 22px;
+  padding-right: 28px;
   border-right: 1px solid var(--rule-light);
 }
 .chapterSelect {
@@ -32,7 +32,7 @@
 }
 .chapterTitle {
   margin-top: 8px;
-  font-size: 26px;
+  font-size: var(--text-h-l);
   line-height: 1.15;
 }
 .pageOf {
@@ -64,11 +64,11 @@
 }
 .legend {
   list-style: none;
-  margin: 8px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 14px;
   font-size: 14px;
 }
 .legend li {
@@ -78,8 +78,8 @@
 }
 .swatch {
   display: inline-block;
-  width: 22px;
-  height: 13px;
+  width: 26px;
+  height: 16px;
 }
 .fact {
   background: var(--mark-fact);
@@ -96,7 +96,7 @@
   color: var(--ink-charcoal);
 }
 .center {
-  padding: 0 24px;
+  padding: 0 27px;
 }
 .sheet {
   position: relative;
@@ -122,9 +122,16 @@
 .text {
   position: relative;
   margin-top: 16px;
-  font-size: 17.5px;
-  line-height: 1.75;
+  font-size: 19px;
+  line-height: 1.7;
   flex: 1;
+}
+.text p {
+  max-width: 26em;
+}
+.text ::selection {
+  background: var(--ink-black);
+  color: var(--ink-inverse);
 }
 .text p {
   text-indent: 1.4em;
@@ -183,9 +190,24 @@
   color: var(--ink-inverse);
 }
 .toolRow {
+  position: relative;
   display: flex;
   background: var(--ink-black);
   box-shadow: var(--shadow-pop);
+}
+.toolRow::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: calc(var(--caret, 50%) - 6px);
+  border: 6px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--ink-black);
+}
+.clipWrap {
+  position: relative;
+  margin-left: auto;
+  display: flex;
 }
 .tool {
   border: 0;
@@ -206,7 +228,6 @@
 .toolClip {
   background: var(--accent-burgundy);
   border-right: 0;
-  margin-left: auto;
 }
 .toolClip:hover {
   background: var(--accent-red);
@@ -220,8 +241,10 @@
   box-shadow: var(--shadow-pop);
 }
 .clipMenu {
-  margin-left: auto;
-  width: 220px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 243px;
 }
 .clipItem {
   display: flex;
@@ -298,7 +321,7 @@
   color: var(--ink-brown);
 }
 .right {
-  padding-left: 22px;
+  padding-left: 27px;
   border-left: 1px solid var(--rule-light);
 }
 .right .rightH:first-child {
@@ -337,7 +360,7 @@
 .noteText {
   display: block;
   font-style: italic;
-  font-size: 14.5px;
+  font-size: 16px;
   color: var(--ink-charcoal);
 }
 .noteBtn:hover .noteText {
@@ -352,7 +375,7 @@
   gap: 10px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 19px;
   line-height: 1.25;
 }
 .muted {

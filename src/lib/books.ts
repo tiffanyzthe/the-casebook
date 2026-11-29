@@ -131,7 +131,7 @@ export interface Page {
 }
 
 /** Groups a chapter's paragraphs into pages of roughly `chars` characters. */
-export function paginate(paragraphs: string[], chars = 1800): Page[] {
+export function paginate(paragraphs: string[], chars = 800): Page[] {
   const pages: Page[] = []
   let from = 0
   let size = 0

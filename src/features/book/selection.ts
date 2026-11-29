@@ -10,6 +10,8 @@ export interface TextSpot {
   /** Where to put the toolbar, relative to the container. */
   left: number
   top: number
+  /** The toolbar caret's x within the toolbar, pointing at the middle of the selection. */
+  caret: number
 }
 
 function paraOf(node: Node | null): HTMLElement | null {
@@ -44,6 +46,8 @@ export function readSelection(container: HTMLElement): TextSpot | null {
   if (!text.trim() || end <= start) return null
   const rect = range.getBoundingClientRect()
   const box = container.getBoundingClientRect()
-  const left = Math.max(10, Math.min(box.width - 360, rect.left - box.left + rect.width / 2 - 180))
-  return { paragraph, start, end, text, left, top: rect.bottom - box.top + 10 }
+  const mid = rect.left - box.left + rect.width / 2
+  const left = Math.max(10, Math.min(box.width - 360, mid - 180))
+  const caret = Math.max(14, Math.min(346, mid - left))
+  return { paragraph, start, end, text, left, top: rect.bottom - box.top + 10, caret }
 }

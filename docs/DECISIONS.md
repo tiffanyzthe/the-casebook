@@ -99,7 +99,7 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 - **Book texts** are bundled as chapter JSON in `public/books/`, generated from the Project Gutenberg plain-text files by `scripts/prepare-book.mjs`. The main Gutenberg site was down for maintenance on 2026-11-28, so the files came from the official pglaf.org mirror (same files). Underscore italics are dropped so highlight offsets line up with the text on screen.
 - **The Book tab keeps its name for every medium.** For a TV or podcast case it shows the "link a text" empty state (a transcript can be loaded as `.txt`).
 - **The Book:**
-  - Pages are about 1,800 characters of the chapter, numbered through the whole book.
+  - Pages are about 800 characters of the chapter (whole paragraphs, never split), numbered through the whole book. That keeps a page and its page-turn footer on screen at 1440×900, like frame 11. A very long paragraph can still make one page scroll.
   - The chapter name at the top is a menu for jumping chapters.
   - Reading past your current chapter asks first, because it moves your place (and so the spoiler line) forward.
   - "Highlight" makes a hunch-coloured mark. "Add a note" puts a numbered note in the margin.
@@ -108,6 +108,12 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
   - "Open them on the board" pins the chapter's clips to the board.
   - Selections spanning paragraphs are clipped to the first paragraph.
   - Keyboard users can still capture from the book via Quick Capture, because a browser can't select text in a non-editable page from the keyboard.
+  - Overlapping marks: where a new mark overlaps an older one, the newer one shows on top, so every mark stays at least partly visible (the frame shows no overlaps). The margin number sits at the end of the mark's visible part.
+  - Escape closes the selection toolbar and the mark bar.
+  - A `?chapter=` link past your current chapter (only possible by typing it) is ignored and the book opens at your saved place. Reading ahead only happens through the "Mark as reached?" prompt.
+  - On the first and last page, the disabled page-turn button shows just the arrow, with no page number.
+  - Removed "As a clipping instead" from the margin-note form. Phase 1 added it, but it isn't in frame 11. Quick Capture is still one click away for a clipping.
+  - The "Linked e-book" text says "Imported e-book (Project Gutenberg eBook #N)" for the bundled books, following the team vote (no real syncing).
 
 ## Timeline (Brianna)
 - **"Does not agree with"** (frame 09) lists accounts that put the same person in a different place at an overlapping time. It's never labelled a contradiction (R7).
