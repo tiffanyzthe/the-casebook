@@ -1,7 +1,7 @@
 /* AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use". */
 .dialog {
   max-width: calc(100vw - 64px);
-  max-height: calc(100vh - 64px);
+  max-height: calc(100dvh - 64px);
   padding: 0;
   border: 1px solid var(--rule-light);
   background: var(--paper-sheet);
@@ -16,7 +16,7 @@
 .inner {
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 66px);
+  max-height: calc(100dvh - 66px);
 }
 
 .head {
@@ -61,4 +61,12 @@
   justify-content: flex-end;
   gap: 20px;
   padding: 14px 28px 22px;
+}
+
+@media (pointer: coarse) {
+  .close {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
 }

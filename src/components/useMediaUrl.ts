@@ -1,7 +1,7 @@
 // AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Loads a photo or recording from IndexedDB as an object URL (revoked on unmount).
 import { useEffect, useState } from 'react'
-import { getMedia } from '../lib/media'
+import { getMedia, revokeLater } from '../lib/media'
 
 export function useMediaUrl(mediaId: string | undefined): { url: string | null; missing: boolean } {
   const [state, setState] = useState<{ url: string | null; missing: boolean }>({
@@ -23,7 +23,7 @@ export function useMediaUrl(mediaId: string | undefined): { url: string | null; 
     })
     return () => {
       live = false
-      if (url) URL.revokeObjectURL(url)
+      if (url) revokeLater(url)
     }
   }, [mediaId])
   return mediaId ? state : { url: null, missing: false }

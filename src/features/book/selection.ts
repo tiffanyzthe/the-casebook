@@ -49,5 +49,16 @@ export function readSelection(container: HTMLElement): TextSpot | null {
   const mid = rect.left - box.left + rect.width / 2
   const left = Math.max(10, Math.min(box.width - 360, mid - 180))
   const caret = Math.max(14, Math.min(346, mid - left))
-  return { paragraph, start, end, text, left, top: rect.bottom - box.top + 10, caret }
+  // On a touch screen the selection's end handle hangs below the text, so leave it room.
+  const coarse =
+    typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches
+  return {
+    paragraph,
+    start,
+    end,
+    text,
+    left,
+    top: rect.bottom - box.top + (coarse ? 34 : 10),
+    caret,
+  }
 }

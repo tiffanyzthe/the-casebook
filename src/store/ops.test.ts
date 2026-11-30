@@ -63,6 +63,23 @@ describe('deleting a clue cascades', () => {
   })
 })
 
+describe('saving a theory', () => {
+  it('drops citations of clues deleted while the draft was open', () => {
+    let s = buildSeed()
+    const draft = s.theories['s-t1']
+    expect(draft).toBeDefined()
+    if (!draft) return
+    s = ops.deleteEvidence(s, 's-e12')
+    s = ops.updateTheory(s, 's-t1', {
+      opportunity: draft.opportunity,
+      supportingEvidenceIds: [...draft.supportingEvidenceIds, 's-e12'],
+    })
+    expect(s.theories['s-t1']?.opportunity.evidenceIds).not.toContain('s-e12')
+    expect(s.theories['s-t1']?.supportingEvidenceIds).not.toContain('s-e12')
+    refsAreClean(s)
+  })
+})
+
 describe('deleting a character cascades', () => {
   it('cleans nodes, threads, said-by, people, relationships, lineup, club and theories', () => {
     let s = buildSeed()

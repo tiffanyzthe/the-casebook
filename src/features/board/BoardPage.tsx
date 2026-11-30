@@ -13,7 +13,14 @@ import {
   type OnConnectStart,
 } from '@xyflow/react'
 import '@xyflow/react/dist/base.css'
-import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
+import {
+  DndContext,
+  DragOverlay,
+  useDraggable,
+  type DragEndEvent,
+  type DragStartEvent,
+} from '@dnd-kit/core'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { useCaseUi } from '../../app/caseUi'
 import { Button } from '../../components/Button'
@@ -23,6 +30,8 @@ import { Menu } from '../../components/Menu'
 import { Portrait } from '../../components/Portrait'
 import { ThreadLine } from '../../components/ThreadLine'
 import { cx } from '../../lib/cx'
+import { pointerAt } from '../../lib/pointer'
+import { useDragSensors } from '../../lib/sensors'
 import { boardBackground, paperById, threadColour } from '../../lib/paper'
 import { toRoman } from '../../lib/roman'
 import { useCurrentCase } from '../../store/hooks'
@@ -37,7 +46,6 @@ import type { ThreadEdgeType } from './ThreadEdge'
 import { ThreadPopup, type ThreadDraft } from './ThreadPopup'
 import s from './Board.module.css'
 
-const DRAG_TYPE = 'application/x-casebook-card'
 type ThreadState =
   { kind: 'new'; source: string; target: string } | { kind: 'edit'; id: string } | null
 type TrayOrder = 'newest' | 'oldest' | 'chapter'
@@ -63,6 +71,26 @@ function Board() {
   const { fitView } = useReactFlow()
   const nodes = useStore(useShallow(selectCaseNodes(c.id)))
   const moveBoardNodes = useStore((st) => st.moveBoardNodes)
+  const addBoardNode = useStore((st) => st.addBoardNode)
+  const { screenToFlowPosition } = useReactFlow()
+  // Cards travel from the in-tray to the canvas with dnd-kit rather than HTML drag and drop,
+  // which an iPad's web view doesn't support reliably. A finger presses and holds to lift.
+  const sensors = useDragSensors()
+  const [lifted, setLifted] = useState<BoardNode['ref'] | null>(null)
+  const onTrayDragStart = (e: DragStartEvent) =>
+    setLifted((e.active.data.current as { ref: BoardNode['ref'] } | undefined)?.ref ?? null)
+  const onTrayDragEnd = (e: DragEndEvent) => {
+    setLifted(null)
+    const ref = (e.active.data.current as { ref: BoardNode['ref'] } | undefined)?.ref
+    const pt = pointerAt(e)
+    if (!ref || !pt) return
+    const onCanvas = document
+      .elementsFromPoint(pt.x, pt.y)
+      .some((el) => el instanceof HTMLElement && el.dataset.boardCanvas === 'true')
+    if (!onCanvas) return
+    const p = screenToFlowPosition({ x: pt.x, y: pt.y })
+    addBoardNode(c.id, ref, p.x - 100, p.y - 40)
+  }
 
   const doArrange = (by: ArrangeBy) => {
     setArrangeBy(by)
@@ -71,95 +99,163 @@ function Board() {
   }
 
   return (
-    <div className={s.layout}>
-      <Tray c={c} />
-      <section className={s.main} aria-labelledby="board-title">
-        <div className={s.head}>
-          <div>
-            <h1 id="board-title" className={s.title}>
-              Evidence board
-            </h1>
-            <p className={s.sub}>
-              Everyone and everything you have found.
-              <br />
-              Drag to arrange; draw threads to connect.
-            </p>
-          </div>
-          <div className={s.tools}>
-            <div className={s.modes} role="group" aria-label="Board mode">
-              <button
-                type="button"
-                aria-pressed={mode === 'move'}
-                className={cx(s.mode, mode === 'move' && s.modeOn)}
-                onClick={() => setMode('move')}
-              >
-                Move
-              </button>
-              <button
-                type="button"
-                aria-pressed={mode === 'draw'}
-                className={cx(s.mode, mode === 'draw' && s.modeOn)}
-                onClick={() => setMode('draw')}
-              >
-                ⁄ Draw thread
-              </button>
+    <DndContext
+      sensors={sensors}
+      onDragStart={onTrayDragStart}
+      onDragEnd={onTrayDragEnd}
+      onDragCancel={() => setLifted(null)}
+    >
+      <div className={s.layout}>
+        <Tray c={c} />
+        <section className={s.main} aria-labelledby="board-title">
+          <div className={s.head}>
+            <div>
+              <h1 id="board-title" className={s.title}>
+                Evidence board
+              </h1>
+              <p className={s.sub}>
+                Everyone and everything you have found.
+                <br />
+                Drag to arrange; draw threads to connect.
+              </p>
             </div>
-            <span className={s.arrange}>
-              <span className={s.arrangeLabel}>Arrange</span>
-              <Choice
-                label="Arrange by"
-                size="s"
-                value={arrangeBy as ArrangeBy}
-                onChange={doArrange}
-                options={[
-                  { value: 'person', label: 'Person' },
-                  { value: 'chapter', label: 'Chapter' },
-                  { value: 'type', label: 'Type' },
-                ]}
-              />
-            </span>
-            <span className={s.paperWrap}>
-              <button
-                ref={paperBtn}
-                type="button"
-                className={s.paperButton}
-                aria-expanded={paperOpen}
-                onClick={() => setPaperOpen((o) => !o)}
-              >
-                <span
-                  className={s.paperSwatch}
-                  style={{ background: paperById(c.boardBackground).colour }}
-                />{' '}
-                Paper ▾
-              </button>
-              {paperOpen && (
-                <PaperPopover c={c} onClose={() => setPaperOpen(false)} anchorRef={paperBtn} />
-              )}
-            </span>
+            <div className={s.tools}>
+              <div className={s.modes} role="group" aria-label="Board mode">
+                <button
+                  type="button"
+                  aria-pressed={mode === 'move'}
+                  className={cx(s.mode, mode === 'move' && s.modeOn)}
+                  onClick={() => setMode('move')}
+                >
+                  Move
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={mode === 'draw'}
+                  className={cx(s.mode, mode === 'draw' && s.modeOn)}
+                  onClick={() => setMode('draw')}
+                >
+                  ⁄ Draw thread
+                </button>
+              </div>
+              <span className={s.arrange}>
+                <span className={s.arrangeLabel}>Arrange</span>
+                <Choice
+                  label="Arrange by"
+                  size="s"
+                  value={arrangeBy as ArrangeBy}
+                  onChange={doArrange}
+                  options={[
+                    { value: 'person', label: 'Person' },
+                    { value: 'chapter', label: 'Chapter' },
+                    { value: 'type', label: 'Type' },
+                  ]}
+                />
+              </span>
+              <span className={s.paperWrap}>
+                <button
+                  ref={paperBtn}
+                  type="button"
+                  className={s.paperButton}
+                  aria-expanded={paperOpen}
+                  onClick={() => setPaperOpen((o) => !o)}
+                >
+                  <span
+                    className={s.paperSwatch}
+                    style={{ background: paperById(c.boardBackground).colour }}
+                  />{' '}
+                  Paper ▾
+                </button>
+                {paperOpen && (
+                  <PaperPopover c={c} onClose={() => setPaperOpen(false)} anchorRef={paperBtn} />
+                )}
+              </span>
+            </div>
           </div>
+          <Canvas c={c} mode={mode} trayDragging={!!lifted} />
+          <div className={s.legend}>
+            <span>
+              <ThreadLine certainty="confirmed" colour={threadColour(c.threadColour, 'ivory')} />{' '}
+              confirmed
+            </span>
+            <span>
+              <ThreadLine certainty="suspected" colour={threadColour(c.threadColour, 'ivory')} />{' '}
+              suspected
+            </span>
+            <span>
+              <ThreadLine certainty="testimony" colour={threadColour(c.threadColour, 'ivory')} />{' '}
+              testimony
+            </span>
+            <span className={s.legendNote}>Tap a thread’s label to edit or remove it.</span>
+          </div>
+        </section>
+      </div>
+      <DragOverlay dropAnimation={null}>{lifted && <LiftedCard ref_={lifted} />}</DragOverlay>
+    </DndContext>
+  )
+}
+
+/** The card under the finger while it travels from the in-tray to the board. */
+function LiftedCard({ ref_ }: { ref_: BoardNode['ref'] }) {
+  const e = useStore((st) => (ref_.type === 'evidence' ? st.evidence[ref_.id] : undefined))
+  const p = useStore((st) => (ref_.type === 'character' ? st.characters[ref_.id] : undefined))
+  return (
+    <div className={s.lifted}>
+      {e && <EvidenceClipping e={e} compact selected tilt={-3} />}
+      {p && (
+        <div className={cx(s.trayItem, s.trayPerson)}>
+          <Portrait name={p.name} size="s" />
+          <span>
+            <span className={s.personTrait}>{p.trait}</span>
+            <span className={s.personName}>{p.name}</span>
+          </span>
         </div>
-        <Canvas c={c} mode={mode} />
-        <div className={s.legend}>
-          <span>
-            <ThreadLine certainty="confirmed" colour={threadColour(c.threadColour, 'ivory')} />{' '}
-            confirmed
-          </span>
-          <span>
-            <ThreadLine certainty="suspected" colour={threadColour(c.threadColour, 'ivory')} />{' '}
-            suspected
-          </span>
-          <span>
-            <ThreadLine certainty="testimony" colour={threadColour(c.threadColour, 'ivory')} />{' '}
-            testimony
-          </span>
-          <span className={s.legendNote}>Click a thread’s label to edit or remove it.</span>
-        </div>
-      </section>
+      )}
     </div>
   )
 }
 
-function Canvas({ c, mode }: { c: Case; mode: BoardMode }) {
+/** One in-tray card: press and hold (or drag with a mouse) to carry it onto the board. */
+function TrayCard({
+  dragRef,
+  label,
+  className,
+  onOpen,
+  children,
+}: {
+  dragRef: BoardNode['ref']
+  label: string
+  className?: string
+  onOpen: () => void
+  children: ReactNode
+}) {
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
+    id: `${dragRef.type}:${dragRef.id}`,
+    data: { ref: dragRef },
+  })
+  return (
+    <div
+      ref={setNodeRef}
+      {...attributes}
+      {...listeners}
+      className={cx(s.trayItem, className, isDragging && s.trayItemAway)}
+      role="button"
+      tabIndex={0}
+      aria-label={label}
+      onClick={onOpen}
+      onKeyDown={(ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault()
+          onOpen()
+        }
+      }}
+    >
+      {children}
+    </div>
+  )
+}
+
+function Canvas({ c, mode, trayDragging }: { c: Case; mode: BoardMode; trayDragging: boolean }) {
   const storeNodes = useStore(useShallow(selectCaseNodes(c.id)))
   const conns = useStore(useShallow(selectCaseConnections(c.id)))
   const characters = useStore((st) => st.characters)
@@ -168,17 +264,14 @@ function Canvas({ c, mode }: { c: Case; mode: BoardMode }) {
   const updateSettings = useStore((st) => st.updateSettings)
   const moveBoardNodes = useStore((st) => st.moveBoardNodes)
   const removeBoardNode = useStore((st) => st.removeBoardNode)
-  const addBoardNode = useStore((st) => st.addBoardNode)
   const addConnection = useStore((st) => st.addConnection)
   const updateConnection = useStore((st) => st.updateConnection)
   const deleteConnection = useStore((st) => st.deleteConnection)
-  const { screenToFlowPosition } = useReactFlow()
   const [nodes, setNodes, onNodesChange] = useNodesState<Node<{ refId: string }>>(
     storeNodes.map(toFlow),
   )
   const [connectingFrom, setConnectingFrom] = useState<string | null>(null)
   const [thread, setThread] = useState<ThreadState>(null)
-  const [trayDragging, setTrayDragging] = useState(false)
 
   // Keep the canvas in step with the store (adds, removals, arrange, other screens' edits).
   useEffect(() => {
@@ -240,20 +333,6 @@ function Canvas({ c, mode }: { c: Case; mode: BoardMode }) {
     setThread({ kind: 'new', source: conn.source, target: conn.target })
   }
 
-  const onDrop = (e: DragEvent) => {
-    e.preventDefault()
-    setTrayDragging(false)
-    const raw = e.dataTransfer.getData(DRAG_TYPE)
-    if (!raw) return
-    try {
-      const ref = JSON.parse(raw) as BoardNode['ref']
-      const p = screenToFlowPosition({ x: e.clientX, y: e.clientY })
-      addBoardNode(c.id, ref, p.x - 100, p.y - 40)
-    } catch {
-      // not one of our cards
-    }
-  }
-
   const editing = thread?.kind === 'edit' ? conns.find((k) => k.id === thread.id) : undefined
   const defaultSource = `${c.chapterLabel} ${toRoman(c.currentChapter)}`
 
@@ -262,18 +341,7 @@ function Canvas({ c, mode }: { c: Case; mode: BoardMode }) {
       <div
         className={cx(s.canvas, mode === 'draw' && s.drawing, paper.dark && s.dark)}
         style={boardBackground(c.boardBackground, c.boardPattern)}
-        onDragOver={(e) => {
-          if (e.dataTransfer.types.includes(DRAG_TYPE)) {
-            e.preventDefault()
-            e.dataTransfer.dropEffect = 'copy'
-            setTrayDragging(true)
-          }
-        }}
-        onDragLeave={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as globalThis.Node | null))
-            setTrayDragging(false)
-        }}
-        onDrop={onDrop}
+        data-board-canvas="true"
       >
         <ReactFlow
           nodes={nodes}
@@ -320,7 +388,7 @@ function Canvas({ c, mode }: { c: Case; mode: BoardMode }) {
           <aside className={s.hint} aria-label="How to draw a thread">
             <p className={s.hintTitle}>How to draw a thread</p>
             <ol className={s.hintList}>
-              <li>Choose ⁄ Draw thread, or hover any card until its ○ appears.</li>
+              <li>Choose ⁄ Draw thread, or use the ○ on any card.</li>
               <li>Drag from the ○ to the person or clue it relates to.</li>
               <li>Let go, and say how they are linked: “owed money to”, “was seen with”.</li>
             </ol>
@@ -422,11 +490,6 @@ function Tray({ c }: { c: Case }) {
     chapter: 'By chapter',
   }
 
-  const dragStart = (e: DragEvent, ref: BoardNode['ref']) => {
-    e.dataTransfer.setData(DRAG_TYPE, JSON.stringify(ref))
-    e.dataTransfer.effectAllowed = 'copy'
-  }
-
   return (
     <aside className={s.tray} aria-labelledby="tray-h">
       <h2 id="tray-h" className={s.trayTitle}>
@@ -450,48 +513,29 @@ function Tray({ c }: { c: Case }) {
       </div>
       <div className={s.trayList}>
         {clips.map((e) => (
-          <div
+          <TrayCard
             key={e.id}
-            draggable
-            onDragStart={(ev) => dragStart(ev, { type: 'evidence', id: e.id })}
-            className={s.trayItem}
-            role="button"
-            tabIndex={0}
-            aria-label={`${e.body}. Drag onto the board, or press Enter to open.`}
-            onClick={() => ui.openClue(e.id)}
-            onKeyDown={(ev) => {
-              if (ev.key === 'Enter' || ev.key === ' ') {
-                ev.preventDefault()
-                ui.openClue(e.id)
-              }
-            }}
+            dragRef={{ type: 'evidence', id: e.id }}
+            label={`${e.body}. Press and hold, then drag onto the board, or tap to open.`}
+            onOpen={() => ui.openClue(e.id)}
           >
             <EvidenceClipping e={e} compact />
-          </div>
+          </TrayCard>
         ))}
         {people.map((p) => (
-          <div
+          <TrayCard
             key={p.id}
-            draggable
-            onDragStart={(ev) => dragStart(ev, { type: 'character', id: p.id })}
-            className={cx(s.trayItem, s.trayPerson)}
-            role="button"
-            tabIndex={0}
-            aria-label={`${p.name}, ${p.trait}. Drag onto the board, or press Enter to open.`}
-            onClick={() => ui.openCharacter(p.id)}
-            onKeyDown={(ev) => {
-              if (ev.key === 'Enter' || ev.key === ' ') {
-                ev.preventDefault()
-                ui.openCharacter(p.id)
-              }
-            }}
+            dragRef={{ type: 'character', id: p.id }}
+            className={s.trayPerson}
+            label={`${p.name}, ${p.trait}. Press and hold, then drag onto the board, or tap to open.`}
+            onOpen={() => ui.openCharacter(p.id)}
           >
             <Portrait name={p.name} size="s" />
             <span>
               <span className={s.personTrait}>{p.trait}</span>
               <span className={s.personName}>{p.name}</span>
             </span>
-          </div>
+          </TrayCard>
         ))}
         {clips.length === 0 && people.length === 0 && (
           <p className={s.trayEmpty}>

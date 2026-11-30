@@ -11,6 +11,7 @@ import {
   selectUnexplained,
   selectVisibleEvidence,
   isUnlocked,
+  meetingLineup,
 } from './selectors'
 
 describe('selectVisibleEvidence (the spoiler gate)', () => {
@@ -134,5 +135,28 @@ describe('club locks', () => {
     expect(isUnlocked(6, 8)).toBe(false)
     expect(isUnlocked(8, 8)).toBe(true)
     expect(isUnlocked(9, 5)).toBe(true)
+  })
+})
+
+describe('club meeting lineup (spoiler-safe)', () => {
+  it('never names a suspect who first appears after the meeting chapter', () => {
+    let s = buildSeed()
+    s = ops.addCharacter(
+      s,
+      {
+        caseId: STYLES,
+        name: 'A Late Stranger',
+        trait: 'the late arrival',
+        role: 'suspect',
+        firstChapter: 6,
+      },
+      'late-suspect',
+    )
+    expect(s.lineups[STYLES]?.rankedSuspectIds).toContain('late-suspect')
+    for (let ch = 1; ch <= 5; ch++) {
+      expect(meetingLineup(s, STYLES, ch)).not.toContain('late-suspect')
+    }
+    const ranked = meetingLineup(s, STYLES, 3)
+    expect(ranked.every((id) => (s.characters[id]?.firstChapter ?? 99) <= 3)).toBe(true)
   })
 })

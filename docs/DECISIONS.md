@@ -12,6 +12,17 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 - **Voice transcription: in.** Chrome's Web Speech API transcribes live while you record. It sends audio to Google's servers and needs a connection, so it's an add-on: if it's missing, offline, or fails, the audio is still saved and the transcript stays empty and editable, with a one-line note saying why. Recording itself (MediaRecorder) is fully local.
 - **Branching:** for the initial build, phases were committed straight to `main` at Tiffany's request instead of `feat/*` branches.
 
+### iPad (decided 2026-11-29, Brianna)
+- **The Casebook is an iPad app, not a desktop web app.** The React code ships inside Capacitor's native iOS shell (`ios/`, iPad only, landscape, iOS 16+). The web build still works, so `npm run dev` stays the everyday way to work on it. Every Hi-Fi 2 frame is 1194×834 (iPad Pro 11" in landscape), so screens use the frames' exact px values; Brianna's screens (Timeline, Theories, Recap, Club) were brought to them in this change, and the shared shell and teammates' screens keep their current sizes until their owners review.
+- **Touch first.** Drags start with a short press and hold (180ms), so a swipe still scrolls a list; a mouse or trackpad drags at once (`src/lib/sensors.ts`). Small controls get an invisible 44px tap area (`.tap-target`, menus, the modal close, the board's ○ handle). Hover-only hints were replaced: the board's ○ handle is always filled on touch screens, and wording says "tap" rather than "click".
+- **No HTML5 drag and drop.** iPad web views don't support it reliably, so the board's in-tray now carries cards with dnd-kit, like Sort, Timeline and Theories.
+- **The Book on touch:** a long-press selection (and dragging its handles) opens the clipping toolbar, which sits a little lower so the selection handle doesn't cover it.
+- **Voice notes:** live transcription (Web Speech) isn't available inside the iOS app, so the existing fallback applies: the audio is kept and the transcript stays empty and editable. The blocked-microphone message points to the iPad's Settings instead of Chrome's address bar.
+- **Photos and recordings** are stored in IndexedDB as bytes plus their type rather than as Blob objects, because some WebKit storage refuses Blobs. Older saved Blobs still load.
+- **Mono letter-spacing** (`--tracking-mono`) is now Figma's Ed/Mono 2% (about 0.23px) instead of 0.12em, which made "TESTIMONY · CH. I" wrap on narrow cards. This touches every mono label, so the owners of Board, Sort and Cast should glance at theirs.
+- **Tests:** Playwright runs an `ipad` project (WebKit, iPad Pro 11 landscape, touch) and a `chromium` project at the same size. WebKit won't let a test fake a touch, so the touch-drag tests run in Chromium. Two WebKit messages that only happen when a test reloads the page mid-load are ignored (see `e2e/helpers.ts`).
+- **SPEC R1** now names the iPad. The team should confirm that wording, since R1 is part of the approved list.
+
 ### Stack
 - **TypeScript pinned to 6.0.x.** The newest TypeScript (7.x) isn't supported by `typescript-eslint` yet, and CLAUDE.md requires ESLint.
 - **Linting with ESLint, not oxlint.** The current Vite template ships oxlint, but CLAUDE.md requires ESLint + Prettier.
@@ -116,7 +127,7 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
   - The "Linked e-book" text says "Imported e-book (Project Gutenberg eBook #N)" for the bundled books, following the team vote (no real syncing).
 
 ## Timeline (Brianna)
-- **"Does not agree with"** (frame 09) lists accounts that put the same person in a different place at an overlapping time. It's never labelled a contradiction (R7).
+- **"Does not agree with"** (frame 09) lists accounts that put the same person in a different place at an overlapping time. It's never labelled a contradiction (R7). Each reads "<the note> — per <speaker>, Ch. X", as in frame 09, and tapping one opens it in the panel even if it isn't at the chosen minute.
 - **Timeline rows** are people. A clue naming several people appears on each of their rows, and clues naming nobody sit on a "Not tied to anyone" row. A span's label is its place plus "— per <speaker>" for claims. A single moment shows a short description instead.
 - **Timeline line styles:** a reader's own hunch with a time is drawn dotted red, a third style beside frame 08's "shown by the story" (solid) and "someone's claim" (dashed), so all three categories differ by line, not colour alone.
 - **Overlapping accounts** (two places for the same person at the same time) are hatched with the caption "two accounts overlap", never "contradiction" (R7). The crime window is shaded with the reader's own label.
@@ -126,14 +137,21 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 - **Moment view (frame 09):**
   - "change status" switches between Verified and Unverified.
   - "Use in a theory →" lists your theories and adds the clue as supporting evidence. With no theories it offers "Start a theory".
-  - The panel title is the clue's own text, because clues have no separate title.
+  - The panel title is the clue's own text, because clues have no separate title. A note over 70 characters steps down to 19px so the panel stays readable.
+  - The account being looked at is kept in the address (`?clue=`), so it survives the app being reloaded.
+- **"Mark the time of death"** (no frame shows a control for it): a small italic link beside "rename" opens a pop-up with From / Until (15-minute steps) and a name, plus Save and "Remove it". Without it a new case could never show the shaded window R7 asks for. An unnamed window is called "estimated time of death". The two links sit side by side so their finger-sized tap areas don't overlap.
+- **Overlapping spans in one row** are stacked into as many lanes as they need (each label counts as taking room), and the row grows 38px per extra lane. Frame 08 only shows rows with one or two spans.
+- **Unplaced clippings** clip their note to four lines, with "Hour unknown" as the card's own caption line (frame 08); a tap opens the whole note.
+- **Legend:** the third item ("your hunch") doesn't fit on frame 08's single header line at 1194px, so the legend and hours menu wrap to a second line under the title, right-aligned.
 
 ## Theories (Brianna)
 - **"Leaves unexplained"** is deterministic. It lists clues filed as fact or testimony, up to the reader's chapter, that another theory cites or that involve this theory's suspect, and that this theory doesn't cite. This reproduces what frame 10 shows.
 - **Theories:**
   - Each theory column shows the first four clues it accounts for and four it leaves unexplained, with "and N more".
   - "Revise the case" opens an editor whose second tab, "Make your case", assembles the argument, motive, means and opportunity with their cited clues, plus everything still unexplained (R8).
-  - Up/down buttons next to each suspect are the keyboard alternative to dragging.
+  - Up/down buttons next to each suspect are the keyboard alternative to dragging. The drag grip is frame 10's ≡ glyph; a finger presses and holds it to lift the suspect.
+  - "Shared with the club ✓" only shows while the shared lineup still matches your current order at this chapter; re-ranking afterwards brings back "Share with the club".
+  - The clue picker in "Revise the case" shows every clue the theory cites as a removable chip, even a hunch added from the timeline or a clue from a chapter you've since moved back from.
   - "Answer in the margin" saves your answer under that suspect and chapter.
   - "Share with the club" only appears for a case that has a club.
 - **"+ Draft a new hypothesis"** asks which suspect it's about. A case with no suspects offers "+ Mark a suspect first", linking to Cast.
@@ -146,9 +164,13 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
   - "Open questions" are your hunches that contain a question, shown whole.
   - Grouping by Character / Time / Place changes the right-hand page.
   - "Continue to Chapter N" opens The Book there. Page numbers at the foot are decorative.
+  - The chosen chapter and grouping are kept in the address (`?upto=3&by=place`), so they survive a reload; anything unexpected there falls back to "where you are" and Time. Switching cases starts fresh.
 
 ## Club (Brianna)
 - **Club members** (Priya, Ben, Sofía) are invented first names, not real people.
 - **Club page (no frame):**
   - It shows you and each member, how far they've read, and their shared lineup (locked, with an explanation, until your chapter reaches theirs).
   - "Meeting mode" lines up the unlocked lineups side by side. It also lists questions and unchecked accounts from your notes, only up to the lowest chapter anyone present has reached, through the same spoiler gate as the recap.
+  - In meeting mode your own column shows your lineup as it stood at that safe chapter, leaving out anyone introduced later (`meetingLineup` in `selectors.ts`, unit-tested), so a slower reader can't learn of a later suspect from it. A line under it says which chapter it's from.
+  - Meeting mode is kept in the address (`?meeting=1`), so it survives a reload.
+- **Every screen of Brianna's starts fresh when you switch cases** (the timeline marker, an open editor, the recap's chapter, meeting mode); before, they carried over from the previous case.

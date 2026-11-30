@@ -1,37 +1,80 @@
 /* AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use". */
+/* Sizes are frame 08's, which is drawn at the iPad's own 1194×834. */
 .page {
-  padding-top: 20px;
+  padding-top: 14px;
 }
 .head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 24px;
+  gap: 8px 20px;
   padding-bottom: 12px;
-  border-bottom: 2px solid var(--ink-charcoal);
+  border-bottom: 1.5px solid var(--rule-strong);
 }
 .titleRow {
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
 }
 .title {
-  font-size: 46px;
+  font-size: 40px;
+  line-height: 44px;
   font-weight: 900;
   font-style: italic;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+  letter-spacing: -0.8px;
+  /* A renamed title of up to 60 characters wraps rather than running off the screen. */
+  max-width: 560px;
+  overflow-wrap: anywhere;
+}
+.titleLinks {
+  /* Side by side, so each link's finger-sized tap area never covers the other. */
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex: none;
 }
 .rename {
-  margin-top: 18px;
   border: 0;
   background: none;
   padding: 0;
   font-style: italic;
-  font-size: 13.5px;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
   text-decoration: underline;
   text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.windowWrap {
+  position: relative;
+}
+.windowPop {
+  top: calc(100% + 10px);
+  left: 0;
+}
+.windowForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.windowTimes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.windowHint {
+  font-style: italic;
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--ink-brown);
+}
+.windowActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
 }
 .renameForm {
   display: flex;
@@ -42,31 +85,34 @@
   font-family: var(--font-display);
   font-weight: 900;
   font-style: italic;
-  font-size: 36px;
+  font-size: 34px;
   border: 0;
   border-bottom: 1.5px solid var(--accent-red);
   background: transparent;
   width: 520px;
+  max-width: 60vw;
 }
 .renameInput:focus-visible {
   outline: none;
 }
 .intro {
-  max-width: 230px;
-  margin-top: 14px;
+  width: 190px;
+  flex: none;
   font-style: italic;
-  font-size: 13.5px;
-  line-height: 1.35;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
 }
 .legend {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   flex-wrap: wrap;
   justify-content: flex-end;
+  margin-left: auto;
   font-style: italic;
-  font-size: 13.5px;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
 }
 .legend > span {
@@ -76,37 +122,48 @@
 }
 .legendStory {
   display: inline-block;
-  width: 32px;
+  width: 28px;
   height: 3px;
   background: var(--ink-black);
 }
+.rangeLabel {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-left: 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--ink-black);
+  position: relative;
+}
 .range {
   appearance: none;
+  -webkit-appearance: none;
   border: 0;
-  border-bottom: 1px solid var(--ink-charcoal);
   background: transparent;
-  padding: 2px 18px 2px 0;
-  font-weight: 600;
-  font-size: 13.5px;
-  letter-spacing: 0.06em;
+  padding: 0 14px 0 0;
+  margin-right: -14px;
   font-style: normal;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
   color: var(--ink-black);
   cursor: pointer;
-  background-image:
-    linear-gradient(45deg, transparent 50%, var(--ink-charcoal) 50%),
-    linear-gradient(135deg, var(--ink-charcoal) 50%, transparent 50%);
-  background-position:
-    calc(100% - 8px) 55%,
-    calc(100% - 4px) 55%;
-  background-size:
-    4px 4px,
-    4px 4px;
-  background-repeat: no-repeat;
+  position: relative;
+  z-index: 1;
+}
+.rangeCaret {
+  font-style: normal;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--ink-brown);
+  pointer-events: none;
 }
 .body {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
-  margin-top: 16px;
+  grid-template-columns: 188px minmax(0, 1fr);
+  padding-top: 16px;
 }
 .side {
   padding-right: 22px;
@@ -118,100 +175,125 @@
 .sideTitle {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 13.5px;
-  letter-spacing: 0.1em;
+  font-size: 12.5px;
+  line-height: 18px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--ink-charcoal);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule-strong);
 }
 .unplacedList {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   max-height: 480px;
   overflow-y: auto;
-  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 4px 4px 0;
 }
 .unplaced {
   position: relative;
   cursor: grab;
-  touch-action: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Frame 08 shows each unplaced card as a short headline; long notes are clipped to four lines
+   (the whole note opens with a tap). */
+.unplaced [class*='body'] {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 .lifted {
   cursor: grabbing;
 }
-.unknown {
-  display: block;
-  margin-top: -4px;
-  padding: 0 14px 8px;
-  font-style: italic;
-  font-size: 12.5px;
-  color: var(--ink-brown);
-}
 .slot {
-  height: 70px;
-  border: 1.5px dashed var(--ink-faint);
+  height: 80px;
+  border: 1px dashed var(--ink-faint);
   flex: none;
 }
 .hint {
   font-style: italic;
-  font-size: 13.5px;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
+}
+.addEvent {
+  align-self: flex-start;
+  font-size: 15px;
+  color: var(--ink-black);
 }
 .chart {
   padding-left: 22px;
   min-width: 0;
 }
 .axis {
-  border-bottom: 1.5px solid var(--ink-charcoal);
-  height: 40px;
+  border-bottom: 1px solid var(--rule-strong);
+  height: 36px;
   position: relative;
 }
 .track {
   position: relative;
   height: 100%;
   cursor: ew-resize;
-  margin-right: 24px;
+  margin-right: 16px;
+  /* Dragging the marker with a finger must not scroll the page. */
+  touch-action: none;
 }
 .hour {
   position: absolute;
-  bottom: 8px;
+  top: 8px;
   transform: translateX(-50%);
   font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.06em;
+  font-size: 12.5px;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
 }
 .scrubTag,
 .dropTag {
   position: absolute;
-  bottom: -2px;
+  top: 10px;
   transform: translateX(-50%);
   z-index: 3;
-  padding: 3px 8px;
+  padding: 3px 7px;
   border: 0;
   background: var(--accent-red);
   color: var(--ink-inverse);
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: 11.5px;
+  line-height: 14px;
+  letter-spacing: 0.23px;
+  text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
+}
+/* A finger-sized grip around the small marker. */
+.scrubTag::after {
+  content: '';
+  position: absolute;
+  inset: -14px -8px;
 }
 .scrubTag:hover {
   background: var(--accent-burgundy);
 }
 .dropTag {
-  bottom: 22px;
+  top: 46px;
+  transform: translateX(calc(-100% - 6px));
+  padding: 0;
   background: none;
   color: var(--accent-red);
   pointer-events: none;
 }
 .rows {
   position: relative;
-  margin-right: 24px;
+  margin-right: 16px;
 }
 .grid {
   position: absolute;
@@ -245,7 +327,8 @@
   right: 6px;
   font-style: italic;
   font-size: 12.5px;
-  color: var(--accent-burgundy);
+  line-height: 17px;
+  color: var(--accent-red);
 }
 .scrubLine {
   position: absolute;
@@ -255,22 +338,34 @@
   background: var(--accent-red);
   z-index: 2;
 }
+.dropTick {
+  position: absolute;
+  top: 8px;
+  height: 80px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent-red);
+  z-index: 4;
+}
 .row {
   display: flex;
-  min-height: 86px;
   border-bottom: 1px solid var(--rule-light);
   position: relative;
 }
-.row:last-child {
-  padding-bottom: 24px;
-}
 .rowName {
   flex: none;
-  padding-top: 26px;
+  padding: 22px 12px 0 0;
   font-weight: 600;
-  font-size: 13.5px;
-  letter-spacing: 0.1em;
+  font-size: 12.5px;
+  line-height: 18px;
+  letter-spacing: 1px;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  align-self: flex-start;
 }
 .lane {
   position: relative;
@@ -278,7 +373,7 @@
 }
 .span {
   position: absolute;
-  height: 26px;
+  height: 34px;
   border: 0;
   background: none;
   padding: 0;
@@ -288,23 +383,28 @@
 }
 .spanLabel {
   position: absolute;
-  bottom: 9px;
-  left: 0;
+  top: 0;
+  left: 2px;
   white-space: nowrap;
-  font-size: 14.5px;
+  font-size: 15px;
+  line-height: 21px;
   max-width: 420px;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.story .spanLabel {
+  font-weight: 500;
+  line-height: 20px;
 }
 .line {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 2px;
+  bottom: 4px;
   height: 0;
 }
 .story .line {
-  border-bottom: 2.5px solid var(--ink-black);
+  border-bottom: 3px solid var(--ink-black);
 }
 .claim .line {
   border-bottom: 1.5px dashed var(--accent-burgundy);
@@ -317,15 +417,18 @@
   font-style: italic;
   color: var(--accent-burgundy);
 }
+.hunch .spanLabel {
+  color: var(--accent-red);
+}
 .story::before,
 .story::after,
 .claim::before,
 .claim::after {
   content: '';
   position: absolute;
-  bottom: -3px;
+  bottom: 1px;
   width: 1.5px;
-  height: 11px;
+  height: 8px;
   background: currentColor;
 }
 .story {
@@ -350,8 +453,8 @@
   display: none;
 }
 .point::before {
-  left: -6px !important;
-  bottom: -4px !important;
+  left: -5.5px !important;
+  bottom: 0 !important;
   width: 11px !important;
   height: 11px !important;
   border-radius: 50%;
@@ -362,8 +465,12 @@
   display: none;
 }
 .point .spanLabel {
-  left: 10px;
-  bottom: 2px;
+  top: auto;
+  left: 12px;
+  bottom: -2px;
+  font-size: 12.5px;
+  line-height: 17px;
+  font-style: italic;
 }
 .span:hover .spanLabel,
 .span:focus-visible .spanLabel {
@@ -388,7 +495,8 @@
   white-space: nowrap;
   font-style: italic;
   font-size: 12.5px;
-  color: var(--accent-burgundy);
+  line-height: 17px;
+  color: var(--accent-red);
 }
 .emptyChart {
   padding: 40px 0;
@@ -396,6 +504,7 @@
 .note {
   margin-top: 10px;
   font-style: italic;
-  font-size: 13px;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
 }

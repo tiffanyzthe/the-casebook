@@ -4,7 +4,7 @@ This is the guide Claude Code reads at the start of every session. Read it fully
 Detailed requirements and acceptance checks are in `docs/SPEC.md`. Design decisions and deviations are logged in `docs/DECISIONS.md`.
 
 ## What this is
-The Casebook is a desktop web app that helps readers of murder mysteries keep track of evidence while they read.
+The Casebook is an iPad app that helps readers of murder mysteries keep track of evidence while they read. It is written in React and ships as a native iPad app through Capacitor (see "Stack"), landscape, at 1194×834 (iPad Pro 11"), the size every Hi-Fi 2 frame is drawn at.
 It is the final project for HCI at UPenn (team of 3). It is **not a game**. Critique feedback said the hi-fi looked like a game, so the UI has to read clearly as a reading companion for tracking evidence.
 
 Persona: Charlotte, a college student who reads mysteries in short bursts, paced by her book club. She forgets names between sessions, remembers people by trait ("the nosy cook"), finds note-taking "too much work", and avoids looking things up online because of spoilers.
@@ -18,19 +18,20 @@ Core loop: capture a clue in seconds (auto-stamped with the current chapter) →
    (Use the comment syntax that fits the file type. Leave `<teammate>` for the human to fill in, or use the git user name.) Keep the Co-Authored-By trailer on commits.
 3. **Everything visible must work.** TAs will use the app themselves and won't follow a script. No dead buttons, no "coming soon", no console errors, no crash on odd input. If a control in the Figma can't be built in time, raise it with the team. Don't ship it fake.
 4. **Realistic data.** Seed data uses public-domain mysteries (see "Seed data"). Never paste text from copyrighted books.
-5. **Runs on the intended device:** a desktop browser, Chrome first. Design for 1440×900 and make sure it still works at 1280×800.
+5. **Runs on the intended device:** an iPad, as a native app (Capacitor's iOS shell, which renders with WebKit). Design for 1194×834 landscape (iPad Pro 11") using the Figma frames' exact px values, and make sure it still works at 1180×820 (iPad Air). Touch first: no hover-only controls, tap targets of at least 44px, drags start with a press and hold so lists still scroll. It must also stay usable with a hardware keyboard or trackpad. Nothing may scroll sideways.
 6. **Fast.** No interaction should take more than about 200ms of perceived wait. No network calls are needed for the core app.
 
 ## Stack (decided; don't swap libraries without the team agreeing)
-- Vite + React + TypeScript (strict). Node 20+.
+- Vite + React + TypeScript (strict). Node 22.22+ (jsdom, used by the unit tests, needs it).
+- Native iPad app: Capacitor (`@capacitor/core`, `@capacitor/ios`, `@capacitor/cli`). `capacitor.config.ts` points it at `dist/`; the Xcode project lives in `ios/` (iPad only, landscape, iOS 16+). Running it needs full Xcode (see README "Run it on iPad").
 - Routing: `react-router-dom`.
 - State: `zustand` with `persist` middleware (localStorage) for all structured case data. Media blobs (photos, voice notes) go in IndexedDB through `idb-keyval`, and only their ids are stored in zustand.
 - Evidence board: `@xyflow/react` (React Flow): custom card nodes, custom labeled edges, drag-from-tray onto the canvas.
-- Drag and drop outside the board (sorting columns, suspect lineup): `@dnd-kit/core` + `@dnd-kit/sortable`.
+- Drag and drop outside the board (sorting columns, suspect lineup, timeline, in-tray to board): `@dnd-kit/core` + `@dnd-kit/sortable`, always with the touch-aware sensors from `src/lib/sensors.ts`. Never use HTML5 drag and drop (`draggable`, `dataTransfer`): iPad web views don't support it reliably.
 - Styling: plain CSS Modules + design tokens as CSS custom properties in `src/styles/tokens.css`. No Tailwind, no UI kit. At most **3 typefaces** (critique feedback).
 - Icons: use whatever the Figma style guide uses. If it's unclear, use `lucide-react` and log it in DECISIONS.md.
-- Voice: `MediaRecorder` API. Photos: `<input type="file" accept="image/*">` plus drag-drop. Automatic transcription is OUT unless the team says otherwise.
-- Tests: `vitest` for store logic (especially the spoiler filter). Playwright for smoke tests of the main scenario.
+- Voice: `MediaRecorder` API. Photos: `<input type="file" accept="image/*">` plus drag-drop. Live transcription (Web Speech API) is an add-on that isn't available inside the iOS app; the recording is always kept and the transcript stays editable.
+- Tests: `vitest` for store logic (especially the spoiler filter). Playwright for smoke tests of the main scenario: the `ipad` project (WebKit, iPad Pro 11 landscape, touch) is the real target; the `chromium` project at the same size is a second check and runs the touch-drag tests.
 - ESLint + Prettier (format on save keeps diffs between teammates small).
 
 ## Architecture
@@ -82,7 +83,7 @@ All spoiler logic goes through ONE selector, `selectVisibleEvidence(caseId, upto
 - Changing `store/types.ts` affects everyone: keep changes additive, give new fields default values in the persist `migrate`, bump the persist `version`, and mention it in the PR description.
 - Every list or view needs a designed empty state, because a brand-new case has no data.
 - Accessibility basics: real buttons, visible focus, labels on inputs, Escape closes modals, color is never the only signal (fact/testimony/conjecture also differ by label or line style).
-- Before saying a task is done: run `npm run typecheck && npm run lint && npm test`, then open the page in the browser (Playwright MCP if available) and check there are no console errors.
+- Before saying a task is done: run `npm run typecheck && npm run lint && npm test`, then open the page at 1194×834 in WebKit (Playwright's `ipad` project, or the iOS simulator) and check there are no console errors and nothing scrolls sideways.
 
 ## Git workflow (3 teammates)
 - `main` is always demo-able and auto-deploys. Work on `feat/<area>` branches and merge through small PRs.
@@ -90,6 +91,8 @@ All spoiler logic goes through ONE selector, `selectVisibleEvidence(caseId, upto
 - Don't reformat files outside the task, since that causes merge conflicts.
 
 ## Commands
-- `npm run dev`: local dev server
+- `npm run dev`: local dev server (open it at 1194×834, or in the iPad simulator's Safari)
+- `npm run build && npx cap sync ios`: copy the built app into the iOS project
+- `npx cap open ios`: open the iPad app in Xcode (then Run)
 - `npm run build && npm run preview`: production check
 - `npm run typecheck`, `npm run lint`, `npm test`, `npm run e2e`

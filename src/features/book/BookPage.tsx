@@ -277,6 +277,31 @@ function Reader({
       if (found) setFocusHl(null)
     }, 0)
   }
+  // iPad: a long-press selection (and dragging its handles) fires no mouseup, so follow the
+  // selection itself. A collapsed selection is ignored here, because tapping a toolbar button
+  // collapses it before the tap lands; the toolbar's own actions clear it instead.
+  useEffect(() => {
+    let timer = 0
+    const onChange = () => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        const sel = window.getSelection()
+        if (!pageRef.current || !sel || sel.isCollapsed) return
+        const found = readSelection(pageRef.current)
+        if (!found) return
+        setSpot(found)
+        setNoting(false)
+        setClipOpen(false)
+        setDone(null)
+        setFocusHl(null)
+      }, 250)
+    }
+    document.addEventListener('selectionchange', onChange)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('selectionchange', onChange)
+    }
+  }, [])
   const guess = spot ? detectPeople(paragraphs[spot.paragraph] ?? '', cast)[0] : undefined
   const guessName = guess ? cast.find((p) => p.id === guess)?.name : undefined
   const clear = () => {
