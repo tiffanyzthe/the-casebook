@@ -164,7 +164,6 @@ export function SortPage() {
               {byCat.inbox.length === 0 ? 'all filed' : `${byCat.inbox.length} unfiled`}
             </span>
           </div>
-          <div className={s.slot} aria-hidden="true" />
           {byCat.inbox.map((e) => (
             <DraggableCard key={e.id} e={e} onOpen={() => ui.openClue(e.id)} />
           ))}

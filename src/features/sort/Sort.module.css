@@ -20,9 +20,11 @@
   font-size: 14px;
   color: var(--ink-brown);
 }
+/* Frame 06: the in-tray is one row; more clippings scroll sideways inside it. */
 .tray {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   align-items: stretch;
   gap: 14px 18px;
   margin-top: 16px;
@@ -49,11 +51,6 @@
   font-style: italic;
   font-size: 22px;
 }
-.slot {
-  flex: none;
-  width: 240px;
-  border: 1.5px dashed var(--ink-faint);
-}
 .trayEmpty {
   display: flex;
   flex-direction: column;
@@ -68,20 +65,23 @@
 }
 .columns {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 40px;
   margin-top: 26px;
 }
 .col {
-  padding: 0 20px 40px;
-  border-left: 1px solid var(--rule-light);
+  position: relative;
+  padding-bottom: 40px;
   min-height: 360px;
 }
-.col:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-.col:last-child {
-  padding-right: 0;
+/* The rule sits in the middle of the gap, so all three columns are the same width. */
+.col + .col::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -20px;
+  border-left: 1px solid var(--rule-light);
 }
 .colHead {
   display: flex;
@@ -132,8 +132,13 @@
 .card:hover > div {
   border-color: var(--ink-charcoal);
 }
+/* Frame 06: a dragged card leaves a dashed outline where it was. */
 .dragging {
-  opacity: 0.35;
+  outline: 1.5px dashed var(--ink-faint);
+  outline-offset: -1px;
+}
+.dragging > * {
+  visibility: hidden;
 }
 .overlay {
   width: 300px;
