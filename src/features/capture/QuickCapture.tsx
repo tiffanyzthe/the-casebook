@@ -41,7 +41,7 @@ export function QuickCapture({
   onClose: () => void
 }) {
   return (
-    <Modal open={options !== null} onClose={onClose} title="Quick capture" bare width={640}>
+    <Modal open={options !== null} onClose={onClose} title="Quick capture" bare width={600}>
       {options && <CaptureForm caseId={caseId} options={options} onClose={onClose} />}
     </Modal>
   )
@@ -108,11 +108,25 @@ function CaptureForm({
     }
   }
 
-  const onDrop = (e: DragEvent) => {
-    e.preventDefault()
-    setDragging(false)
-    void takeFile(e.dataTransfer.files[0])
-  }
+  // On the photo tab the whole card takes the drop, so a photo that misses the dashed box
+  // doesn't make the browser open it in place of the app.
+  const dropProps =
+    tab === 'photo'
+      ? {
+          onDragOver: (e: DragEvent) => {
+            e.preventDefault()
+            setDragging(true)
+          },
+          onDragLeave: (e: DragEvent) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false)
+          },
+          onDrop: (e: DragEvent) => {
+            e.preventDefault()
+            setDragging(false)
+            void takeFile(e.dataTransfer.files[0])
+          },
+        }
+      : {}
 
   const time: TimeRange | undefined =
     start === '' ? undefined : { start, end: end !== '' && end > start ? end : start }
@@ -147,15 +161,16 @@ function CaptureForm({
       return
     }
 
+    if (saidBy === NEW_PERSON && !newName.trim()) {
+      setError('Give the new person a name, or pick someone from the list.')
+      return
+    }
     let speaker = saidBy && saidBy !== NEW_PERSON ? saidBy : undefined
     setSaving(true)
     try {
+      // Store the media first: if that fails, no half-made person is left in the cast.
+      const mediaId = blob ? await putMedia(blob) : undefined
       if (saidBy === NEW_PERSON) {
-        if (!newName.trim()) {
-          setError('Give the new person a name, or pick someone from the list.')
-          setSaving(false)
-          return
-        }
         speaker = addCharacter({
           caseId,
           name: newName.trim(),
@@ -164,7 +179,6 @@ function CaptureForm({
           firstChapter: chapter,
         })
       }
-      const mediaId = blob ? await putMedia(blob) : undefined
       const people = new Set<string>([
         ...detectPeople(text, cast),
         ...(tab === 'event' ? eventPeople : []),
@@ -198,7 +212,7 @@ function CaptureForm({
   const recLabel = `${Math.floor(rec.elapsed / 60)}:${String(rec.elapsed % 60).padStart(2, '0')}`
 
   return (
-    <div className={s.card}>
+    <div className={s.card} {...dropProps}>
       <header className={s.head}>
         <h2 className={s.title}>Quick capture</h2>
         <ChapterStamp chapter={chapter} label={c.chapterLabel} />
@@ -216,6 +230,9 @@ function CaptureForm({
             aria-selected={tab === t.id}
             className={cx(s.tab, tab === t.id && s.tabOn)}
             onClick={() => {
+              // Leaving the voice tab ends a recording (the audio is kept), so the mic never
+              // keeps listening out of sight.
+              if (rec.state === 'recording') rec.stop()
               setTab(t.id)
               setError(null)
             }}
@@ -305,6 +322,7 @@ function CaptureForm({
             {rec.speechNote && <p className={s.hint}>{rec.speechNote}</p>}
             <TextArea
               label="Transcript"
+              className={s.transcript}
               value={transcript + (rec.interim ? (transcript ? ' ' : '') + rec.interim : '')}
               onChange={(e) => setTranscript(e.target.value)}
               placeholder={
@@ -320,15 +338,7 @@ function CaptureForm({
 
         {tab === 'photo' && (
           <div className={s.photo}>
-            <div
-              className={cx(s.drop, dragging && s.dropOn)}
-              onDragOver={(e) => {
-                e.preventDefault()
-                setDragging(true)
-              }}
-              onDragLeave={() => setDragging(false)}
-              onDrop={onDrop}
-            >
+            <div className={cx(s.drop, dragging && s.dropOn)}>
               {photo ? (
                 <img src={photo.url} alt="Preview of the photo" className={s.preview} />
               ) : (

@@ -63,6 +63,7 @@ export function useRecorder(onFinalText: (text: string) => void) {
   const timer = useRef<number | null>(null)
   const recognition = useRef<SpeechRecognitionLike | null>(null)
   const recording = useRef(false)
+  const mounted = useRef(true)
   const onText = useRef(onFinalText)
   useEffect(() => {
     onText.current = onFinalText
@@ -86,7 +87,9 @@ export function useRecorder(onFinalText: (text: string) => void) {
   }, [])
 
   useEffect(() => {
+    mounted.current = true
     return () => {
+      mounted.current = false
       if (recorder.current && recorder.current.state !== 'inactive') recorder.current.stop()
       stopAll()
     }
@@ -165,6 +168,11 @@ export function useRecorder(onFinalText: (text: string) => void) {
     } catch (err) {
       const name = err instanceof DOMException ? err.name : ''
       setState(name === 'NotAllowedError' || name === 'SecurityError' ? 'denied' : 'error')
+      return
+    }
+    // Closed while the permission prompt was up: release the mic instead of recording unseen.
+    if (!mounted.current) {
+      s.getTracks().forEach((t) => t.stop())
       return
     }
     stream.current = s

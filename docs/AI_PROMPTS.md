@@ -43,3 +43,12 @@ Answers given during planning:
 - "Open the club" opens a small club page with meeting mode.
 - The Book bundles both Gutenberg texts, and new cases can load a `.txt` file.
 - Live Web Speech transcription is acceptable.
+
+## 2026-11-29 · Phase 2: Quick Capture (Hemosoo)
+
+```
+Start Quick Capture
+```
+
+Same Phase 2 screen audit as The Book (frame 05, SPEC R4, TA-style tests), with the plan approved before any changes. The microphone was faked in the browser for testing. Lines that PR #2 rewrites for the iPad were left alone.
+
