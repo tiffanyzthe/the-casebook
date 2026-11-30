@@ -99,7 +99,7 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 - **Book texts** are bundled as chapter JSON in `public/books/`, generated from the Project Gutenberg plain-text files by `scripts/prepare-book.mjs`. The main Gutenberg site was down for maintenance on 2026-11-28, so the files came from the official pglaf.org mirror (same files). Underscore italics are dropped so highlight offsets line up with the text on screen.
 - **The Book tab keeps its name for every medium.** For a TV or podcast case it shows the "link a text" empty state (a transcript can be loaded as `.txt`).
 - **The Book:**
-  - Pages are about 800 characters of the chapter (whole paragraphs, never split), numbered through the whole book. That keeps a page and its page-turn footer on screen at 1440×900, like frame 11. A very long paragraph can still make one page scroll.
+  - Pages are about 800 characters of the chapter (whole paragraphs, never split), numbered through the whole book. That keeps a page and its page-turn footer on screen at the frame size (1194×834), like frame 11. Sizes follow frame 11 in Figma px (the PNG export is 2×). A very long paragraph can still make one page scroll.
   - The chapter name at the top is a menu for jumping chapters.
   - Reading past your current chapter asks first, because it moves your place (and so the spoiler line) forward.
   - "Highlight" makes a hunch-coloured mark. "Add a note" puts a numbered note in the margin.
