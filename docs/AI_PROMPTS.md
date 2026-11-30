@@ -43,3 +43,12 @@ Answers given during planning:
 - "Open the club" opens a small club page with meeting mode.
 - The Book bundles both Gutenberg texts, and new cases can load a `.txt` file.
 - Live Web Speech transcription is acceptable.
+
+## 2026-11-29 · Phase 2: Cast (Hemosoo)
+
+```
+Can you git pull and consider changes then continue working
+```
+
+Nothing new was on `main`. Brianna's open PR #2 showed the hi-fi PNGs are 2× exports of 1194×834 frames, so The Book's sizes (PR #1) were redone in Figma px. Then Cast went through the same Phase 2 audit (frame 07, R5's Cast checks, TA-style tests).
+

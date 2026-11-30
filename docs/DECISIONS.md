@@ -93,6 +93,8 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 ## Cast (Hemosoo)
 - **Character editor** (no frame): the same style. The trait is the headline field, then name, role, first chapter, notes, and relationships in the reader's own words.
 - **Cast stamps:** "Suspect no. N" follows the lineup rank. Witnesses get a forest "Witness" stamp and victims an ink "Victim" stamp. Others get none. The top suspect's card carries the red left rule (frame 07). "Key figures" means victims plus anyone marked "key figure".
+- **Portrait colours** follow frame 07: only the top suspect's initials are burgundy; other suspects are muted (the existing `faint` tone), witnesses forest, everyone else ink.
+- **Stamped cards** start their text below the stamp, as in frame 07, so a long trait never runs under it. Very long names, traits and notes wrap inside their card instead of widening the page.
 - **"Open →" on a person** (no frame) opens a panel with their relationships in words, in both directions, plus notes and every linked clue (said by them or naming them), each of which opens the clue editor. Edit and "Pin to the board" are there too.
 
 ## The Book (Hemosoo)
