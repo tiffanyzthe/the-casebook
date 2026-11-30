@@ -66,10 +66,14 @@ test('Charlotte’s session: capture, sort, connect, check the night, theorise, 
   await expect(page.getByRole('heading', { name: 'Evidence board' })).toBeVisible()
   const hide = page.getByRole('button', { name: 'Got it – hide this' })
   if (await hide.isVisible()) await hide.click()
-  await page
-    .getByRole('complementary', { name: 'The in-tray' })
-    .getByRole('button', { name: new RegExp(NOTE) })
-    .dragTo(page.locator('.react-flow__pane'), { targetPosition: { x: 140, y: 140 } })
+  await drag(
+    page,
+    page
+      .getByRole('complementary', { name: 'The in-tray' })
+      .getByRole('button', { name: new RegExp(NOTE) }),
+    page.locator('.react-flow__pane'),
+    { x: 140, y: 140 },
+  )
   const node = page.locator('.react-flow__node').filter({ hasText: NOTE })
   await expect(node).toBeVisible()
   await expect(node.getByText(/Testimony · Ch\. VI/)).toBeVisible()

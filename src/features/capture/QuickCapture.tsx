@@ -9,7 +9,7 @@ import { SelectField, TextArea, TextField } from '../../components/Field'
 import { Mic, RotateCcw, Square, Upload } from '../../components/icons'
 import { Modal } from '../../components/Modal'
 import { cx } from '../../lib/cx'
-import { putMedia } from '../../lib/media'
+import { putMedia, revokeLater } from '../../lib/media'
 import { detectPeople, personLabel } from '../../lib/people'
 import { toRoman } from '../../lib/roman'
 import { formatTime, timeSteps } from '../../lib/time'
@@ -85,7 +85,7 @@ function CaptureForm({
 
   useEffect(() => {
     return () => {
-      if (photo) URL.revokeObjectURL(photo.url)
+      if (photo) revokeLater(photo.url)
     }
   }, [photo])
 
@@ -101,7 +101,7 @@ function CaptureForm({
     }
     try {
       const blob = await prepareImage(file)
-      if (photo) URL.revokeObjectURL(photo.url)
+      if (photo) revokeLater(photo.url)
       setPhoto({ blob, url: URL.createObjectURL(blob) })
     } catch {
       setPhotoError('That image couldn’t be read. Try another photo.')
@@ -287,7 +287,7 @@ function CaptureForm({
             {(rec.state === 'denied' || rec.state === 'unsupported' || rec.state === 'error') && (
               <div className={s.notice} role="alert">
                 {rec.state === 'denied'
-                  ? 'Microphone access is blocked. Allow it from the icon in Chrome’s address bar and try again, or write the note instead.'
+                  ? 'Microphone access is blocked. Turn it on for The Casebook in the iPad’s Settings and try again, or write the note instead.'
                   : rec.state === 'unsupported'
                     ? 'This browser can’t record audio. Write the note instead.'
                     : 'No microphone was found. Check one is connected, or write the note instead.'}{' '}

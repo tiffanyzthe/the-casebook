@@ -13,7 +13,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-height: calc(100vh - 150px);
+  max-height: calc(100dvh - 150px);
   min-height: 560px;
 }
 .trayTitle {
@@ -158,7 +158,7 @@
 .canvas {
   position: relative;
   margin-top: 14px;
-  height: calc(100vh - 290px);
+  height: calc(100dvh - 290px);
   min-height: 470px;
   border: 1px solid var(--ink-faint);
   overflow: hidden;
@@ -557,4 +557,34 @@
 /* Thread labels always sit above cards so they can be clicked. */
 .canvas :global(.react-flow__edgelabel-renderer) {
   z-index: 1001;
+}
+
+/* iPad: the card being carried from the in-tray, and the gap it leaves behind. */
+.lifted {
+  width: 200px;
+  pointer-events: none;
+  cursor: grabbing;
+}
+.trayItemAway {
+  opacity: 0.35;
+}
+.trayItem {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* iPad: a finger needs a bigger target than the 12px ○, so the handle grows an invisible
+   44px hit area and stays filled, since there is no hover to reveal it. */
+@media (hover: none) {
+  .handle::after {
+    content: '';
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+  }
+  .handle {
+    background: var(--accent-red) !important;
+    opacity: 1;
+  }
 }

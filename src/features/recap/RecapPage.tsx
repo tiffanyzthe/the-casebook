@@ -1,8 +1,7 @@
 // AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // "Previously, in…" (frame 03): a spoiler-safe recap as a two-page spread. Everything on it
 // comes through selectVisibleEvidence for the chosen chapter, so nothing later can appear.
-import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useShallow } from 'zustand/react/shallow'
 import { ButtonLink } from '../../components/Button'
 import { Choice } from '../../components/Choice'
@@ -14,23 +13,16 @@ import { CATEGORY_LABEL } from '../../lib/display'
 import { toRoman } from '../../lib/roman'
 import { lineupAt, selectVisibleEvidence } from '../../store/selectors'
 import { pickData, useStore } from '../../store/store'
-import type { Evidence } from '../../store/types'
+import type { Case, Evidence } from '../../store/types'
 import { openQuestions, recapProse } from './prose'
 import s from './Recap.module.css'
 
 type Group = 'character' | 'time' | 'place'
+const GROUPS: Group[] = ['character', 'time', 'place']
 
 export function RecapPage() {
   const caseId = useParams().caseId ?? ''
   const c = useStore((st) => st.cases[caseId])
-  const navigate = useNavigate()
-  const [upto, setUpto] = useState<number | null>(null)
-  const [group, setGroup] = useState<Group>('time')
-  const chapter = Math.min(upto ?? c?.currentChapter ?? 1, c?.totalChapters ?? 1)
-  const visible = useStore(useShallow(selectVisibleEvidence(caseId, chapter)))
-  const people = useStore((st) => st.characters)
-  const ranked = useStore(useShallow((st) => lineupAt(pickData(st), caseId, chapter)))
-
   if (!c) {
     return (
       <Page>
@@ -46,6 +38,32 @@ export function RecapPage() {
       </Page>
     )
   }
+  return <Recap key={c.id} c={c} />
+}
+
+function Recap({ c }: { c: Case }) {
+  const caseId = c.id
+  const navigate = useNavigate()
+  // The chosen chapter and grouping live in the URL (?upto=3&by=place), so a refresh keeps
+  // them and switching cases starts fresh. Anything odd in the URL falls back to the defaults.
+  const [params, setParams] = useSearchParams()
+  const rawUpto = Number(params.get('upto'))
+  const upto = Number.isInteger(rawUpto) && rawUpto >= 1 ? rawUpto : null
+  const rawGroup = params.get('by') as Group | null
+  const group: Group = rawGroup && GROUPS.includes(rawGroup) ? rawGroup : 'time'
+  const setParam = (key: string, value: string) => {
+    const next = new URLSearchParams(params)
+    next.set(key, value)
+    setParams(next, { replace: true })
+  }
+  const chapter = Math.min(upto ?? c.currentChapter, c.totalChapters)
+  const visible = useStore(useShallow(selectVisibleEvidence(caseId, chapter)))
+  const allPeople = useStore((st) => st.characters)
+  const ranked = useStore(useShallow((st) => lineupAt(pickData(st), caseId, chapter)))
+  // Only this case's people feed the prose (who counts as the victim, for instance).
+  const people = Object.fromEntries(
+    Object.entries(allPeople).filter(([, p]) => p.caseId === caseId),
+  )
 
   const prose = recapProse(visible, people, c.chapterLabel, chapter)
   const questions = openQuestions(visible).slice(0, 4)
@@ -63,10 +81,12 @@ export function RecapPage() {
         <Link to="/" className={s.back}>
           ← The front page
         </Link>
-        <p className={s.kicker}>Previously, in</p>
-        <h1 id="recap-title" className={s.title}>
-          {c.title}
-        </h1>
+        <div className={s.heading}>
+          <p className={s.kicker}>Previously, in</p>
+          <h1 id="recap-title" className={s.title}>
+            {c.title}
+          </h1>
+        </div>
         <p className={s.range}>
           {range}, from your own notes.{' '}
           <label className={s.uptoLabel}>
@@ -74,7 +94,7 @@ export function RecapPage() {
             <select
               className={s.upto}
               value={chapter}
-              onChange={(e) => setUpto(Number(e.target.value))}
+              onChange={(e) => setParam('upto', e.target.value)}
             >
               {Array.from({ length: c.totalChapters }, (_, i) => i + 1).map((n) => (
                 <option key={n} value={n}>
@@ -130,7 +150,7 @@ export function RecapPage() {
             label="Group your notes by"
             size="s"
             value={group}
-            onChange={setGroup}
+            onChange={(g) => setParam('by', g)}
             options={[
               { value: 'character', label: 'Character' },
               { value: 'time', label: 'Time' },
@@ -138,10 +158,12 @@ export function RecapPage() {
             ]}
           />
           <span className={s.folio} aria-hidden="true">
-            – {toRoman(chapter * 2 + 2).toLowerCase()} –
+            — {toRoman(chapter * 2 + 2).toLowerCase()} —
           </span>
         </div>
       </section>
+
+      <div className={s.gutter} aria-hidden="true" />
 
       <section className={s.right} aria-labelledby="chrono-h">
         <h2 id="chrono-h" className={s.chronoTitle}>
@@ -159,9 +181,6 @@ export function RecapPage() {
           <Chronology visible={visible} group={group} />
         )}
         <div className={s.rightFoot}>
-          <span className={s.folio} aria-hidden="true">
-            – {toRoman(chapter * 2 + 3).toLowerCase()} –
-          </span>
           <button
             type="button"
             className={s.continue}
@@ -169,6 +188,9 @@ export function RecapPage() {
           >
             Continue to {c.chapterLabel} {toRoman(continueTo)} →
           </button>
+          <span className={s.folio} aria-hidden="true">
+            — {toRoman(chapter * 2 + 3).toLowerCase()} —
+          </span>
         </div>
       </section>
     </div>
@@ -223,7 +245,7 @@ function Entries({ list }: { list: Evidence[] }) {
         return (
           <li key={e.id} className={cx(s.entry, s[e.category])}>
             <span className={s.entryCh}>{toRoman(e.chapter)}</span>
-            <span>
+            <span className={s.entryText}>
               <span className={s.entryCat}>{CATEGORY_LABEL[e.category]}</span>
               <span className={s.entryBody}>{e.body}</span>
               {e.category === 'testimony' && (

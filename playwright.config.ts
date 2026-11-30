@@ -12,13 +12,26 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL: external ?? 'http://localhost:5188',
-    ...devices['Desktop Chrome'],
-    viewport: { width: 1440, height: 900 },
-    launchOptions: {
-      args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],
-    },
-    permissions: ['microphone'],
   },
+  // The Casebook is an iPad app (1194×834 landscape). The iPad project runs WebKit, the engine
+  // inside the iOS app, with touch. Chromium at the same size is kept as a quicker second check.
+  projects: [
+    {
+      name: 'ipad',
+      use: { ...devices['iPad Pro 11 landscape'] },
+    },
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1194, height: 834 },
+        launchOptions: {
+          args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],
+        },
+        permissions: ['microphone'],
+      },
+    },
+  ],
   webServer: external
     ? undefined
     : {
