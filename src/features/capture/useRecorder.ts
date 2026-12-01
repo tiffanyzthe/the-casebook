@@ -3,6 +3,7 @@
 // live transcript. If transcription is missing, offline or fails, the recording is kept and
 // the reader can type the gist instead.
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { revokeLater } from '../../lib/media'
 
 export type RecorderState =
   'idle' | 'requesting' | 'recording' | 'recorded' | 'denied' | 'unsupported' | 'error'
@@ -40,9 +41,9 @@ const SPEECH_NOTES: Record<string, string> = {
   network:
     "Transcription needs an internet connection, so this note wasn't transcribed. Your recording is kept; type the gist below if you like.",
   'not-allowed':
-    "Chrome didn't allow live transcription. Your recording is kept; type the gist below if you like.",
+    "The iPad didn't allow live transcription. Your recording is kept; type the gist below if you like.",
   'service-not-allowed':
-    "Chrome didn't allow live transcription. Your recording is kept; type the gist below if you like.",
+    "The iPad didn't allow live transcription. Your recording is kept; type the gist below if you like.",
   'no-speech': 'No speech was picked up for the transcript. Your recording is kept.',
   'audio-capture': "Transcription couldn't hear the microphone. Your recording is kept.",
   'language-not-supported': "Transcription doesn't support this language. Your recording is kept.",
@@ -63,6 +64,7 @@ export function useRecorder(onFinalText: (text: string) => void) {
   const timer = useRef<number | null>(null)
   const recognition = useRef<SpeechRecognitionLike | null>(null)
   const recording = useRef(false)
+  const mounted = useRef(true)
   const onText = useRef(onFinalText)
   useEffect(() => {
     onText.current = onFinalText
@@ -86,7 +88,9 @@ export function useRecorder(onFinalText: (text: string) => void) {
   }, [])
 
   useEffect(() => {
+    mounted.current = true
     return () => {
+      mounted.current = false
       if (recorder.current && recorder.current.state !== 'inactive') recorder.current.stop()
       stopAll()
     }
@@ -94,7 +98,7 @@ export function useRecorder(onFinalText: (text: string) => void) {
 
   useEffect(() => {
     return () => {
-      if (url) URL.revokeObjectURL(url)
+      if (url) revokeLater(url)
     }
   }, [url])
 
@@ -102,7 +106,7 @@ export function useRecorder(onFinalText: (text: string) => void) {
     const Ctor = speechCtor()
     if (!Ctor) {
       setSpeechNote(
-        "This browser can't transcribe voice notes. Your recording is kept; type the gist below if you like.",
+        "Live transcription isn't available on this iPad. Your recording is kept; type the gist below if you like.",
       )
       return
     }
@@ -165,6 +169,11 @@ export function useRecorder(onFinalText: (text: string) => void) {
     } catch (err) {
       const name = err instanceof DOMException ? err.name : ''
       setState(name === 'NotAllowedError' || name === 'SecurityError' ? 'denied' : 'error')
+      return
+    }
+    // Closed while the permission prompt was up: release the mic instead of recording unseen.
+    if (!mounted.current) {
+      s.getTracks().forEach((t) => t.stop())
       return
     }
     stream.current = s

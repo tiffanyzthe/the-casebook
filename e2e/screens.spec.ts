@@ -17,9 +17,10 @@ const ROUTES = [
   `/case/${CASE}/recap`,
   `/case/${CASE}/club`,
 ]
+// iPad Pro 11" and iPad Air, in landscape.
 const SIZES = [
-  { width: 1440, height: 900 },
-  { width: 1280, height: 800 },
+  { width: 1194, height: 834 },
+  { width: 1180, height: 820 },
 ]
 
 for (const size of SIZES) {
@@ -36,9 +37,14 @@ for (const size of SIZES) {
       await page.goto(route)
       await expect(page.locator('h1').first()).toBeVisible()
       await page.waitForTimeout(300)
+      // Nothing may scroll sideways on the iPad.
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      )
+      expect(overflow, 'page scrolls sideways').toBeLessThanOrEqual(0)
       const name = route.replace(/\//g, '_') || 'root'
       await page.screenshot({
-        path: `test-results/screens/${size.width}${name}.png`,
+        path: `test-results/screens/${test.info().project.name}-${size.width}${name}.png`,
         fullPage: false,
       })
       expect(errors, errors.join('\n')).toEqual([])

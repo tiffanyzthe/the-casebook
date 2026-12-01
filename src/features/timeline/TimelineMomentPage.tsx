@@ -3,24 +3,29 @@
 // one account closely: its status, what doesn't agree with it, your observations, and use it
 // in a theory.
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useShallow } from 'zustand/react/shallow'
 import { Button } from '../../components/Button'
 import { EmptyState } from '../../components/EmptyState'
 import { Menu } from '../../components/Menu'
 import { Stamp } from '../../components/Stamp'
 import { cx } from '../../lib/cx'
-import { CATEGORY_LABEL } from '../../lib/display'
+import { CATEGORY_LABEL, chapterShort } from '../../lib/display'
 import { toRoman } from '../../lib/roman'
 import { contains, formatTime, overlaps } from '../../lib/time'
 import { useCurrentCase } from '../../store/hooks'
 import { selectCaseTheories, selectDoesNotAgreeWith, selectEvidenceAt } from '../../store/selectors'
 import { useStore } from '../../store/store'
-import type { Evidence } from '../../store/types'
+import type { Case, Evidence } from '../../store/types'
 import s from './Moment.module.css'
 
+/** Remount per case, so a picked account never carries over to another case. */
 export function TimelineMomentPage() {
   const c = useCurrentCase()
+  return <Moment key={c.id} c={c} />
+}
+
+function Moment({ c }: { c: Case }) {
   const navigate = useNavigate()
   const raw = Number(useParams().minute)
   const range = c.timelineRange
@@ -29,8 +34,15 @@ export function TimelineMomentPage() {
     : range.start
   const known = useStore(useShallow(selectEvidenceAt(c.id, minute)))
   const people = useStore((st) => st.characters)
-  const [picked, setPicked] = useState<string | null>(null)
-  const selected = known.find((e) => e.id === picked) ?? known[0]
+  // The account being looked at lives in the URL (?clue=), so a refresh keeps it. It may be one
+  // reached through "Does not agree with" that isn't at this exact minute, so look it up in the
+  // store rather than among `known`.
+  const [params, setParams] = useSearchParams()
+  const picked = params.get('clue')
+  const pickedClue = useStore((st) => (picked ? st.evidence[picked] : undefined))
+  const selected = (pickedClue?.caseId === c.id ? pickedClue : undefined) ?? known[0]
+  const setPicked = (id: string | null) => setParams(id ? { clue: id } : {}, { replace: true })
+  const short = chapterShort(c.chapterLabel)
 
   const steps: number[] = []
   for (let m = Math.floor(range.start / 30) * 30; m <= range.end; m += 30) steps.push(m)
@@ -65,10 +77,7 @@ export function TimelineMomentPage() {
                 type="button"
                 className={cx(s.step, m === minute && s.stepOn)}
                 aria-current={m === minute ? 'time' : undefined}
-                onClick={() => {
-                  setPicked(null)
-                  navigate(`/case/${c.id}/timeline/at/${m}`, { replace: true })
-                }}
+                onClick={() => navigate(`/case/${c.id}/timeline/at/${m}`, { replace: true })}
               >
                 {formatTime(m)}
                 {inWindow(m) && <span className={s.dagger}>†</span>}
@@ -108,14 +117,15 @@ export function TimelineMomentPage() {
                     <span className={s.who}>{who(e)}</span>
                     <span className={s.meta}>
                       {CATEGORY_LABEL[e.category]}
-                      {per(e)} · {c.chapterLabel === 'Episode' ? 'Ep.' : 'Ch.'} {toRoman(e.chapter)}
+                      {per(e)} · {short} {toRoman(e.chapter)}
                     </span>
                   </button>
                 </li>
               ))}
             </ul>
             <p className={s.key}>
-              Upright type: shown by the story. <span>Burgundy: someone’s claim.</span>
+              <span>Upright type: shown by the story.</span>
+              <span>Burgundy: someone’s claim.</span>
             </p>
           </>
         )}
@@ -132,6 +142,7 @@ export function TimelineMomentPage() {
 
 function Detail({ e, onPick }: { e: Evidence; onPick: (id: string) => void }) {
   const c = useCurrentCase()
+  const short = chapterShort(c.chapterLabel)
   const people = useStore((st) => st.characters)
   const disagree = useStore(useShallow(selectDoesNotAgreeWith(e.id)))
   const theories = useStore(useShallow(selectCaseTheories(c.id)))
@@ -144,10 +155,16 @@ function Detail({ e, onPick }: { e: Evidence; onPick: (id: string) => void }) {
   const speaker = e.saidBy ? people[e.saidBy] : undefined
   const overlapsWindow = !!c.crimeWindow && !!e.time && overlaps(e.time, c.crimeWindow)
   const navigate = useNavigate()
+  const disagreeSource = (d: Evidence) => {
+    if (d.category === 'fact') return ''
+    const n = d.saidBy ? people[d.saidBy]?.name.split(' ')[0] : d.sourceNote
+    return n ? ` — per ${n}` : ''
+  }
 
   return (
     <aside className={s.detail} aria-label="The account">
-      <h2 className={s.detailTitle}>{e.body}</h2>
+      <span className={s.detailRule} aria-hidden="true" />
+      <h2 className={cx(s.detailTitle, e.body.length > 70 && s.detailTitleLong)}>{e.body}</h2>
       <p className={s.said}>
         {speaker
           ? `Said by ${speaker.name}, ${speaker.trait}`
@@ -184,8 +201,8 @@ function Detail({ e, onPick }: { e: Evidence; onPick: (id: string) => void }) {
           <h3 className={s.blockH}>Does not agree with</h3>
           {disagree.map((d) => (
             <button key={d.id} type="button" className={s.link} onClick={() => onPick(d.id)}>
-              {d.location ? `${cap(d.location)}: ` : ''}
-              {d.body} (Ch. {toRoman(d.chapter)})
+              {d.body}
+              {disagreeSource(d)}, {short} {toRoman(d.chapter)}
             </button>
           ))}
         </div>
@@ -195,7 +212,7 @@ function Detail({ e, onPick }: { e: Evidence; onPick: (id: string) => void }) {
         {e.observations.length === 0 && !adding && <p className={s.none}>None yet.</p>}
         {e.observations.map((o) => (
           <p key={o.id} className={s.obs}>
-            {o.text} (Ch. {toRoman(o.chapter)})
+            {o.text} ({short} {toRoman(o.chapter)})
           </p>
         ))}
         {adding ? (
@@ -232,7 +249,7 @@ function Detail({ e, onPick }: { e: Evidence; onPick: (id: string) => void }) {
             </div>
           </form>
         ) : (
-          <button type="button" className={s.link} onClick={() => setAdding(true)}>
+          <button type="button" className={s.addObs} onClick={() => setAdding(true)}>
             + Add an observation
           </button>
         )}

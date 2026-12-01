@@ -2,15 +2,7 @@
 // Hypotheses (frame 10): rank suspects by dragging, test each theory against the evidence
 // (what it accounts for, what it leaves unexplained), set confidence, hear the devil's advocate,
 // replay the lineup by chapter, and share it with the club. Deterministic; no AI.
-import {
-  closestCenter,
-  DndContext,
-  KeyboardSensor,
-  PointerSensor,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from '@dnd-kit/core'
+import { closestCenter, DndContext, type DragEndEvent } from '@dnd-kit/core'
 import {
   arrayMove,
   SortableContext,
@@ -24,9 +16,9 @@ import { Link } from 'react-router-dom'
 import { useShallow } from 'zustand/react/shallow'
 import { Button } from '../../components/Button'
 import { EmptyState } from '../../components/EmptyState'
-import { GripVertical } from '../../components/icons'
 import { Menu } from '../../components/Menu'
 import { cx } from '../../lib/cx'
+import { useDragSensors } from '../../lib/sensors'
 import { toRoman } from '../../lib/roman'
 import { useCurrentCase } from '../../store/hooks'
 import {
@@ -71,53 +63,60 @@ function LineupItem({
       <span className={s.itemText}>
         <span className={s.itemName}>{p.name}</span>
         <span className={s.itemTrait}>{p.trait}</span>
-        <span className={s.mmo}>
-          {(['motive', 'means', 'opportunity'] as const).map((k) => (
-            <span key={k} className={cx(s.mmoDot, mmo[k] && s.mmoOn)}>
-              <span aria-hidden="true">{mmo[k] ? '●' : '○'}</span>{' '}
-              {k === 'opportunity' ? 'Opp.' : k}
-              <span className="visually-hidden">
-                {mmo[k] ? ' (evidence held)' : ' (no evidence yet)'}
-              </span>
-            </span>
-          ))}
+      </span>
+      <span className={s.handles}>
+        <span className={s.moveBtns}>
+          <button
+            type="button"
+            className={cx(s.moveBtn, 'tap-target')}
+            onClick={() => onMove(-1)}
+            disabled={rank === 1}
+            aria-label={`Move ${p.name} up`}
+          >
+            ▲
+          </button>
+          <button
+            type="button"
+            className={cx(s.moveBtn, 'tap-target')}
+            onClick={() => onMove(1)}
+            disabled={rank === count}
+            aria-label={`Move ${p.name} down`}
+          >
+            ▼
+          </button>
         </span>
-      </span>
-      <span className={s.moveBtns}>
         <button
           type="button"
-          className={s.moveBtn}
-          onClick={() => onMove(-1)}
-          disabled={rank === 1}
-          aria-label={`Move ${p.name} up`}
+          className={s.grip}
+          {...attributes}
+          {...listeners}
+          aria-label={`Drag ${p.name} to re-rank`}
         >
-          ▲
-        </button>
-        <button
-          type="button"
-          className={s.moveBtn}
-          onClick={() => onMove(1)}
-          disabled={rank === count}
-          aria-label={`Move ${p.name} down`}
-        >
-          ▼
+          <span aria-hidden="true">≡</span>
         </button>
       </span>
-      <button
-        type="button"
-        className={s.grip}
-        {...attributes}
-        {...listeners}
-        aria-label={`Drag ${p.name} to re-rank`}
-      >
-        <GripVertical size={16} strokeWidth={1.5} aria-hidden="true" />
-      </button>
+      <span className={s.mmo}>
+        {(['motive', 'means', 'opportunity'] as const).map((k) => (
+          <span key={k} className={cx(s.mmoDot, mmo[k] && s.mmoOn)}>
+            <span className={s.mmoMark} aria-hidden="true" />
+            {k === 'opportunity' ? 'Opp.' : k}
+            <span className="visually-hidden">
+              {mmo[k] ? ' (evidence held)' : ' (no evidence yet)'}
+            </span>
+          </span>
+        ))}
+      </span>
     </li>
   )
 }
 
+/** Remount per case, so an open editor or replay never carries over to another case. */
 export function TheoriesPage() {
   const c = useCurrentCase()
+  return <Theories key={c.id} c={c} />
+}
+
+function Theories({ c }: { c: Case }) {
   const people = useStore((st) => st.characters)
   const ranked = useStore((st) => st.lineups[c.id]?.rankedSuspectIds ?? NONE)
   const theories = useStore(useShallow(selectCaseTheories(c.id)))
@@ -127,11 +126,13 @@ export function TheoriesPage() {
   const shareLineup = useStore((st) => st.shareLineup)
   const [editing, setEditing] = useState<{ id: string; view: 'revise' | 'case' } | null>(null)
   const [replay, setReplay] = useState(false)
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
-  )
+  const sensors = useDragSensors({ coordinateGetter: sortableKeyboardCoordinates })
   const suspects = ranked.map((id) => people[id]).filter((p): p is Character => !!p)
+  // "Shared ✓" only while what the club sees is still your lineup at this chapter.
+  const sharedNow =
+    !!club?.myShare &&
+    club.myShare.chapter === c.currentChapter &&
+    club.myShare.rankedSuspectIds.join() === suspects.map((p) => p.id).join()
   const allSuspects = Object.values(people).filter((p) => p.caseId === c.id && p.role === 'suspect')
 
   const onDragEnd = (e: DragEndEvent) => {
@@ -211,9 +212,7 @@ export function TheoriesPage() {
             {club && (
               <>
                 <Button onClick={() => shareLineup(c.id)} disabled={suspects.length === 0}>
-                  {club.myShare?.chapter === c.currentChapter
-                    ? 'Shared with the club ✓'
-                    : 'Share with the club'}
+                  {sharedNow ? 'Shared with the club ✓' : 'Share with the club'}
                 </Button>
                 <p className={s.caption}>
                   {club.myShare ? (
@@ -320,7 +319,7 @@ function TheoryColumn({
         </ul>
       )}
       {cited.length > 4 && (
-        <Button variant="link" onClick={() => setAllFor((x) => !x)}>
+        <Button variant="link" className={s.more} onClick={() => setAllFor((x) => !x)}>
           {allFor ? 'Show fewer' : `and ${cited.length - 4} more`}
         </Button>
       )}
@@ -340,7 +339,7 @@ function TheoryColumn({
         </ul>
       )}
       {unexplained.length > 4 && (
-        <Button variant="link" onClick={() => setAll((x) => !x)}>
+        <Button variant="link" className={s.more} onClick={() => setAll((x) => !x)}>
           {all ? 'Show fewer' : `and ${unexplained.length - 4} more`}
         </Button>
       )}

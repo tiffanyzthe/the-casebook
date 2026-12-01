@@ -9,11 +9,18 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* iPad: no double-tap zoom delay, no grey flash on tap. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   margin: 0;
-  min-width: 1200px;
+  /* The app runs full screen on iPad (1194×834 landscape); keep clear of the status bar and
+     home indicator. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  -webkit-touch-callout: none;
   background-color: var(--paper-ivory);
   background-image: var(--grain);
   color: var(--ink-black);
@@ -123,4 +130,21 @@ img {
 }
 .recap-link:hover {
   color: var(--accent-burgundy);
+}
+
+/* iPad: any small control can opt into a finger-sized hit area without changing how it looks.
+   The pseudo-element extends the tap target to at least 44 × 44px around its centre. */
+@media (pointer: coarse) {
+  .tap-target {
+    position: relative;
+  }
+  .tap-target::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
 }

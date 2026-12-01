@@ -22,10 +22,10 @@ test('drag a clue onto the board, thread it, edit and remove the thread', async 
   await page.goto('/case/styles/board')
   await page.getByRole('button', { name: 'Got it – hide this' }).click()
 
-  // From the in-tray onto the canvas (HTML5 drag and drop).
+  // From the in-tray onto the canvas.
   const tray = page.getByRole('complementary', { name: 'The in-tray' })
   const card = tray.getByRole('button', { name: /Verdict: wilful murder/ })
-  await card.dragTo(page.locator('.react-flow__pane'), { targetPosition: { x: 120, y: 520 } })
+  await drag(page, card, page.locator('.react-flow__pane'), { x: 120, y: 380 })
   const pinned = page.locator('.react-flow__node').filter({ hasText: 'Verdict: wilful murder' })
   await expect(pinned).toBeVisible()
   await expect(tray.getByRole('button', { name: /Verdict: wilful murder/ })).toHaveCount(0)
