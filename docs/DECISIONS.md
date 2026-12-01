@@ -102,6 +102,8 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 
 ## Sorting (Hemosoo)
 - **Sorting from the keyboard:** a clipping takes focus. Enter opens it (file it from the "Filed as" choice in the editor) and Space picks it up to drag with the arrow keys. No extra buttons were added to the cards.
+- **The in-tray is one row**, as in frame 06. More clippings than fit scroll sideways inside it, so the three columns stay on screen. A dragged card leaves a dashed outline where it was (the frame's empty dashed box); there's no permanent empty slot.
+- **Columns** are equal width with the rule centred in the gap between them, as in frame 06.
 - **Sort order** (Chapter / Person / Newest) applies to the in-tray and to every column. Columns have no hand-ordering, because the frame shows none.
 
 ## Cast (Hemosoo)

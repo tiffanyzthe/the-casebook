@@ -44,6 +44,13 @@ Answers given during planning:
 - The Book bundles both Gutenberg texts, and new cases can load a `.txt` file.
 - Live Web Speech transcription is acceptable.
 
+## 2026-11-30 · Phase 2: Sort (Hemosoo)
+
+```
+Start Sort
+```
+
+Same Phase 2 screen audit (frame 06, SPEC R5, TA-style tests), with the plan approved before any changes. The drag sensor lines that PR #2 changes were left alone.
 ## 2026-11-29 · Phase 2: Quick Capture (Hemosoo)
 
 ```
