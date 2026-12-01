@@ -15,6 +15,7 @@ export function EvidenceClipping({
   compact,
   tilt,
   showMedia = true,
+  caption: captionOverride,
   className,
   ...rest
 }: {
@@ -24,6 +25,8 @@ export function EvidenceClipping({
   compact?: boolean
   tilt?: number
   showMedia?: boolean
+  /** Replaces the usual source line, e.g. the timeline's "Hour unknown" (frame 08). */
+  caption?: string
 } & Omit<HTMLAttributes<HTMLDivElement>, 'title'>) {
   const speaker = useStore((s) => (e.saidBy ? s.characters[e.saidBy] : undefined))
   const label = useStore((s) => s.cases[e.caseId]?.chapterLabel)
@@ -51,6 +54,7 @@ export function EvidenceClipping({
             : undefined
   }
   if (e.narratorFlag) caption = `${caption ? `${caption} · ` : ''}via the narrator`
+  if (captionOverride !== undefined) caption = captionOverride
   return (
     <Clipping
       variant={variantOf(e.category)}

@@ -61,7 +61,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .card {
   position: relative;
@@ -82,6 +82,11 @@
 .cardBody {
   min-width: 0;
   padding-top: 18px;
+  overflow-wrap: anywhere;
+}
+/* Frame 07: on a stamped card the text starts below the stamp. */
+.stamped .cardBody {
+  padding-top: 46px;
 }
 .trait {
   font-size: 28px;
@@ -165,6 +170,9 @@
   font-style: italic;
   font-size: 14px;
   color: var(--ink-brown);
+}
+.detail {
+  overflow-wrap: anywhere;
 }
 .detailNotes {
   font-size: 16px;

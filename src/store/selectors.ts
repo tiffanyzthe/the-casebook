@@ -198,6 +198,16 @@ export function lineupAt(s: CaseData, caseId: string, chapter: number): string[]
   return l.rankedSuspectIds.filter((id) => s.characters[id])
 }
 
+/**
+ * Your lineup as safe to show a club meeting held at `chapter`: the ranking as it stood then,
+ * with nobody who first appears later. A slower reader can't learn of a later suspect from it.
+ */
+export function meetingLineup(s: CaseData, caseId: string, chapter: number): string[] {
+  return lineupAt(s, caseId, chapter).filter(
+    (id) => (s.characters[id]?.firstChapter ?? Infinity) <= chapter,
+  )
+}
+
 /** A club member's lineup is visible only once your chapter has reached theirs. */
 export function isUnlocked(readerChapter: number, memberReadTo: number): boolean {
   return readerChapter >= memberReadTo
