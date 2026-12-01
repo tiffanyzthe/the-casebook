@@ -4,17 +4,14 @@
 import {
   DndContext,
   DragOverlay,
-  KeyboardSensor,
-  PointerSensor,
   useDraggable,
   useDroppable,
-  useSensor,
-  useSensors,
   type DragEndEvent,
   type DragStartEvent,
 } from '@dnd-kit/core'
 import { useMemo, useState, type ReactNode } from 'react'
 import { useCaseUi } from '../../app/caseUi'
+import { useDragSensors } from '../../lib/sensors'
 import { Button } from '../../components/Button'
 import { Choice } from '../../components/Choice'
 import { EmptyState } from '../../components/EmptyState'
@@ -104,12 +101,9 @@ export function SortPage() {
   const move = useStore((st) => st.moveEvidenceToCategory)
   const [order, setOrder] = useState<EvidenceOrder>('chapter')
   const [dragId, setDragId] = useState<string | null>(null)
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor, {
-      keyboardCodes: { start: ['Space'], cancel: ['Escape'], end: ['Space'] },
-    }),
-  )
+  const sensors = useDragSensors({
+    keyboardCodes: { start: ['Space'], cancel: ['Escape'], end: ['Space'] },
+  })
 
   const byCat = useMemo(() => {
     const out: Record<Category, Evidence[]> = { inbox: [], fact: [], testimony: [], conjecture: [] }

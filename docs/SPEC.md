@@ -52,8 +52,8 @@ No frame in Figma yet for: **Club / Share** (only the Home club card and the "Sh
 ## Technical requirements (approved list) with acceptance checks
 Each check is something a TA should be able to do in the running app.
 
-**R1 Hello world.** React web app running in a desktop browser at the intended size.
-- [ ] `npm run dev` serves the app; the deployed URL loads in Chrome at 1440×900.
+**R1 Hello world.** React app running on the intended device: an iPad, as a native app (Capacitor), landscape, at 1194×834.
+- [ ] The iPad app runs in the iPad Pro 11" simulator or on an iPad (see README "Run it on iPad") at 1194×834 landscape, with nothing scrolling sideways. `npm run dev` serves the same app for development.
 
 **R2 Hello styles.** `/styleguide` route renders every style-guide element.
 - [ ] Each typeface (max 3) at every weight used, every color token, every icon, paper textures, evidence cards in each state (fact, testimony, conjecture, selected), each connection style, and a pop-up.

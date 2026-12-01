@@ -441,6 +441,11 @@ export function updateTheory(
   if (!t) return s
   const next = { ...t, ...patch }
   next.confidence = Math.min(100, Math.max(0, Math.round(next.confidence)))
+  // A draft saved after one of its clues was deleted must not bring the reference back.
+  const exists = (ids: string[]) => ids.filter((e) => !!s.evidence[e])
+  next.supportingEvidenceIds = exists(next.supportingEvidenceIds)
+  for (const k of ['motive', 'means', 'opportunity'] as const)
+    next[k] = { ...next[k], evidenceIds: exists(next[k].evidenceIds) }
   return { ...s, theories: { ...s.theories, [id]: next } }
 }
 

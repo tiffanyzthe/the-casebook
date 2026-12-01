@@ -514,7 +514,7 @@ export function StyleguidePage() {
               anchorRef={popAnchor}
               style={{ top: 48, left: 0 }}
             >
-              <p>Pop-ups sit next to what they edit. Escape or a click outside closes them.</p>
+              <p>Pop-ups sit next to what they edit. Escape or a tap outside closes them.</p>
               <div className={s.row}>
                 <Button size="s" onClick={() => setPop(false)}>
                   Done
