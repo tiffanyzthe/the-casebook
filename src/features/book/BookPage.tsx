@@ -1,10 +1,9 @@
 // AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The Book (frame 11): read the linked text beside your notes. Select a passage to highlight
 // it, add a margin note, or clip it as evidence (filed and stamped with the chapter and page).
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useShallow } from 'zustand/react/shallow'
-import { useCaseUi } from '../../app/caseUi'
 import { Button } from '../../components/Button'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { EmptyState } from '../../components/EmptyState'
@@ -18,6 +17,7 @@ import { selectCaseNodes } from '../../store/selectors'
 import { useStore } from '../../store/store'
 import type { Category, Highlight, HighlightKind } from '../../store/types'
 import { freeSpot } from '../board/freeSpot'
+import { segments } from './segments'
 import { readSelection, type TextSpot } from './selection'
 import { SourceDialog } from './SourceDialog'
 import { useBook, usePagination } from './useBook'
@@ -31,7 +31,6 @@ const KIND_OF: Record<Exclude<Category, 'inbox'>, HighlightKind> = {
 
 export function BookPage() {
   const c = useCurrentCase()
-  const ui = useCaseUi()
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const [retry, setRetry] = useState(0)
@@ -43,11 +42,13 @@ export function BookPage() {
   const setCurrentChapter = useStore((st) => st.setCurrentChapter)
   const [ahead, setAhead] = useState<{ chapter: number; page: number } | null>(null)
 
-  const requested = Number(params.get('chapter'))
+  const asked = Number(params.get('chapter'))
+  // A hand-typed link past your place would show a later chapter without asking: ignore it.
+  const requested = asked > 0 && asked <= c.currentChapter ? asked : 0
   const pos = c.bookPosition ?? { chapter: c.currentChapter, page: 0 }
   const chapterCount = book?.chapters.length ?? 0
   const chapter = Math.min(
-    Math.max(1, Number.isFinite(requested) && requested > 0 ? requested : pos.chapter),
+    Math.max(1, requested > 0 ? requested : pos.chapter),
     Math.max(1, chapterCount),
   )
   const pagesHere = pag.pages[chapter - 1] ?? []
@@ -57,11 +58,12 @@ export function BookPage() {
       : Math.min(pos.chapter === chapter ? pos.page : 0, Math.max(0, pagesHere.length - 1))
 
   // A chapter asked for in the URL (from the recap) becomes the saved place once the book is open.
+  const hasParam = params.has('chapter')
   useEffect(() => {
-    if (!book || !(requested > 0)) return
-    updateCase(c.id, { bookPosition: { chapter, page: 0 } })
+    if (!book || !hasParam) return
+    if (requested > 0) updateCase(c.id, { bookPosition: { chapter, page: 0 } })
     setParams({}, { replace: true })
-  }, [book, requested, chapter, c.id, updateCase, setParams])
+  }, [book, hasParam, requested, chapter, c.id, updateCase, setParams])
 
   const go = (ch: number, pg: number) => {
     if (ch > c.currentChapter && ch <= c.totalChapters) {
@@ -168,7 +170,7 @@ export function BookPage() {
           <em>{book.title}</em>
           {book.author ? `, ${book.author}` : ''}.{' '}
           {c.bookSource?.kind === 'bundled'
-            ? `Public-domain text (${book.source}), bundled with Casebook.`
+            ? `Imported e-book (${book.source}).`
             : `From your file ${book.source}.`}{' '}
           Your place and marks stay in step.
         </p>
@@ -188,14 +190,6 @@ export function BookPage() {
           globalPage={globalPage}
           onPrev={chapter > 1 || page > 0 ? prev : undefined}
           onNext={chapter < chapterCount || page < pagesHere.length - 1 ? next : undefined}
-          onAddNote={(text) =>
-            ui.openCapture({
-              tab: 'text',
-              body: text,
-              page: globalPage,
-              chapter: Math.min(chapter, c.totalChapters),
-            })
-          }
         />
       )}
 
@@ -237,7 +231,6 @@ function Reader({
   globalPage,
   onPrev,
   onNext,
-  onAddNote,
 }: {
   chapter: number
   paragraphs: string[]
@@ -247,7 +240,6 @@ function Reader({
   globalPage: number
   onPrev?: () => void
   onNext?: () => void
-  onAddNote: (text: string) => void
 }) {
   const c = useCurrentCase()
   const cast = useCaseCharacters(c.id)
@@ -318,6 +310,20 @@ function Reader({
     setNoting(false)
     setClipOpen(false)
   }
+  const open = !!spot || !!focusHl
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      window.getSelection()?.removeAllRanges()
+      setSpot(null)
+      setNoting(false)
+      setClipOpen(false)
+      setFocusHl(null)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
 
   const highlight = (kind: HighlightKind, extra: Partial<Highlight> = {}) => {
     if (!spot) return
@@ -350,21 +356,22 @@ function Reader({
     setDone(`Clipped as ${category}. It’s in the in-tray on the board.`)
   }
 
-  const toolbarStyle = spot ? { left: spot.left, top: spot.top } : undefined
+  const toolbarStyle = spot
+    ? ({ left: spot.left, top: spot.top, '--caret': `${spot.caret}px` } as CSSProperties)
+    : undefined
 
-  const render = (text: string, pi: number): ReactNode[] => {
-    const marks = highlights.filter((h) => h.paragraph === pi && h.end <= text.length)
-    const out: ReactNode[] = []
-    let at = 0
-    for (const h of marks) {
-      if (h.start < at) continue
-      if (h.start > at) out.push(text.slice(at, h.start))
+  const render = (text: string, pi: number): ReactNode[] =>
+    segments(
+      text,
+      highlights.filter((h) => h.paragraph === pi),
+    ).map(({ text: run, mark: h, last }, i) => {
+      if (!h) return run
       const n = numbered.indexOf(h) + 1
-      out.push(
+      return (
         <mark
-          key={h.id}
+          key={`${h.id}-${i}`}
           className={cx(s.mark, s[h.kind], focusHl?.id === h.id && s.markOn)}
-          data-n={n > 0 ? n : undefined}
+          data-n={last && n > 0 ? n : undefined}
           onClick={(e) => {
             e.stopPropagation()
             if (!window.getSelection()?.isCollapsed) return
@@ -372,14 +379,10 @@ function Reader({
             setFocusHl(h)
           }}
         >
-          {text.slice(h.start, h.end)}
-        </mark>,
+          {run}
+        </mark>
       )
-      at = h.end
-    }
-    if (at < text.length) out.push(text.slice(at))
-    return out
-  }
+    })
 
   return (
     <section className={s.center} aria-label="The page">
@@ -422,37 +425,39 @@ function Reader({
                 >
                   Add a note
                 </button>
-                <button
-                  type="button"
-                  className={cx(s.tool, s.toolClip)}
-                  aria-expanded={clipOpen}
-                  onClick={() => {
-                    setClipOpen((o) => !o)
-                    setNoting(false)
-                  }}
-                >
-                  Clip as evidence ▾
-                </button>
-              </div>
-              {clipOpen && (
-                <div className={s.clipMenu} role="menu">
-                  {(['fact', 'testimony', 'conjecture'] as const).map((k) => (
-                    <button
-                      key={k}
-                      type="button"
-                      role="menuitem"
-                      className={s.clipItem}
-                      onClick={() => clip(k)}
-                    >
-                      <span className={cx(s.swatch, s[KIND_OF[k]])} /> File as {k}
-                    </button>
-                  ))}
-                  <p className={s.clipMeta}>
-                    {guessName ? `Said by ${guessName} · ` : ''}
-                    {c.chapterLabel.slice(0, 2)}. {toRoman(clipChapter)}, p. {globalPage}
-                  </p>
+                <div className={s.clipWrap}>
+                  <button
+                    type="button"
+                    className={cx(s.tool, s.toolClip)}
+                    aria-expanded={clipOpen}
+                    onClick={() => {
+                      setClipOpen((o) => !o)
+                      setNoting(false)
+                    }}
+                  >
+                    Clip as evidence ▾
+                  </button>
+                  {clipOpen && (
+                    <div className={s.clipMenu} role="menu">
+                      {(['fact', 'testimony', 'conjecture'] as const).map((k) => (
+                        <button
+                          key={k}
+                          type="button"
+                          role="menuitem"
+                          className={s.clipItem}
+                          onClick={() => clip(k)}
+                        >
+                          <span className={cx(s.swatch, s[KIND_OF[k]])} /> File as {k}
+                        </button>
+                      ))}
+                      <p className={s.clipMeta}>
+                        {guessName ? `Said by ${guessName} · ` : ''}
+                        {c.chapterLabel.slice(0, 2)}. {toRoman(clipChapter)}, p. {globalPage}
+                      </p>
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
               {noting && (
                 <form
                   className={s.noteForm}
@@ -479,9 +484,6 @@ function Reader({
                   <div className={s.row}>
                     <Button size="s" type="submit" disabled={!note.trim()}>
                       Add to the margin
-                    </Button>
-                    <Button variant="quiet" onClick={() => onAddNote(note)}>
-                      As a clipping instead
                     </Button>
                   </div>
                 </form>
@@ -532,11 +534,11 @@ function Reader({
         )}
         <div className={s.pageFoot}>
           <button type="button" className={s.turn} onClick={onPrev} disabled={!onPrev}>
-            ‹ p. {globalPage - 1 > 0 ? globalPage - 1 : ''}
+            ‹{onPrev ? ` p. ${globalPage - 1}` : ''}
           </button>
           <span className={s.instr}>Select any passage to highlight, annotate or clip it</span>
           <button type="button" className={s.turn} onClick={onNext} disabled={!onNext}>
-            p. {globalPage + 1} ›
+            {onNext ? `p. ${globalPage + 1} ` : ''}›
           </button>
         </div>
       </div>
@@ -614,11 +616,11 @@ function Margin({
       ) : (
         <>
           <ul className={s.clipped}>
-            {clipped.slice(0, 6).map((e) => (
+            {clipped.slice(0, 4).map((e) => (
               <li key={e.id}>{e.body.length > 70 ? `${e.body.slice(0, 67)}…` : e.body}</li>
             ))}
           </ul>
-          {clipped.length > 6 && <p className={s.muted}>and {clipped.length - 6} more</p>}
+          {clipped.length > 4 && <p className={s.muted}>and {clipped.length - 4} more</p>}
           <Button
             variant="link"
             onClick={() => {
