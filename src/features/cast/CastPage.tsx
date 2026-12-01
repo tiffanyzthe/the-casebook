@@ -147,12 +147,26 @@ export function CastPage() {
           {shown.map((p) => {
             const n = notesFor.get(p.id)?.length ?? 0
             const r = rank(p)
+            const stamped =
+              (p.role === 'suspect' && r >= 0) || p.role === 'witness' || p.role === 'victim'
             return (
-              <li key={p.id} className={cx(s.card, p.id === leadSuspect && s.lead)}>
+              <li
+                key={p.id}
+                className={cx(s.card, p.id === leadSuspect && s.lead, stamped && s.stamped)}
+              >
                 <Portrait
                   name={p.name}
                   size="l"
-                  tone={p.role === 'suspect' ? 'burgundy' : p.role === 'witness' ? 'forest' : 'ink'}
+                  // Frame 07: only the top suspect's initials are burgundy; the rest are muted.
+                  tone={
+                    p.role === 'suspect'
+                      ? p.id === leadSuspect
+                        ? 'burgundy'
+                        : 'faint'
+                      : p.role === 'witness'
+                        ? 'forest'
+                        : 'ink'
+                  }
                 />
                 <div className={s.cardBody}>
                   <h2 className={s.trait}>{p.trait || 'someone'}</h2>
