@@ -93,6 +93,9 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
   - "When, in the story" offers 15-minute steps from noon to 6 a.m., with an optional "Until".
   - "Where" is optional.
   - People named in the note (by first name, full name or trait) are linked automatically, and can be edited later in the clue editor.
+- **Switching tabs while recording** stops the recording. The audio is kept and plays back on the Voice tab, so the mic never keeps listening out of sight. Closing Quick Capture while the browser is still asking for the mic releases it as soon as permission arrives.
+- **Photo drop area:** on the Photo tab the whole card accepts a dropped photo (the dashed box lights up), so a photo that misses the box doesn't make the browser open it in place of the app.
+- **Dialog:** 600px wide with 12px tabs, as in frame 05. The frame tilts it slightly (about 0.4°). It's kept straight so text stays crisp on non-Retina screens. The transcript is italic, as in the frame.
 - **Voice notes:** Record, Stop, playback, Re-record. The waveform comes from the live microphone level. A blocked microphone shows an explanation and a "Write it instead" link.
 - **Photos:** file picker or drag and drop, with a preview. Non-images are refused with a message. Photos over 3 MB are scaled to 2000px JPEG before saving so the app stays fast.
 - **Clue editor** (no frame): a modal in the Quick Capture style, opened from any clipping, for every field on a clue plus observations and delete (with a confirmation that names what else it removes).

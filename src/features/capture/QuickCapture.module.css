@@ -30,7 +30,7 @@
 
 .tabs {
   display: flex;
-  gap: 24px;
+  gap: 18px;
   margin-top: 14px;
   border-bottom: 1px solid var(--rule-light);
 }
@@ -41,9 +41,10 @@
   background: none;
   padding: 6px 0 8px;
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--ink-brown);
   margin-bottom: -1px;
 }
@@ -117,6 +118,12 @@
 
 .wave .barOn {
   background: var(--ink-charcoal);
+}
+
+/* Frame 05: the transcript reads like notes on ruled paper. */
+.transcript textarea {
+  font-style: italic;
+  font-size: 17px;
 }
 
 .audio {

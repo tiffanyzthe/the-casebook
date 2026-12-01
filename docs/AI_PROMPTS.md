@@ -44,6 +44,13 @@ Answers given during planning:
 - The Book bundles both Gutenberg texts, and new cases can load a `.txt` file.
 - Live Web Speech transcription is acceptable.
 
+## 2026-11-29 · Phase 2: Quick Capture (Hemosoo)
+
+```
+Start Quick Capture
+```
+
+Same Phase 2 screen audit as The Book (frame 05, SPEC R4, TA-style tests), with the plan approved before any changes. The microphone was faked in the browser for testing. Lines that PR #2 rewrites for the iPad were left alone.
 ## 2026-11-28 · Phase 2: The Book (Hemosoo)
 
 Started with "Start The Book", following the team's Phase 2 screen prompt:
