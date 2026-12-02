@@ -1,6 +1,6 @@
 // AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The evidence board (frames 04, 04a–04d): an in-tray of everything not yet pinned, a canvas
-// of people and clippings joined by labelled threads, Move / Draw thread modes, Arrange, and
+// of people and clippings joined by labelled threads (drag a ○ to draw one), and
 // the paper picker.
 import {
   ConnectionMode,
@@ -62,7 +62,8 @@ export function BoardPage() {
 
 function Board() {
   const c = useCurrentCase()
-  const [mode, setMode] = useState<BoardMode>('move')
+  // One mode (2026-12-02): drag a card to move it, drag from a ○ to draw a thread.
+  const mode: BoardMode = 'move'
   const [paperOpen, setPaperOpen] = useState(false)
   const paperBtn = useRef<HTMLButtonElement>(null)
   const addBoardNode = useStore((st) => st.addBoardNode)
@@ -108,24 +109,6 @@ function Board() {
               </p>
             </div>
             <div className={s.tools}>
-              <div className={s.modes} role="group" aria-label="Board mode">
-                <button
-                  type="button"
-                  aria-pressed={mode === 'move'}
-                  className={cx(s.mode, mode === 'move' && s.modeOn, 'tap-target')}
-                  onClick={() => setMode('move')}
-                >
-                  Move
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={mode === 'draw'}
-                  className={cx(s.mode, mode === 'draw' && s.modeOn, 'tap-target')}
-                  onClick={() => setMode('draw')}
-                >
-                  ⁄ Draw thread
-                </button>
-              </div>
               <span className={s.paperWrap}>
                 <button
                   ref={paperBtn}
@@ -229,6 +212,15 @@ function TrayCard({
   )
 }
 
+/** Is the finger (or pointer) over the in-tray or the "put it back" strip? */
+function overTrayDrop(ev: MouseEvent | TouchEvent | React.MouseEvent | React.TouchEvent) {
+  const pt = 'clientX' in ev ? ev : (ev.changedTouches[0] ?? ev.touches[0])
+  if (!pt) return false
+  return document
+    .elementsFromPoint(pt.clientX, pt.clientY)
+    .some((el) => el instanceof HTMLElement && el.dataset.trayDrop === 'true')
+}
+
 function Canvas({ c, mode, trayDragging }: { c: Case; mode: BoardMode; trayDragging: boolean }) {
   const caseUi = useCaseUi()
   const storeNodes = useStore(useShallow(selectCaseNodes(c.id)))
@@ -311,6 +303,9 @@ function Canvas({ c, mode, trayDragging }: { c: Case; mode: BoardMode; trayDragg
   const editing = thread?.kind === 'edit' ? conns.find((k) => k.id === thread.id) : undefined
   const defaultSource = `${c.chapterLabel} ${toRoman(c.currentChapter)}`
 
+  const [holding, setHolding] = useState(false)
+  const [overDrop, setOverDrop] = useState(false)
+
   return (
     <BoardUiContext.Provider value={ui}>
       <div
@@ -318,20 +313,24 @@ function Canvas({ c, mode, trayDragging }: { c: Case; mode: BoardMode; trayDragg
         style={boardBackground(c.boardBackground, c.boardPattern)}
         data-board-canvas="true"
       >
+        {/* While a card is held, a strip by the in-tray sends it back there when dropped on. */}
+        {holding && (
+          <div className={cx(s.sendBack, overDrop && s.sendBackOver)} data-tray-drop="true">
+            ↩ Drop here to put it back in the in-tray
+          </div>
+        )}
         <ReactFlow
           nodes={nodes}
           edges={edges}
           nodeTypes={NODE_TYPES}
           edgeTypes={EDGE_TYPES}
           onNodesChange={onNodesChange}
+          onNodeDragStart={() => setHolding(true)}
+          onNodeDrag={(ev) => setOverDrop(overTrayDrop(ev))}
           onNodeDragStop={(ev, _n, dragged) => {
-            const pt = 'clientX' in ev ? ev : ev.changedTouches[0]
-            const overTray =
-              !!pt &&
-              document
-                .elementsFromPoint(pt.clientX, pt.clientY)
-                .some((el) => el instanceof HTMLElement && el.dataset.trayDrop === 'true')
-            if (overTray) {
+            setHolding(false)
+            setOverDrop(false)
+            if (overTrayDrop(ev)) {
               dragged.forEach((n) => removeBoardNode(n.id))
               return
             }
@@ -372,8 +371,7 @@ function Canvas({ c, mode, trayDragging }: { c: Case; mode: BoardMode; trayDragg
           <aside className={s.hint} aria-label="How to draw a thread">
             <p className={s.hintTitle}>How to draw a thread</p>
             <ol className={s.hintList}>
-              <li>Choose ⁄ Draw thread.</li>
-              <li>Drag from the ○ to the person or clue it relates to.</li>
+              <li>Drag from a ○ on any card to the person or clue it relates to.</li>
               <li>Let go, and say how they are linked: “owed money to”, “was seen with”.</li>
             </ol>
             <Button variant="link" onClick={() => updateSettings({ boardHintDismissed: true })}>

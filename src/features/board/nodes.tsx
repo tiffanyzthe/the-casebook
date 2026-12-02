@@ -1,6 +1,6 @@
 // AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Board cards: a person (portrait, trait, name) and a clue (a clipping). Each has a visible
-// connect handle (○); while a thread is being drawn, the whole card becomes a drop target.
+// connect pin (○) on each side; while a thread is being drawn, the whole card becomes a drop target.
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react'
 import { useState } from 'react'
 import { EvidenceClipping } from '../../components/EvidenceClipping'
@@ -19,14 +19,26 @@ function Handles({ id, hovered }: { id: string; hovered: boolean }) {
   const target = ui.connectingFrom !== null && ui.connectingFrom !== id
   return (
     <>
-      <Handle
-        type="source"
-        position={Position.Right}
-        id="out"
-        className={cx(s.handle, (hovered || drawing) && s.handleOn)}
-        aria-label="Drag from here to connect"
-        title="Drag from here to connect"
-      />
+      {/* A pin on each side: drag any of them to draw a thread. The thread itself is drawn from
+          whichever side faces the other card (ThreadEdge). "out" keeps its id for saved threads. */}
+      {(
+        [
+          [Position.Right, 'out'],
+          [Position.Left, 'left'],
+          [Position.Top, 'top'],
+          [Position.Bottom, 'bottom'],
+        ] as const
+      ).map(([pos, hid]) => (
+        <Handle
+          key={hid}
+          type="source"
+          position={pos}
+          id={hid}
+          className={cx(s.handle, (hovered || drawing) && s.handleOn)}
+          aria-label="Drag from here to connect"
+          title="Drag from here to connect"
+        />
+      ))}
       {/* In Draw thread mode the whole card starts a thread. */}
       {drawing && ui.connectingFrom === null && (
         <Handle type="source" position={Position.Top} id="body" className={s.handleCover} />

@@ -11,7 +11,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useShallow } from 'zustand/react/shallow'
 import { Button } from '../../components/Button'
@@ -87,6 +87,29 @@ function Theories({ c }: { c: Case }) {
   const people = useStore((st) => st.characters)
   const ranked = useStore((st) => st.lineups[c.id]?.rankedSuspectIds ?? NONE)
   const theories = useStore(useShallow(selectCaseTheories(c.id)))
+  const rankOf = (id: string) => (ranked.includes(id) ? ranked.indexOf(id) : Infinity)
+  // Two theories show at a time; more scroll sideways. Track where we are for the ‹ › indicator.
+  const cols = useRef<HTMLDivElement>(null)
+  const [pos, setPos] = useState({ at: 0, max: 0, step: 1 })
+  useEffect(() => {
+    const el = cols.current
+    if (!el) return
+    const read = () =>
+      setPos({
+        at: el.scrollLeft,
+        max: el.scrollWidth - el.clientWidth,
+        step: (el.clientWidth + 24) / 2,
+      })
+    read()
+    el.addEventListener('scroll', read, { passive: true })
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(read)
+    ro?.observe(el)
+    return () => {
+      el.removeEventListener('scroll', read)
+      ro?.disconnect()
+    }
+  }, [theories.length])
+  const firstShown = Math.round(pos.at / pos.step) + 1
   const reorder = useStore((st) => st.reorderLineup)
   const addTheory = useStore((st) => st.addTheory)
   const [editing, setEditing] = useState<{ id: string; view: 'revise' | 'case' } | null>(null)
@@ -174,17 +197,49 @@ function Theories({ c }: { c: Case }) {
               suspect you take seriously.
             </EmptyState>
           ) : (
-            <div className={s.columns}>
-              {theories.map((t) => (
-                <TheoryColumn
-                  key={t.id}
-                  t={t}
-                  c={c}
-                  onRevise={() => setEditing({ id: t.id, view: 'revise' })}
-                  onMakeCase={() => setEditing({ id: t.id, view: 'case' })}
-                />
-              ))}
-            </div>
+            <>
+              {pos.max > 1 && (
+                <div className={s.pager}>
+                  <span>
+                    Theories {firstShown}–{Math.min(theories.length, firstShown + 1)} of{' '}
+                    {theories.length} · swipe for more
+                  </span>
+                  <button
+                    type="button"
+                    className={cx(s.pagerBtn, 'tap-target')}
+                    aria-label="Previous theories"
+                    disabled={pos.at <= 1}
+                    onClick={() => cols.current?.scrollBy({ left: -pos.step, behavior: 'smooth' })}
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    className={cx(s.pagerBtn, 'tap-target')}
+                    aria-label="Next theories"
+                    disabled={pos.at >= pos.max - 1}
+                    onClick={() => cols.current?.scrollBy({ left: pos.step, behavior: 'smooth' })}
+                  >
+                    ›
+                  </button>
+                </div>
+              )}
+              <div className={s.columns} ref={cols}>
+                {/* In lineup order, so re-ranking suspects moves their theories too. */}
+                {[...theories]
+                  .sort((x, y) => rankOf(x.suspectId) - rankOf(y.suspectId))
+                  .map((t) => (
+                    <TheoryColumn
+                      key={t.id}
+                      t={t}
+                      rank={ranked.indexOf(t.suspectId) + 1}
+                      c={c}
+                      onRevise={() => setEditing({ id: t.id, view: 'revise' })}
+                      onMakeCase={() => setEditing({ id: t.id, view: 'case' })}
+                    />
+                  ))}
+              </div>
+            </>
           )}
           <DevilsAdvocate c={c} suspect={suspects[1]} />
         </div>
@@ -200,11 +255,13 @@ function Theories({ c }: { c: Case }) {
 
 function TheoryColumn({
   t,
+  rank,
   c,
   onRevise,
   onMakeCase,
 }: {
   t: Theory
+  rank: number
   c: Case
   onRevise: () => void
   onMakeCase: () => void
@@ -220,6 +277,7 @@ function TheoryColumn({
   const short = c.chapterLabel === 'Episode' ? 'Ep.' : 'Ch.'
   return (
     <article className={s.theory} aria-label={`Theory: ${suspect?.name ?? 'unknown'}`}>
+      <p className={s.listH}>{rank > 0 ? `No. ${rank} in your lineup` : 'Not in your lineup'}</p>
       <h2 className={s.theoryName}>{suspect?.name ?? 'Someone'},</h2>
       <p className={s.theoryTrait}>{suspect?.trait}</p>
       <p className={s.argument}>
