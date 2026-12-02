@@ -9,7 +9,7 @@ import {
   type DragEndEvent,
   type DragStartEvent,
 } from '@dnd-kit/core'
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useCaseUi } from '../../app/caseUi'
 import { useDragSensors } from '../../lib/sensors'
 import { Button } from '../../components/Button'
@@ -52,6 +52,7 @@ function DraggableCard({ e, onOpen }: { e: Evidence; onOpen: () => void }) {
       ref={setNodeRef}
       {...attributes}
       {...listeners}
+      data-clip={e.id}
       aria-roledescription="clipping"
       aria-label={`${e.body}. Press Enter to open, Space to pick up.`}
       className={cx(s.card, isDragging && s.dragging)}
@@ -111,6 +112,19 @@ export function SortPage() {
     return out
   }, [evidence, order, people])
   const dragging = dragId ? evidence.find((e) => e.id === dragId) : undefined
+
+  // The in-tray is one row that scrolls sideways, so a clipping you just captured can sit past
+  // the right edge. Bring the newest one into view when you arrive and whenever a new one lands.
+  const newestInbox = byCat.inbox.reduce<Evidence | undefined>(
+    (a, e) => (!a || e.createdAt > a.createdAt ? e : a),
+    undefined,
+  )?.id
+  useEffect(() => {
+    if (!newestInbox) return
+    document
+      .querySelector(`[data-clip="${newestInbox}"]`)
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [newestInbox])
 
   const onDragStart = (ev: DragStartEvent) => setDragId(String(ev.active.id))
   const onDragEnd = (ev: DragEndEvent) => {

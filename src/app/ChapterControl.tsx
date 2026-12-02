@@ -24,7 +24,7 @@ export function ChapterControl({ c }: { c: Case }) {
       </label>
       <select
         id={id}
-        className={s.chapterSelect}
+        className={`${s.chapterSelect} tap-select`}
         value={c.currentChapter}
         onChange={(e) => setCurrentChapter(c.id, Number(e.target.value))}
       >

@@ -40,7 +40,7 @@ export function Choice<T extends string>({
           <button
             type="button"
             aria-pressed={o.value === value}
-            className={cx(s.option, o.value === value && s.active)}
+            className={cx(s.option, o.value === value && s.active, 'tap-target')}
             onClick={() => onChange(o.value)}
           >
             {o.label}

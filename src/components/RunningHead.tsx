@@ -29,7 +29,11 @@ export function RunningHead({
   return (
     <header className={s.head}>
       <div className={s.top}>
-        <NavLink to={homeTo} className={s.brand} aria-label="Casebook: back to the front page">
+        <NavLink
+          to={homeTo}
+          className={cx(s.brand, 'tap-target')}
+          aria-label="Casebook: back to the front page"
+        >
           Casebook
         </NavLink>
         <span className={s.title}>{title}</span>
@@ -41,7 +45,11 @@ export function RunningHead({
             key={t.to}
             to={t.to}
             className={({ isActive }) =>
-              cx(s.tab, (activeIndex === undefined ? isActive : activeIndex === i) && s.active)
+              cx(
+                s.tab,
+                (activeIndex === undefined ? isActive : activeIndex === i) && s.active,
+                'tap-target',
+              )
             }
             aria-current={activeIndex === i ? 'page' : undefined}
           >

@@ -84,7 +84,7 @@ export function NewCasePage() {
   return (
     <Page>
       <div className={s.top}>
-        <Link to="/" className={s.back}>
+        <Link to="/" className={cx(s.back, 'tap-target')}>
           ← Return to the front page
         </Link>
       </div>
@@ -122,7 +122,7 @@ export function NewCasePage() {
                   <button
                     type="button"
                     aria-pressed={type === t.id}
-                    className={cx(s.type, type === t.id && s.typeOn)}
+                    className={cx(s.type, type === t.id && s.typeOn, 'tap-target')}
                     onClick={() => setType(t.id)}
                   >
                     {t.label}

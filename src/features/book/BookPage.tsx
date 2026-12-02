@@ -136,7 +136,7 @@ export function BookPage() {
           <select
             value={chapter}
             onChange={(e) => go(Number(e.target.value), 0)}
-            className={s.chapterSelect}
+            className={cx(s.chapterSelect, 'tap-select')}
           >
             {book.chapters.map((x) => (
               <option key={x.number} value={x.number}>
@@ -533,11 +533,21 @@ function Reader({
           </p>
         )}
         <div className={s.pageFoot}>
-          <button type="button" className={s.turn} onClick={onPrev} disabled={!onPrev}>
+          <button
+            type="button"
+            className={cx(s.turn, 'tap-target')}
+            onClick={onPrev}
+            disabled={!onPrev}
+          >
             ‹{onPrev ? ` p. ${globalPage - 1}` : ''}
           </button>
           <span className={s.instr}>Select any passage to highlight, annotate or clip it</span>
-          <button type="button" className={s.turn} onClick={onNext} disabled={!onNext}>
+          <button
+            type="button"
+            className={cx(s.turn, 'tap-target')}
+            onClick={onNext}
+            disabled={!onNext}
+          >
             {onNext ? `p. ${globalPage + 1} ` : ''}›
           </button>
         </div>

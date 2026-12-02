@@ -69,7 +69,7 @@ export function Menu({
       <button
         ref={button}
         type="button"
-        className={cx(s.button, buttonClassName)}
+        className={cx(s.button, 'tap-target', buttonClassName)}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? id : undefined}

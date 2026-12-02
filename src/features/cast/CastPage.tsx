@@ -178,7 +178,7 @@ export function CastPage() {
                     </span>
                     <button
                       type="button"
-                      className={s.open}
+                      className={cx(s.open, 'tap-target')}
                       onClick={() => setOpenId(p.id)}
                       aria-label={`Open ${p.name}`}
                     >

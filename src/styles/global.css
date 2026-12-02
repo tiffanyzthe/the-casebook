@@ -135,7 +135,9 @@ img {
 /* iPad: any small control can opt into a finger-sized hit area without changing how it looks.
    The pseudo-element extends the tap target to at least 44 × 44px around its centre. */
 @media (pointer: coarse) {
-  .tap-target {
+  /* Zero specificity, so a control that is itself absolutely positioned (a board thread label)
+     keeps its own position; the pseudo-element still anchors to it. */
+  :where(.tap-target) {
     position: relative;
   }
   .tap-target::after {
@@ -146,5 +148,11 @@ img {
     width: max(100%, 44px);
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
+  }
+  /* Small native selects can't carry a pseudo-element: grow the box with padding and take the
+     same space back with a negative margin, so the layout doesn't move. */
+  select.tap-select {
+    padding-block: 13px;
+    margin-block: -13px;
   }
 }

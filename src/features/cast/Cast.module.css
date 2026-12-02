@@ -218,3 +218,10 @@
   align-items: center;
   gap: 18px;
 }
+
+/* iPad: finger-sized row. It already draws its dotted rule with ::after, so it can't use .tap-target. */
+@media (pointer: coarse) {
+  .addRow {
+    min-height: 44px;
+  }
+}

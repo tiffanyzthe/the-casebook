@@ -305,7 +305,7 @@ export function HomePage() {
                     {toRoman(clubEntry.nextMeeting.chapter)}.{' '}
                     {capitalise(plural(clubEntry.members.length + 1, 'member'))}.
                   </p>
-                  <Link to={`/case/${clubCase.id}/club`} className={s.clubLink}>
+                  <Link to={`/case/${clubCase.id}/club`} className={cx(s.clubLink, 'tap-target')}>
                     Open the club →
                   </Link>
                 </div>
@@ -380,7 +380,7 @@ function OtherCase({ c, st }: { c: Case; st: CaseData }) {
         {plural(sum.theories.length, 'theory', 'theories')}
         {sum.theories.length === 0 ? ' as yet' : ''}. {sum.latestFact ? sum.latestFact.body : ''}
       </p>
-      <Link to={`/case/${c.id}/board`} className={s.resume}>
+      <Link to={`/case/${c.id}/board`} className={cx(s.resume, 'tap-target')}>
         Resume →
       </Link>
     </article>

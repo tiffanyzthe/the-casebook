@@ -87,3 +87,11 @@ SO I WANT THE PLUGIN TO WORK
 ```
 
 `@capacitor-community/speech-recognition` didn't compile with Xcode 15.2 (Capacitor 8 hides some APIs from older Swift compilers), and in the simulator the web view's mic is a test signal, so running both mics at once couldn't be checked. Claude Code instead wrote a small Swift message handler that transcribes the saved recording after Stop, and tested it in the iPad simulator with a spoken clip made by macOS `say`.
+
+## 2026-12-02 · In-tray and tap targets (Hemosoo)
+
+After asking "what else is left to make this application fully functional?", Claude Code ran the end-to-end suite and an accessibility and tap-target scan, and reported two problems: a clipping just captured could be hidden past the edge of Sort's one-row in-tray (from the earlier Sort change), and most controls were under 44px on the iPad. The prompt was:
+
+```
+Fix both
+```

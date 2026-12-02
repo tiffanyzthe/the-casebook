@@ -136,7 +136,11 @@ function Club({ c }: { c: Case }) {
               {club.myShare ? 'Share my current lineup' : 'Share my lineup'}
             </Button>
             <p className={s.muted}>
-              Or from <Link to={`/case/${c.id}/theories`}>your theories</Link>.
+              Or from{' '}
+              <Link to={`/case/${c.id}/theories`} className="tap-target">
+                your theories
+              </Link>
+              .
             </p>
           </section>
           {members.map((m) => {

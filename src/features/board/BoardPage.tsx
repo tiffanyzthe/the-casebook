@@ -124,7 +124,7 @@ function Board() {
                 <button
                   type="button"
                   aria-pressed={mode === 'move'}
-                  className={cx(s.mode, mode === 'move' && s.modeOn)}
+                  className={cx(s.mode, mode === 'move' && s.modeOn, 'tap-target')}
                   onClick={() => setMode('move')}
                 >
                   Move
@@ -132,7 +132,7 @@ function Board() {
                 <button
                   type="button"
                   aria-pressed={mode === 'draw'}
-                  className={cx(s.mode, mode === 'draw' && s.modeOn)}
+                  className={cx(s.mode, mode === 'draw' && s.modeOn, 'tap-target')}
                   onClick={() => setMode('draw')}
                 >
                   ⁄ Draw thread
@@ -156,7 +156,7 @@ function Board() {
                 <button
                   ref={paperBtn}
                   type="button"
-                  className={s.paperButton}
+                  className={cx(s.paperButton, 'tap-target')}
                   aria-expanded={paperOpen}
                   onClick={() => setPaperOpen((o) => !o)}
                 >

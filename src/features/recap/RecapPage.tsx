@@ -78,7 +78,7 @@ function Recap({ c }: { c: Case }) {
   return (
     <div className={s.spread}>
       <section className={s.left} aria-labelledby="recap-title">
-        <Link to="/" className={s.back}>
+        <Link to="/" className={cx(s.back, 'tap-target')}>
           ← The front page
         </Link>
         <div className={s.heading}>

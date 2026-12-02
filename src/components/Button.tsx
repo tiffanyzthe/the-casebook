@@ -21,7 +21,12 @@ export function Button({
   ...rest
 }: Common & ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement> }) {
   return (
-    <button ref={ref} type={type} className={cx(s.btn, s[variant], s[size], className)} {...rest} />
+    <button
+      ref={ref}
+      type={type}
+      className={cx(s.btn, s[variant], s[size], 'tap-target', className)}
+      {...rest}
+    />
   )
 }
 
@@ -31,5 +36,5 @@ export function ButtonLink({
   className,
   ...rest
 }: Common & LinkProps) {
-  return <Link className={cx(s.btn, s[variant], s[size], className)} {...rest} />
+  return <Link className={cx(s.btn, s[variant], s[size], 'tap-target', className)} {...rest} />
 }

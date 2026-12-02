@@ -405,14 +405,3 @@
 .shelves > span > span {
   font-size: 15px;
 }
-/* iPad: finger-sized tap areas for the shelf tabs, without changing how they look. */
-@media (pointer: coarse) {
-  .shelves button {
-    position: relative;
-  }
-  .shelves button::after {
-    content: '';
-    position: absolute;
-    inset: -13px -7px;
-  }
-}
