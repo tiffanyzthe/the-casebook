@@ -68,7 +68,7 @@ export function PaperPopover({
             type="button"
             role="radio"
             aria-checked={c.boardBackground === p.id}
-            className={cx(s.paperBtn, c.boardBackground === p.id && s.paperOn)}
+            className={cx(s.paperBtn, c.boardBackground === p.id && s.paperOn, 'tap-target')}
             onClick={() => apply({ boardBackground: p.id })}
           >
             <span className={s.paperChip} style={{ background: p.colour }} />

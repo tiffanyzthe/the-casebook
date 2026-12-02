@@ -224,7 +224,7 @@ export function StyleguidePage() {
   return (
     <Page>
       <header className={s.mast}>
-        <Link to="/" className={s.back}>
+        <Link to="/" className={`${s.back} tap-target`}>
           ← Return to the front page
         </Link>
         <h1 className={s.h1}>The Casebook</h1>

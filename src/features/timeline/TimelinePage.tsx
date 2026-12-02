@@ -336,7 +336,7 @@ function Timeline({ c }: { c: Case }) {
           <label className={s.rangeLabel}>
             <span className="visually-hidden">Hours shown</span>
             <select
-              className={s.range}
+              className={cx(s.range, 'tap-select')}
               value={rangeKey(range)}
               onChange={(e) => {
                 const r = RANGES.find((x) => rangeKey(x) === e.target.value)

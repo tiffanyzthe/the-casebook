@@ -49,7 +49,13 @@ export function ThreadEdge({
         <EdgeLabelRenderer>
           <button
             type="button"
-            className={cx(s.threadLabel, suspected && s.threadLabelSuspect, 'nodrag', 'nopan')}
+            className={cx(
+              s.threadLabel,
+              suspected && s.threadLabelSuspect,
+              'nodrag',
+              'nopan',
+              'tap-target',
+            )}
             style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)` }}
             onClick={() => ui.openThread(id)}
             aria-label={`Thread: ${label || 'no label'} (${certainty}). Edit or remove`}

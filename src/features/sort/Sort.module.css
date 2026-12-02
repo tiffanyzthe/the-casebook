@@ -35,6 +35,16 @@
 .trayLabel {
   flex: none;
   width: 130px;
+  /* Pinned on the left while the row scrolls, so the label and count are never cut off. It
+     reaches into the tray's padding (margin/padding below, and left: -16px because sticky offsets
+     count from inside that padding) so it sits exactly where it did and doesn't jump. */
+  position: sticky;
+  left: -16px;
+  z-index: 1;
+  box-sizing: content-box;
+  margin-left: -16px;
+  padding-left: 16px;
+  background: var(--paper-aged);
   display: flex;
   flex-direction: column;
   justify-content: center;
