@@ -4,4 +4,8 @@
   max-width: var(--page-max);
   margin: 0 auto;
   padding: 0 var(--page-gutter) 40px;
+  /* Exactly one screen tall (the document itself never scrolls); a page that is still too long
+     scrolls inside itself. */
+  height: 100%;
+  overflow-y: auto;
 }

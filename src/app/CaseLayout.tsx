@@ -13,6 +13,7 @@ import { QuickCapture } from '../features/capture/QuickCapture'
 import { useCase, useCaseId } from '../store/hooks'
 import { useStore } from '../store/store'
 import { CaseUiContext, type CaptureOptions, type CaseUi } from './caseUi'
+import shell from './AppShell.module.css'
 import { ChapterControl } from './ChapterControl'
 
 function isTyping(el: Element | null): boolean {
@@ -90,7 +91,7 @@ export function CaseLayout() {
 
   return (
     <CaseUiContext.Provider value={ui}>
-      <Page>
+      <Page className={shell.caseShell}>
         <RunningHead
           title={c.title}
           tabs={tabs}
@@ -110,7 +111,7 @@ export function CaseLayout() {
             </>
           }
         />
-        <main>
+        <main className={shell.screen}>
           <Outlet />
         </main>
       </Page>

@@ -2,8 +2,11 @@
 .layout {
   display: grid;
   grid-template-columns: 218px minmax(0, 1fr);
+  /* Fits the screen: the canvas stretches to the height left; the in-tray scrolls its list. */
+  grid-template-rows: minmax(0, 1fr);
   gap: 0;
-  margin-top: 18px;
+  height: 100%;
+  padding-top: 18px;
 }
 
 /* ---------- in-tray ---------- */
@@ -13,8 +16,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  max-height: calc(100dvh - 150px);
-  min-height: 560px;
+  min-height: 0;
 }
 .trayTitle {
   font-family: var(--font-body);
@@ -84,6 +86,12 @@
 .main {
   padding-left: 22px;
   min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.main > * {
+  flex: none;
 }
 .head {
   display: flex;
@@ -165,8 +173,8 @@
 .canvas {
   position: relative;
   margin-top: 10px;
-  height: calc(100dvh - 290px);
-  min-height: 470px;
+  flex: 1;
+  min-height: 0;
   border: 0.75px solid var(--ink-brown);
   overflow: hidden;
 }
@@ -616,4 +624,10 @@
     background: var(--accent-red) !important;
     opacity: 1;
   }
+}
+
+/* Paper, not the iPad's Dark Mode: React Flow's light-dark() background would otherwise paint a
+   near-black layer over the chosen paper. */
+.canvas :global(.react-flow) {
+  color-scheme: light;
 }

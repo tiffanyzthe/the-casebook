@@ -1,6 +1,11 @@
 /* AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use". */
 .page {
   padding-top: 18px;
+  /* Fits the screen: the head and in-tray keep their size, the columns take the rest and each
+     scrolls on its own. */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 .head {
   display: flex;
@@ -22,6 +27,7 @@
 }
 /* Frame 06: the in-tray is one row; more clippings scroll sideways inside it. */
 .tray {
+  flex: none;
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
@@ -78,11 +84,14 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: 40px;
   margin-top: 26px;
+  flex: 1;
+  min-height: 0;
 }
 .col {
   position: relative;
-  padding-bottom: 40px;
-  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 /* The rule sits in the middle of the gap, so all three columns are the same width. */
 .col + .col::before {
@@ -129,7 +138,12 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 14px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* Room inside the scroller for the cards' shadow and focus ring. */
+  margin: 8px -6px 0;
+  padding: 6px 6px 12px;
 }
 .card {
   cursor: grab;

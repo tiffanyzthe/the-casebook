@@ -31,6 +31,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* The app is one fixed iPad screen: the document never scrolls. Each page fills the space inside
+   the safe-area padding above, and anything long scrolls inside its own panel. */
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  overflow: hidden;
+}
+
 h1,
 h2,
 h3,

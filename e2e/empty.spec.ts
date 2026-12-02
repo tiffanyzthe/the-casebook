@@ -4,17 +4,7 @@
 import { expect, test } from '@playwright/test'
 import { noErrors, watchErrors } from './helpers'
 
-const TABS = [
-  'book',
-  'board',
-  'cast',
-  'sort',
-  'timeline',
-  'timeline/at/1290',
-  'theories',
-  'recap',
-  'club',
-]
+const TABS = ['book', 'board', 'cast', 'sort', 'timeline', 'timeline/at/1290', 'theories', 'recap']
 
 test('a brand-new case has an empty state on every tab', async ({ page }) => {
   const errors = watchErrors(page)

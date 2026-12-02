@@ -80,7 +80,6 @@ test('paper picker changes the board and keeps the choice', async ({ page }) => 
   await page.getByRole('button', { name: 'Paper ▾' }).click()
   const pop = page.getByRole('dialog', { name: 'Make the board your own' })
   await pop.getByRole('radio', { name: 'Slate' }).click()
-  await pop.getByRole('radio', { name: 'Squared' }).click()
   await pop.getByRole('button', { name: 'Done' }).click()
   const state = await savedState(page)
   expect((state.cases.styles as unknown as { boardBackground: string }).boardBackground).toBe(

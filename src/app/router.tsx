@@ -27,7 +27,6 @@ const TimelineMomentPage = page(
   'TimelineMomentPage',
 )
 const TheoriesPage = page(() => import('../features/theories/TheoriesPage'), 'TheoriesPage')
-const ClubPage = page(() => import('../features/club/ClubPage'), 'ClubPage')
 
 const s = (El: LazyExoticComponent<ComponentType>) => (
   <Suspense fallback={<Loading />}>
@@ -53,7 +52,6 @@ export const router = createBrowserRouter([
       { path: 'timeline', element: s(TimelinePage) },
       { path: 'timeline/at/:minute', element: s(TimelineMomentPage) },
       { path: 'theories', element: s(TheoriesPage) },
-      { path: 'club', element: s(ClubPage) },
     ],
   },
   { path: '*', element: <NotFound /> },

@@ -1,31 +1,23 @@
 // AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
-// The front page (frame 01): the current case as the lead story, other open cases, the club
-// notice, and how Casebook works. Reads as a reading companion, not a game (critique 1).
+// The front page (frame 01): the current case as the lead story, other open cases, and how
+// Casebook works. Reads as a reading companion, not a game (critique 1).
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button, ButtonLink } from '../../components/Button'
-import { Choice } from '../../components/Choice'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { DropCap } from '../../components/DropCap'
 import { EmptyState } from '../../components/EmptyState'
-import { Search, Settings } from '../../components/icons'
+import { Settings } from '../../components/icons'
 import { Menu } from '../../components/Menu'
 import { Page } from '../../components/Page'
 import { cx } from '../../lib/cx'
-import { MEDIA, MYSTERY_TYPES, mediumNoun } from '../../lib/vocabulary'
+import { MYSTERY_TYPES, mediumNoun } from '../../lib/vocabulary'
 import { toRoman } from '../../lib/roman'
 import { capitalise, dateline, numberWord, plural, whenWords } from '../../lib/words'
 import { lineupAt, selectVisibleEvidence } from '../../store/selectors'
 import { useStore } from '../../store/store'
-import type { Case, CaseData, Medium } from '../../store/types'
+import type { Case, CaseData } from '../../store/types'
 import s from './Home.module.css'
-
-type Shelf = 'all' | Medium
-
-const SHELVES: { value: Shelf; label: string }[] = [
-  { value: 'all', label: 'All' },
-  ...MEDIA.map((m) => ({ value: m.id as Shelf, label: m.shelf })),
-]
 
 function caseSummary(st: CaseData, c: Case) {
   const evidence = Object.values(st.evidence).filter((e) => e.caseId === c.id)
@@ -55,33 +47,18 @@ function kicker(c: Case): string {
 export function HomePage() {
   const st = useStore()
   const navigate = useNavigate()
-  const [shelf, setShelf] = useState<Shelf>('all')
-  const [searching, setSearching] = useState(false)
-  const [query, setQuery] = useState('')
   const [confirm, setConfirm] = useState<null | 'reset' | 'delete'>(null)
 
   const all = useMemo(
     () => Object.values(st.cases).sort((a, b) => b.lastOpenedAt - a.lastOpenedAt),
     [st.cases],
   )
-  const onShelf = all.filter((c) => shelf === 'all' || c.medium === shelf)
-  const lead = onShelf[0]
-  const others = onShelf.slice(1)
-  const q = query.trim().toLowerCase()
-  const results = q
-    ? all.filter((c) => {
-        if (`${c.title} ${c.author}`.toLowerCase().includes(q)) return true
-        return Object.values(st.characters).some(
-          (p) => p.caseId === c.id && `${p.name} ${p.trait}`.toLowerCase().includes(q),
-        )
-      })
-    : []
-  const clubEntry = Object.values(st.clubs).find((k) => st.cases[k.caseId])
-  const clubCase = clubEntry ? st.cases[clubEntry.caseId] : undefined
+  const lead = all[0]
+  const others = all.slice(1)
   const leadSummary = lead ? caseSummary(st, lead) : null
 
   return (
-    <Page>
+    <Page className={s.page}>
       <div className={s.dateline}>
         <span className={s.date}>{dateline(new Date())}</span>
         <span className={s.dateRight}>
@@ -118,63 +95,12 @@ export function HomePage() {
       </header>
 
       <div className={s.bar}>
-        <Choice
-          label="Shelf"
-          dots
-          className={s.shelves}
-          value={shelf}
-          onChange={setShelf}
-          options={SHELVES}
-        />
         <div className={s.barRight}>
-          {searching ? (
-            <span className={s.search}>
-              <Search size={14} strokeWidth={1.5} aria-hidden="true" />
-              <input
-                autoFocus
-                aria-label="Search the archive"
-                className={s.searchInput}
-                value={query}
-                placeholder="Title, author, or someone in the cast"
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') {
-                    setQuery('')
-                    setSearching(false)
-                  }
-                }}
-              />
-              <Button
-                variant="link"
-                onClick={() => {
-                  setQuery('')
-                  setSearching(false)
-                }}
-              >
-                Done
-              </Button>
-            </span>
-          ) : (
-            <Button variant="link" onClick={() => setSearching(true)}>
-              Search the archive
-            </Button>
-          )}
           <ButtonLink to="/new">+ Open a new case</ButtonLink>
         </div>
       </div>
 
-      {q ? (
-        <section className={s.results} aria-label="Search results">
-          <h2 className={s.colHead}>Found in the archive · {results.length}</h2>
-          {results.length === 0 ? (
-            <EmptyState title={`Nothing filed under “${query.trim()}”`}>
-              Try a title, an author, or how you remember someone.
-            </EmptyState>
-          ) : (
-            results.map((c) => <OtherCase key={c.id} c={c} st={st} />)
-          )}
-        </section>
-      ) : all.length === 0 ? (
+      {all.length === 0 ? (
         <div className={s.emptyAll}>
           <EmptyState
             title="Your casebook is empty"
@@ -271,14 +197,8 @@ export function HomePage() {
                   </dl>
                 </div>
               </>
-            ) : (
-              <EmptyState
-                title={`Nothing on the ${SHELVES.find((x) => x.value === shelf)?.label.toLowerCase()} shelf yet`}
-                action={<ButtonLink to="/new">+ Open a new case</ButtonLink>}
-              >
-                Open a case for one, or go back to all your cases.
-              </EmptyState>
-            )}
+            ) : // Unreachable: with no cases at all, the empty casebook shows instead.
+            null}
           </section>
 
           <section className={s.others} aria-labelledby="others-h">
@@ -295,22 +215,6 @@ export function HomePage() {
           </section>
 
           <aside className={s.side}>
-            {clubEntry && clubCase && (
-              <div className={s.club}>
-                <div className={s.clubInner}>
-                  <h2 className={s.clubName}>{clubEntry.name}</h2>
-                  <p>
-                    Now reading <em>{clubCase.title}</em>. Next meeting{' '}
-                    {clubEntry.nextMeeting.weekday}, at {clubCase.chapterLabel}{' '}
-                    {toRoman(clubEntry.nextMeeting.chapter)}.{' '}
-                    {capitalise(plural(clubEntry.members.length + 1, 'member'))}.
-                  </p>
-                  <Link to={`/case/${clubCase.id}/club`} className={cx(s.clubLink, 'tap-target')}>
-                    Open the club →
-                  </Link>
-                </div>
-              </div>
-            )}
             <div className={s.howBlock}>
               <h2 className={s.howHead}>How Casebook works</h2>
               <ol className={s.how}>
@@ -342,7 +246,6 @@ export function HomePage() {
         onConfirm={() => {
           st.resetDemoData()
           setConfirm(null)
-          setShelf('all')
         }}
       >
         This puts back the two demo cases exactly as they started and removes every case, clue and

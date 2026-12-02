@@ -1,7 +1,7 @@
 // AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // The main narrative scenario from docs/SPEC.md, end to end.
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { fakeMicrophone, noErrors, savedState, watchErrors } from './helpers'
+import { fakeMicrophone, noErrors, watchErrors } from './helpers'
 
 const NOTE = 'Dorcas heard the quarrel through the boudoir door'
 
@@ -22,7 +22,7 @@ async function drag(page: Page, from: Locator, to: Locator, toPos?: { x: number;
   await page.waitForTimeout(300)
 }
 
-test('Charlotte’s session: capture, sort, connect, check the night, theorise, recap, share', async ({
+test('Charlotte’s session: capture, sort, connect, check the night, theorise, recap', async ({
   page,
 }) => {
   test.setTimeout(120_000)
@@ -107,7 +107,12 @@ test('Charlotte’s session: capture, sort, connect, check the night, theorise, 
 
   // 6. Theories: the husband drops below the companion; confidence up; Make your case.
   await page.getByRole('link', { name: /VI\. Theories/ }).click()
-  await page.getByRole('button', { name: 'Move Alfred Inglethorp down' }).click()
+  // Keyboard drag on the handle: Space picks up, ↓ moves, Space drops.
+  await page.getByRole('button', { name: 'Drag Alfred Inglethorp to re-rank' }).focus()
+  for (const key of ['Space', 'ArrowDown', 'Space']) {
+    await page.keyboard.press(key)
+    await page.waitForTimeout(200)
+  }
   const lineup = page.getByRole('complementary', { name: 'The lineup' })
   await expect(lineup.locator('li').first()).toContainText('Evelyn Howard')
   await expect(lineup.locator('li').nth(1)).toContainText('Alfred Inglethorp')
@@ -119,7 +124,7 @@ test('Charlotte’s session: capture, sort, connect, check the night, theorise, 
   await expect(caseView.getByText(/What this case doesn’t explain yet · [2-9]/)).toBeVisible()
   await caseView.getByRole('button', { name: 'Done' }).click()
 
-  // 7. Recap at Chapter 6: nothing from later chapters. Then share the lineup.
+  // 7. Recap at Chapter 6: nothing from later chapters.
   await page.getByLabel('Read to').selectOption('7')
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: '+ Capture' }).click()
@@ -137,17 +142,5 @@ test('Charlotte’s session: capture, sort, connect, check the night, theorise, 
   await expect(page.getByText('Chapters I–VI, from your own notes.')).toBeVisible()
   await expect(page.getByText(NOTE, { exact: true })).toBeVisible()
   await expect(page.getByText('A chapter seven discovery')).toHaveCount(0)
-  await page.goto('/case/styles/theories')
-  await page.getByRole('button', { name: 'Share with the club' }).click()
-  await expect(page.getByText(/Shared, locked at Chapter VI for club members/)).toBeVisible()
-  const state = await savedState(page)
-  expect(
-    (state.clubs as Record<string, { myShare?: { chapter: number; rankedSuspectIds: string[] } }>)
-      .styles?.myShare,
-  ).toMatchObject({ chapter: 6 })
-  expect(
-    (state.clubs as Record<string, { myShare?: { rankedSuspectIds: string[] } }>).styles?.myShare
-      ?.rankedSuspectIds[0],
-  ).toBe('s-evelyn')
   await noErrors(errors)
 })

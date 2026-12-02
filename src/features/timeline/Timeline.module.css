@@ -2,6 +2,11 @@
 /* Sizes are frame 08's, which is drawn at the iPad's own 1194×834. */
 .page {
   padding-top: 14px;
+  /* Fits the screen: the head keeps its size; the unplaced list and the chart (with its hour
+     axis pinned) each scroll on their own below it. */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 .head {
   display: flex;
@@ -163,7 +168,10 @@
 .body {
   display: grid;
   grid-template-columns: 188px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   padding-top: 16px;
+  flex: 1;
+  min-height: 0;
 }
 .side {
   padding-right: 22px;
@@ -171,6 +179,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-height: 0;
 }
 .sideTitle {
   font-family: var(--font-body);
@@ -186,7 +195,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-height: 480px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 2px 4px 4px 0;
@@ -229,11 +239,16 @@
 .chart {
   padding-left: 22px;
   min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
 }
 .axis {
   border-bottom: 1px solid var(--rule-strong);
   height: 36px;
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper-ivory);
 }
 .track {
   position: relative;

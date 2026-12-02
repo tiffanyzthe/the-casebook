@@ -2,23 +2,19 @@
 // The Book (frame 11): read the linked text beside your notes. Select a passage to highlight
 // it, add a margin note, or clip it as evidence (filed and stamped with the chapter and page).
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
-import { useShallow } from 'zustand/react/shallow'
+import { useSearchParams } from 'react-router-dom'
 import { Button } from '../../components/Button'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { EmptyState } from '../../components/EmptyState'
 import { cx } from '../../lib/cx'
 import { CATEGORY_LABEL } from '../../lib/display'
-import { pageOfParagraph } from '../../lib/books'
 import { detectPeople } from '../../lib/people'
 import { toRoman } from '../../lib/roman'
 import { useCaseCharacters, useCurrentCase } from '../../store/hooks'
-import { selectCaseNodes } from '../../store/selectors'
 import { useStore } from '../../store/store'
 import type { Category, Highlight, HighlightKind } from '../../store/types'
-import { freeSpot } from '../board/freeSpot'
 import { segments } from './segments'
-import { readSelection, type TextSpot } from './selection'
+import type { TextSpot } from './selection'
 import { SourceDialog } from './SourceDialog'
 import { useBook, usePagination } from './useBook'
 import s from './Book.module.css'
@@ -31,7 +27,6 @@ const KIND_OF: Record<Exclude<Category, 'inbox'>, HighlightKind> = {
 
 export function BookPage() {
   const c = useCurrentCase()
-  const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const [retry, setRetry] = useState(0)
   const [sourceOpen, setSourceOpen] = useState(false)
@@ -153,18 +148,6 @@ export function BookPage() {
         <div className={s.progress} aria-hidden="true">
           <span style={{ width: `${(globalPage / Math.max(1, pag.total)) * 100}%` }} />
         </div>
-        <h2 className={s.leftH}>Your marks</h2>
-        <ul className={s.legend}>
-          <li>
-            <span className={cx(s.swatch, s.fact)} /> Fact
-          </li>
-          <li>
-            <span className={cx(s.swatch, s.testimony)} /> Testimony
-          </li>
-          <li>
-            <span className={cx(s.swatch, s.hunch)} /> Your hunch
-          </li>
-        </ul>
         <h2 className={s.leftH}>Linked e-book</h2>
         <p className={s.linked}>
           <em>{book.title}</em>
@@ -172,7 +155,7 @@ export function BookPage() {
           {c.bookSource?.kind === 'bundled'
             ? `Imported e-book (${book.source}).`
             : `From your file ${book.source}.`}{' '}
-          Your place and marks stay in step.
+          Your place stays in step.
         </p>
         <Button variant="link" onClick={() => setSourceOpen(true)}>
           Change the source
@@ -193,13 +176,6 @@ export function BookPage() {
         />
       )}
 
-      <Margin
-        chapter={chapter}
-        pages={pagesHere}
-        onGo={(p) => go(chapter, p)}
-        onBoard={() => navigate(`/case/${c.id}/board`)}
-      />
-
       <SourceDialog c={c} open={sourceOpen} onClose={() => setSourceOpen(false)} />
       <ConfirmDialog
         open={!!ahead}
@@ -216,7 +192,7 @@ export function BookPage() {
       >
         You’re at {c.chapterLabel.toLowerCase()} {toRoman(c.currentChapter)}. Reading on moves your
         place forward, so new clippings are stamped with the new {c.chapterLabel.toLowerCase()}, and
-        your recap and club sharing will include it.
+        your recap will include it.
       </ConfirmDialog>
     </div>
   )
@@ -249,11 +225,10 @@ function Reader({
   const updateHighlight = useStore((st) => st.updateHighlight)
   const deleteHighlight = useStore((st) => st.deleteHighlight)
   const addEvidence = useStore((st) => st.addEvidence)
+  // The Book is a plain reader (2026-12-02): no highlights are drawn.
+  // shortcut: the highlight toolbar code below is now unreachable; delete it after the demo.
   const highlights = useMemo(
-    () =>
-      Object.values(all)
-        .filter((h) => h.caseId === c.id && h.chapter === chapter)
-        .sort((a, b) => a.paragraph - b.paragraph || a.start - b.start),
+    () => Object.values(all).filter((h) => h.caseId === c.id && h.chapter === chapter && false),
     [all, c.id, chapter],
   )
   const numbered = highlights.filter((h) => h.note || h.evidenceId)
@@ -266,42 +241,8 @@ function Reader({
   const [done, setDone] = useState<string | null>(null)
   const clipChapter = Math.min(chapter, c.totalChapters)
 
-  const onMouseUp = () => {
-    window.setTimeout(() => {
-      if (!pageRef.current) return
-      const found = readSelection(pageRef.current)
-      setSpot(found)
-      setNoting(false)
-      setClipOpen(false)
-      setDone(null)
-      if (found) setFocusHl(null)
-    }, 0)
-  }
-  // iPad: a long-press selection (and dragging its handles) fires no mouseup, so follow the
-  // selection itself. A collapsed selection is ignored here, because tapping a toolbar button
-  // collapses it before the tap lands; the toolbar's own actions clear it instead.
-  useEffect(() => {
-    let timer = 0
-    const onChange = () => {
-      window.clearTimeout(timer)
-      timer = window.setTimeout(() => {
-        const sel = window.getSelection()
-        if (!pageRef.current || !sel || sel.isCollapsed) return
-        const found = readSelection(pageRef.current)
-        if (!found) return
-        setSpot(found)
-        setNoting(false)
-        setClipOpen(false)
-        setDone(null)
-        setFocusHl(null)
-      }, 250)
-    }
-    document.addEventListener('selectionchange', onChange)
-    return () => {
-      window.clearTimeout(timer)
-      document.removeEventListener('selectionchange', onChange)
-    }
-  }, [])
+  // Selecting text no longer opens the clip toolbar (2026-12-02): it competed with the iPad's own
+  // selection menu. Existing marks still show, and tapping one still relabels or removes it.
   const guess = spot ? detectPeople(paragraphs[spot.paragraph] ?? '', cast)[0] : undefined
   const guessName = guess ? cast.find((p) => p.id === guess)?.name : undefined
   const clear = () => {
@@ -391,7 +332,7 @@ function Reader({
           <span>{runningHead}</span>
           <span>{globalPage}</span>
         </div>
-        <div ref={pageRef} className={s.text} onMouseUp={onMouseUp} onKeyUp={onMouseUp}>
+        <div ref={pageRef} className={s.text}>
           {paragraphs.slice(from, to).map((p, i) => (
             <p key={from + i} data-para={from + i}>
               {render(p, from + i)}
@@ -541,7 +482,7 @@ function Reader({
           >
             ‹{onPrev ? ` p. ${globalPage - 1}` : ''}
           </button>
-          <span className={s.instr}>Select any passage to highlight, annotate or clip it</span>
+          <span className={s.instr} />
           <button
             type="button"
             className={cx(s.turn, 'tap-target')}
@@ -553,104 +494,5 @@ function Reader({
         </div>
       </div>
     </section>
-  )
-}
-
-function Margin({
-  chapter,
-  pages,
-  onGo,
-  onBoard,
-}: {
-  chapter: number
-  pages: { from: number; to: number }[]
-  onGo: (page: number) => void
-  onBoard: () => void
-}) {
-  const c = useCurrentCase()
-  const all = useStore((st) => st.highlights)
-  const evidence = useStore((st) => st.evidence)
-  const people = useStore((st) => st.characters)
-  const nodes = useStore(useShallow(selectCaseNodes(c.id)))
-  const addBoardNode = useStore((st) => st.addBoardNode)
-  const notes = useMemo(
-    () =>
-      Object.values(all)
-        .filter((h) => h.caseId === c.id && h.chapter === chapter && (h.note || h.evidenceId))
-        .sort((a, b) => a.paragraph - b.paragraph || a.start - b.start),
-    [all, c.id, chapter],
-  )
-  const clipped = Object.values(evidence)
-    .filter((e) => e.caseId === c.id && e.chapter === Math.min(chapter, c.totalChapters))
-    .sort((a, b) => a.createdAt - b.createdAt)
-  const label = (h: Highlight) => {
-    const e = h.evidenceId ? evidence[h.evidenceId] : undefined
-    if (e) {
-      const who = e.saidBy ? people[e.saidBy]?.name.split(' ')[0] : undefined
-      return `${CATEGORY_LABEL[e.category]}${who ? ` · ${who}` : ''}`
-    }
-    return h.kind === 'hunch' ? 'Your note' : CATEGORY_LABEL[h.kind]
-  }
-  return (
-    <aside className={s.right}>
-      <h2 className={s.rightH}>Your margin notes</h2>
-      {notes.length === 0 ? (
-        <p className={s.muted}>Notes and clips you make in this chapter are numbered here.</p>
-      ) : (
-        <ol className={s.notes}>
-          {notes.map((h, i) => {
-            const e = h.evidenceId ? evidence[h.evidenceId] : undefined
-            return (
-              <li key={h.id}>
-                <button
-                  type="button"
-                  className={s.noteBtn}
-                  onClick={() => onGo(pageOfParagraph(pages, h.paragraph))}
-                >
-                  <span className={s.noteN}>{i + 1}</span>
-                  <span>
-                    <span className={s.noteKind}>{label(h)}</span>
-                    <span className={s.noteText}>{h.note ?? e?.body ?? ''}</span>
-                  </span>
-                </button>
-              </li>
-            )
-          })}
-        </ol>
-      )}
-      <h2 className={s.rightH}>Clipped from this chapter</h2>
-      {clipped.length === 0 ? (
-        <p className={s.muted}>
-          Nothing yet from {c.chapterLabel.toLowerCase()} {toRoman(chapter)}.
-        </p>
-      ) : (
-        <>
-          <ul className={s.clipped}>
-            {clipped.slice(0, 4).map((e) => (
-              <li key={e.id}>{e.body.length > 70 ? `${e.body.slice(0, 67)}…` : e.body}</li>
-            ))}
-          </ul>
-          {clipped.length > 4 && <p className={s.muted}>and {clipped.length - 4} more</p>}
-          <Button
-            variant="link"
-            onClick={() => {
-              let current = [...nodes]
-              for (const e of clipped) {
-                if (current.some((n) => n.ref.type === 'evidence' && n.ref.id === e.id)) continue
-                const p = freeSpot(current)
-                addBoardNode(c.id, { type: 'evidence', id: e.id }, p.x, p.y)
-                current = [
-                  ...current,
-                  { id: e.id, caseId: c.id, ref: { type: 'evidence', id: e.id }, x: p.x, y: p.y },
-                ]
-              }
-              onBoard()
-            }}
-          >
-            Open them on the board →
-          </Button>
-        </>
-      )}
-    </aside>
   )
 }
