@@ -37,12 +37,14 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
   - Numbers up to twenty are spelled out, newspaper style.
 - **Front page shelves** (All, Novels, Television, Video games, Podcasts, True cases) filter by medium. An empty shelf shows an empty state.
 - **"Search the archive"** opens an inline search over titles, authors, and the cast's names and traits. Escape or Done closes it.
+- **iPad sizes (2026-12-02):** the front page uses frame 01's px values (58px masthead, 64px lead title, 548 / 262px columns), so the whole page fits on one 1194×834 screen as in the frame. A long title like *The Mysterious Affair at Styles* takes two lines, which the frame doesn't show; the page still fits. The standfirst is Newsreader Medium Italic as in the frame, which adds that one weight of an existing typeface. Settings stays in the dateline (frame 01 doesn't show it). The shelf tabs get invisible 44px tap areas on touch screens.
 
 ## New case (Tiffany)
 - **New case asks for an author** (R6 requires title, author and chapter count). Frame 02 has no author field, so a plain "Author" field sits under the particulars. For non-book media it reads "By (writer, studio or host)" and is optional.
 - **Media and chapter words:** television and podcasts count in episodes. Books, games and real-life cases count in chapters. The "as far as" verb follows the medium (read, watched, played, listened, followed).
 - **Mystery type vocabulary** (frame 02's side panel): the preview lists only the words that change. Frame 02's example names the missing person ("Nora"), but the form doesn't ask for a victim's name, so Casebook says "they". A non-murder type also renames the timeline (e.g. "The day they vanished").
 - **After filing a case** the reader lands on its Board, which is also where a case opens by default. The frame doesn't specify a destination.
+- **iPad sizes (2026-12-02):** frame 02's px values. The double rule runs the full width under "Return to the front page", with the side panel below it. The chosen medium shows ☒ and is set in Playfair bold. The chosen mystery type is ringed and tilted 1.5°, as drawn. Each "/" now follows its option, so a wrapped line never starts with one.
 
 ## Board (Tiffany)
 - **Board paper colours** (Ivory, Parchment, Kraft, Cork, Slate) were sampled from frame 04d, because Figma has no variables for them. Text drawn straight on the board switches to a lighter colour on Slate, and threads use lighter versions there too, so everything stays above 4.5:1. A unit test checks every preset.
@@ -59,12 +61,14 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 - **"Use this paper for every case"** applies the current paper, pattern and thread colour to every case and makes them the default for new ones. Unticking it clears the default.
 - **React Flow's attribution badge is hidden** (`proOptions.hideAttribution`), which is allowed for non-commercial projects. React Flow is credited in the README instead.
 - **Pan and zoom:** scroll to zoom and drag the empty board to pan (React Flow defaults). No zoom buttons were added, because the frame has none.
+- **iPad sizes (2026-12-02):** the header, tools, in-tray, legend, thread labels, person slips and "How to draw a thread" card use frame 04's px values. Mono labels were checked with the new 2% tracking and read as in the frame. The thread pop-up (04b/04c) is 340px wide, 12px more than the frame, so Confirmed / Suspected / Testimony fit on one line with real text metrics; the chosen one is not bolded, as in 04c. In the demo data the coffee clipping sits a little further right, so the "poured" label no longer covers its text.
 
 ## Style guide (Tiffany)
 - **Three typefaces, taken from the Figma "Editorial system" frame (94:1418):** Playfair Display (headlines), Newsreader (body, italics, small caps), Courier Prime (stamps and labels).
 - **Clipping states:** the conjecture card's dotted border and aged tint, the unfiled card's dashed border, and the selected state's pin are copied from the Editorial system frame. Each state also has its own label text, so colour is never the only difference.
 - **Pop-ups:** the frames show the thread and paper pop-ups as panels attached to the board. These are plain positioned panels that close on Escape or a click outside. Larger forms (Quick Capture, editors) use the native `<dialog>` so focus is trapped and returned.
 - **Icons:** the frames use almost no icons (close ×, arrows, a search glyph, a drag grip). These come from `lucide-react`, sized and stroked to sit with the type.
+- **Newsreader Medium Italic 500** is listed with the other weights, since the front page's standfirst now uses it.
 
 ## Store and demo data (Tiffany)
 - **Additive fields** beyond the CLAUDE.md data model, all defaulted in `src/store/normalize.ts` (persist version 1):
@@ -82,6 +86,7 @@ Every place where the build makes a choice the Figma frames or `docs/SPEC.md` do
 - **Running head:** the double rule under the masthead is a 2px rule plus a 1px rule, as in the frames.
 - **"Read to CHAPTER VI of XIII"** is a native select in the running head (keyboard friendly). Chapter numbers use roman numerals as in the frames.
 - **Screens load on demand** (code-split routes), so the front page doesn't wait for the board library.
+- **iPad sizes (2026-12-02):** the running head uses the Ed/Running head component's px values (24px "Casebook", 20px case title, 12.5px section tabs with 30px gaps, a 2.5px + 1px double rule). The Recap link gets an invisible 44px tap area on touch screens.
 
 ## Settings (Tiffany)
 - **Settings** is a small menu at the right of the dateline, not prominent, as CLAUDE.md asks. It holds "Reset demo data…" (with a confirmation), "Delete" for the current case (with a confirmation), and a link to the style guide.

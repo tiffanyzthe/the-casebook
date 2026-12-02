@@ -83,11 +83,13 @@ export function NewCasePage() {
 
   return (
     <Page>
+      <div className={s.top}>
+        <Link to="/" className={s.back}>
+          ← Return to the front page
+        </Link>
+      </div>
       <div className={s.layout}>
         <form className={s.form} onSubmit={submit} noValidate>
-          <Link to="/" className={s.back}>
-            ← Return to the front page
-          </Link>
           <h1 className={s.h1}>What are you investigating?</h1>
 
           <fieldset className={s.section}>
@@ -99,6 +101,7 @@ export function NewCasePage() {
                 <Checkbox
                   key={m.id}
                   type="radio"
+                  mark="x"
                   name="medium"
                   label={m.label}
                   checked={medium === m.id}
@@ -116,11 +119,6 @@ export function NewCasePage() {
             <div className={s.types}>
               {MYSTERY_TYPES.map((t, i) => (
                 <span key={t.id} className={s.typeCell}>
-                  {i > 0 && (
-                    <span className={s.slash} aria-hidden="true">
-                      /
-                    </span>
-                  )}
                   <button
                     type="button"
                     aria-pressed={type === t.id}
@@ -129,6 +127,12 @@ export function NewCasePage() {
                   >
                     {t.label}
                   </button>
+                  {/* The slash follows its option, so a wrapped line never starts with one. */}
+                  {i < MYSTERY_TYPES.length - 1 && (
+                    <span className={s.slash} aria-hidden="true">
+                      /
+                    </span>
+                  )}
                 </span>
               ))}
             </div>

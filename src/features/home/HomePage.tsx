@@ -118,7 +118,14 @@ export function HomePage() {
       </header>
 
       <div className={s.bar}>
-        <Choice label="Shelf" dots value={shelf} onChange={setShelf} options={SHELVES} />
+        <Choice
+          label="Shelf"
+          dots
+          className={s.shelves}
+          value={shelf}
+          onChange={setShelf}
+          options={SHELVES}
+        />
         <div className={s.barRight}>
           {searching ? (
             <span className={s.search}>
@@ -205,7 +212,7 @@ export function HomePage() {
                       : 'No facts filed yet.'}
                 </p>
                 <div className={s.body}>
-                  <DropCap>
+                  <DropCap className={s.dropPara}>
                     {`You left off on ${whenWords(lead.lastOpenedAt)}, in ${lead.chapterLabel.toLowerCase()} ${numberWord(lead.currentChapter)}, with ${plural(leadSummary.evidence.length, 'note')}, ${plural(leadSummary.suspects, 'person', 'persons')} of interest and ${plural(leadSummary.theories.length, 'working theory', 'working theories')}. ${leadSummary.top ? `${leadSummary.top.name} remains at the top of your lineup.` : 'Nobody is in your lineup yet.'}`}
                   </DropCap>
                   <p>
@@ -304,23 +311,25 @@ export function HomePage() {
                 </div>
               </div>
             )}
-            <h2 className={s.colHead}>How Casebook works</h2>
-            <ol className={s.how}>
-              {[
-                ['Read', 'Keep the book or episode open beside you.'],
-                ['Clip', 'Save facts, testimony and hunches as you go.'],
-                ['Connect', 'Draw threads between people and evidence.'],
-                ['Reason', 'Test each theory against what you have found.'],
-              ].map(([t, d], i) => (
-                <li key={t}>
-                  <span className={s.howNum}>{toRoman(i + 1)}.</span>
-                  <span>
-                    <strong className={s.howTitle}>{t}</strong>
-                    <span className={s.howText}>{d}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <div className={s.howBlock}>
+              <h2 className={s.howHead}>How Casebook works</h2>
+              <ol className={s.how}>
+                {[
+                  ['Read', 'Keep the book or episode open beside you.'],
+                  ['Clip', 'Save facts, testimony and hunches as you go.'],
+                  ['Connect', 'Draw threads between people and evidence.'],
+                  ['Reason', 'Test each theory against what you have found.'],
+                ].map(([t, d], i) => (
+                  <li key={t}>
+                    <span className={s.howNum}>{toRoman(i + 1)}.</span>
+                    <span>
+                      <strong className={s.howTitle}>{t}</strong>
+                      <span className={s.howText}>{d}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </aside>
         </div>
       )}

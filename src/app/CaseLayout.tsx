@@ -97,7 +97,7 @@ export function CaseLayout() {
           right={
             <>
               <ChapterControl c={c} />
-              <Link to={`${base}/recap`} className="recap-link">
+              <Link to={`${base}/recap`} className="recap-link tap-target">
                 Recap
               </Link>
               <Button

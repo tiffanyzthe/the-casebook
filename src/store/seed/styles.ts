@@ -515,7 +515,7 @@ export const stylesNodes: BoardNode[] = [
   n('s-n-emily', 'character', 's-emily', 640, 0),
   n('s-n-evelyn', 'character', 's-evelyn', 300, 500),
   n('s-n-bauerstein', 'character', 's-bauerstein', 0, 420),
-  n('s-n-e12', 'evidence', 's-e12', 690, 210),
+  n('s-n-e12', 'evidence', 's-e12', 750, 220),
   n('s-n-e35', 'evidence', 's-e35', 660, 420),
   n('s-n-e26', 'evidence', 's-e26', 980, 100),
   n('s-n-e19', 'evidence', 's-e19', 300, 10),
