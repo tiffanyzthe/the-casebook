@@ -328,10 +328,12 @@ function CaptureForm({
               placeholder={
                 rec.state === 'recording'
                   ? 'Listening…'
-                  : 'What you said appears here. You can edit it.'
+                  : rec.transcribing
+                    ? 'Transcribing…'
+                    : 'What you said appears here. You can edit it.'
               }
               rows={3}
-              readOnly={rec.state === 'recording'}
+              readOnly={rec.state === 'recording' || rec.transcribing}
             />
           </div>
         )}

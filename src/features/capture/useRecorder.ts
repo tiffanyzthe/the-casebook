@@ -1,9 +1,39 @@
 // AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
-// Voice notes: MediaRecorder for the audio (fully local), plus Chrome's Web Speech API for a
-// live transcript. If transcription is missing, offline or fails, the recording is kept and
-// the reader can type the gist instead.
+// Voice notes: MediaRecorder for the audio (fully local), plus a transcript. In a browser,
+// Chrome's Web Speech API transcribes live. In the iPad app (no Web Speech), the recording is
+// handed to Apple's speech recognizer when it stops (ios/App/App/Transcriber.swift). If
+// transcription is missing, offline or fails, the recording is kept and the reader can type
+// the gist instead.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { revokeLater } from '../../lib/media'
+
+interface NativeTranscriber {
+  postMessage: (message: { audio: string; type: string; language: string }) => Promise<unknown>
+}
+
+// Present only inside the iPad app, where Transcriber.swift registers it.
+function nativeTranscriber(): NativeTranscriber | null {
+  const w = window as unknown as {
+    webkit?: { messageHandlers?: { transcriber?: NativeTranscriber } }
+  }
+  return w.webkit?.messageHandlers?.transcriber ?? null
+}
+
+function toBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '')
+    reader.onerror = () => reject(reader.error ?? new Error('read failed'))
+    reader.readAsDataURL(blob)
+  })
+}
+
+const NATIVE_NOTES: Record<string, string> = {
+  'not-allowed':
+    'Transcription is turned off for The Casebook. To use it, allow Speech Recognition in the iPad’s Settings. Your recording is kept; type the gist below if you like.',
+  unavailable:
+    "Transcription isn't available right now (it may need an internet connection). Your recording is kept; type the gist below if you like.",
+}
 
 export type RecorderState =
   'idle' | 'requesting' | 'recording' | 'recorded' | 'denied' | 'unsupported' | 'error'
@@ -57,6 +87,9 @@ export function useRecorder(onFinalText: (text: string) => void) {
   const [url, setUrl] = useState<string | null>(null)
   const [interim, setInterim] = useState('')
   const [speechNote, setSpeechNote] = useState<string | null>(null)
+  const [transcribing, setTranscribing] = useState(false)
+  // Bumped by every start/reset so a late transcript from an older recording is ignored.
+  const take = useRef(0)
 
   const recorder = useRef<MediaRecorder | null>(null)
   const stream = useRef<MediaStream | null>(null)
@@ -102,7 +135,35 @@ export function useRecorder(onFinalText: (text: string) => void) {
     }
   }, [url])
 
+  const transcribe = useCallback(async (audio: Blob, transcriber: NativeTranscriber) => {
+    const mine = take.current
+    const current = () => mine === take.current && mounted.current
+    setTranscribing(true)
+    try {
+      const reply = (await transcriber.postMessage({
+        audio: await toBase64(audio),
+        type: audio.type,
+        language: navigator.language || 'en-US',
+      })) as { text?: string } | null
+      if (!current()) return
+      const text = reply?.text?.trim() ?? ''
+      if (text) onText.current(text)
+      else setSpeechNote(SPEECH_NOTES['no-speech'] ?? null)
+    } catch (err) {
+      if (!current()) return
+      const code = err instanceof Error ? err.message : ''
+      setSpeechNote(
+        NATIVE_NOTES[code] ??
+          "This note couldn't be transcribed. Your recording is kept; type the gist below if you like.",
+      )
+    } finally {
+      if (current()) setTranscribing(false)
+    }
+  }, [])
+
   const startSpeech = useCallback(() => {
+    // The iPad app transcribes after the recording stops (see mr.onstop).
+    if (nativeTranscriber()) return
     const Ctor = speechCtor()
     if (!Ctor) {
       setSpeechNote(
@@ -157,6 +218,8 @@ export function useRecorder(onFinalText: (text: string) => void) {
       setState('unsupported')
       return
     }
+    take.current++
+    setTranscribing(false)
     setState('requesting')
     setSpeechNote(null)
     setBlob(null)
@@ -188,6 +251,8 @@ export function useRecorder(onFinalText: (text: string) => void) {
       setBlob(b)
       setUrl(URL.createObjectURL(b))
       setState('recorded')
+      const transcriber = nativeTranscriber()
+      if (transcriber && b.size > 0 && mounted.current) void transcribe(b, transcriber)
     }
     try {
       const AC = window.AudioContext
@@ -217,7 +282,7 @@ export function useRecorder(onFinalText: (text: string) => void) {
     recording.current = true
     setState('recording')
     startSpeech()
-  }, [startSpeech])
+  }, [startSpeech, transcribe])
 
   const stop = useCallback(() => {
     if (recorder.current && recorder.current.state !== 'inactive') recorder.current.stop()
@@ -230,6 +295,8 @@ export function useRecorder(onFinalText: (text: string) => void) {
       recorder.current.stop()
     }
     stopAll()
+    take.current++
+    setTranscribing(false)
     setBlob(null)
     setUrl(null)
     setLevels([])
@@ -238,5 +305,17 @@ export function useRecorder(onFinalText: (text: string) => void) {
     setState('idle')
   }, [stopAll])
 
-  return { state, elapsed, levels, blob, url, interim, speechNote, start, stop, reset }
+  return {
+    state,
+    elapsed,
+    levels,
+    blob,
+    url,
+    interim,
+    speechNote,
+    transcribing,
+    start,
+    stop,
+    reset,
+  }
 }
