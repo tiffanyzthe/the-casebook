@@ -1,59 +1,99 @@
 /* AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use". */
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
-  min-height: calc(100dvh - 40px);
+/* Frame 02 at 1194×834: a full-width double rule under the back link, then the form and a
+   300px margin column with a light rule on its left. */
+.top {
+  padding: 26px 0 8px;
+  border-bottom: 2.5px solid var(--rule-strong);
+  position: relative;
 }
-.form {
-  padding: 24px 40px 40px 0;
-  border-right: 1px solid var(--rule-light);
+.top::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5.5px;
+  height: 1px;
+  background: var(--rule-strong);
 }
 .back {
-  display: block;
-  padding-bottom: 10px;
-  border-bottom: 3px double var(--rule-strong);
   font-style: italic;
-  font-size: 13.5px;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
 }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  column-gap: 36px;
+  align-items: stretch;
+  padding-top: 27px;
+  min-height: calc(100dvh - 60px);
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 26px;
+}
 .h1 {
-  margin-top: 26px;
   font-size: 56px;
+  line-height: 56px;
   font-weight: 900;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.84px;
 }
 .section {
   border: 0;
-  margin: 26px 0 0;
+  margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .legend {
   display: block;
+  float: left;
   width: 100%;
-  padding: 0 0 8px;
-  border-bottom: 1px solid var(--ink-charcoal);
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--rule-strong);
   font-weight: 600;
-  font-size: 13.5px;
-  letter-spacing: 0.12em;
+  font-size: 12.5px;
+  line-height: 18px;
+  letter-spacing: 1px;
   text-transform: uppercase;
+}
+.legend + * {
+  clear: both;
+  margin-top: 10px;
 }
 .sect {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 700;
   font-size: 18px;
+  line-height: 27px;
   letter-spacing: 0;
+  text-transform: none;
   color: var(--accent-burgundy);
-  margin-right: 6px;
+  margin-right: 10px;
 }
 .media {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  margin-top: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .medium {
   padding: 4px 14px 4px 0;
   border-right: 1px solid var(--rule-light);
+  font-size: 17px;
+  line-height: 25px;
+}
+.medium > span:last-child {
+  font-weight: 400;
+}
+/* The chosen medium is set in Playfair bold (Ed/Headline S), as in frame 02. */
+.medium:has(input:checked) > span:last-child {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 21px;
 }
 .media > :not(:first-child) {
   padding-left: 14px;
@@ -64,84 +104,111 @@
 .types {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 0;
-  margin-top: 14px;
+  gap: 6px 8px;
   font-size: 17px;
+  line-height: 25px;
 }
 .typeCell {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
 }
 .slash {
-  margin: 0 10px;
   color: var(--ink-faint);
 }
 .type {
   border: 1.5px solid transparent;
   border-radius: 999px;
   background: none;
-  padding: 2px 10px;
-  margin: 0 -10px;
+  padding: 2px 0;
   color: var(--ink-charcoal);
 }
 .type:hover {
   color: var(--accent-burgundy);
 }
+/* The chosen type is ringed in red and tilted slightly, as in frame 02 (Ed/Body Medium). */
 .typeOn {
   border-color: var(--accent-red);
+  padding: 2px 10px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
   color: var(--accent-red);
-  margin: 0;
+  transform: rotate(1.5deg);
 }
 .particulars {
   display: grid;
-  grid-template-columns: 2.4fr 0.8fr 1.2fr;
+  grid-template-columns: minmax(0, 1fr) 110px 150px;
   gap: 24px;
-  margin-top: 14px;
+}
+.particulars label,
+.authorRow label {
+  font-size: 12.5px;
+  line-height: 17px;
+}
+.particulars input,
+.particulars select {
+  font-size: 20px;
+  line-height: 27px;
+  padding: 0 0 4px;
+  border-bottom-width: 1px;
+  border-bottom-color: var(--ink-black);
 }
 .progress select {
   font-family: var(--font-display);
   font-weight: 700;
   font-style: italic;
-  font-size: 22px;
 }
 .authorRow {
-  margin-top: 16px;
   max-width: 420px;
 }
 .actions {
   display: flex;
   align-items: center;
-  gap: 22px;
-  margin-top: 30px;
+  gap: 20px;
+  padding-top: 6px;
 }
 .aside {
-  padding: 60px 0 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 0 0 22px;
+  border-left: 1px solid var(--rule-light);
 }
 .asideTitle {
   font-style: italic;
-  font-size: 24px;
+  font-size: 22px;
+  line-height: 27px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--rule-light);
   overflow-wrap: anywhere;
 }
 .changes {
   list-style: none;
-  margin: 14px 0 0;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  font-size: 16px;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 21px;
+}
+.changes li {
+  padding-bottom: 8px;
 }
 .from {
   color: var(--ink-faint);
 }
 .arrow {
   color: var(--accent-red);
-  margin: 0 10px;
+  margin: 0 8px;
+}
+.changes li > span:last-child {
+  font-weight: 500;
 }
 .same {
-  margin-top: 14px;
   font-style: italic;
+  font-size: 15px;
+  line-height: 21px;
   color: var(--ink-brown);
 }

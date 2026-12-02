@@ -61,6 +61,7 @@ const TYPEFACES = [
       { label: 'Regular 400', weight: 400, italic: false },
       { label: 'Italic 400', weight: 400, italic: true },
       { label: 'Medium 500', weight: 500, italic: false },
+      { label: 'Medium Italic 500', weight: 500, italic: true },
       { label: 'SemiBold 600', weight: 600, italic: false },
       { label: 'SemiBold Italic 600', weight: 600, italic: true },
     ],

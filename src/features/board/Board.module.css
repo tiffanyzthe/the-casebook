@@ -1,7 +1,7 @@
 /* AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use". */
 .layout {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: 218px minmax(0, 1fr);
   gap: 0;
   margin-top: 18px;
 }
@@ -12,26 +12,28 @@
   border-right: 1px solid var(--rule-light);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
   max-height: calc(100dvh - 150px);
   min-height: 560px;
 }
 .trayTitle {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 13.5px;
-  letter-spacing: 0.1em;
+  font-size: 12.5px;
+  line-height: 18px;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 .trayOrder {
   font-style: italic;
-  font-size: 13.5px;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
 }
 .traySlot {
-  margin-top: 6px;
-  padding-top: 8px;
-  border-top: 1px solid var(--ink-charcoal);
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-strong);
 }
 .traySlot span {
   display: flex;
@@ -85,38 +87,41 @@
 }
 .head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 .title {
-  font-size: 28px;
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: -0.12px;
   font-weight: 700;
 }
 .sub {
-  margin-top: 4px;
+  margin-top: 2px;
+  max-width: 250px;
   font-style: italic;
-  font-size: 13.5px;
-  line-height: 1.35;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
 }
 .tools {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding-top: 6px;
+  gap: 14px;
 }
 .modes {
   display: inline-flex;
-  border: 1.5px solid var(--ink-black);
+  border: 1px solid var(--ink-black);
 }
 .mode {
   border: 0;
   background: transparent;
-  padding: 6px 14px;
+  padding: 6px 11px;
   font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 .modeOn {
@@ -130,7 +135,8 @@
 }
 .arrangeLabel {
   font-style: italic;
-  font-size: 14px;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
 }
 .paperWrap {
@@ -139,13 +145,14 @@
 .paperButton {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 10px;
-  border: 1.5px solid var(--ink-charcoal);
+  gap: 7px;
+  padding: 5px 9px;
+  border: 1px solid var(--rule-strong);
   background: transparent;
   font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 .paperSwatch {
@@ -157,10 +164,10 @@
 /* ---------- canvas ---------- */
 .canvas {
   position: relative;
-  margin-top: 14px;
+  margin-top: 10px;
   height: calc(100dvh - 290px);
   min-height: 470px;
-  border: 1px solid var(--ink-faint);
+  border: 0.75px solid var(--ink-brown);
   overflow: hidden;
 }
 .canvas :global(.react-flow__pane) {
@@ -184,9 +191,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-width: 190px;
-  padding: 10px 16px 10px 10px;
+  gap: 10px;
+  min-width: 170px;
+  padding: 8px 14px 8px 8px;
   background: var(--paper-sheet);
   border: 1px solid var(--rule-light);
   box-shadow: var(--shadow-lift);
@@ -202,8 +209,9 @@
 .personTrait {
   display: block;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: 11.5px;
+  line-height: 14px;
+  letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
   color: var(--accent-burgundy);
   max-width: 180px;
@@ -211,8 +219,9 @@
 .personName {
   display: block;
   font-weight: 600;
-  font-size: 14px;
-  letter-spacing: 0.08em;
+  font-size: 12.5px;
+  line-height: 18px;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 .clue {
@@ -253,11 +262,12 @@
   position: absolute;
   z-index: 5;
   white-space: nowrap;
-  padding: 4px 10px;
+  padding: 4px 8px;
   background: var(--ink-black);
   color: var(--ink-inverse);
   font-style: italic;
-  font-size: 13px;
+  font-size: 12.5px;
+  line-height: 17px;
   pointer-events: none;
 }
 .connectTip {
@@ -272,14 +282,15 @@
 .threadLabel {
   position: absolute;
   pointer-events: all;
-  padding: 2px 7px;
+  padding: 3px 7px;
   border: 0;
   background: var(--paper-sheet);
   box-shadow: var(--shadow-lift);
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-size: 11.5px;
+  line-height: 14px;
+  letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
   color: var(--ink-black);
   cursor: pointer;
@@ -295,34 +306,37 @@
 .hint {
   position: absolute;
   z-index: 6;
-  top: 14px;
-  left: 14px;
-  width: 210px;
-  padding: 14px 16px 12px;
+  top: 13px;
+  left: 13px;
+  width: 204px;
+  padding: 14px 16px;
   background: var(--paper-sheet);
-  border: 1.5px solid var(--ink-charcoal);
-  box-shadow: var(--shadow-lift);
-  font-size: 13.5px;
+  border: 1px solid var(--rule-strong);
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--ink-charcoal);
 }
 .hintTitle {
   font-weight: 600;
-  font-size: 11.5px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--accent-burgundy);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .hintList {
-  margin: 0 0 8px;
-  padding-left: 18px;
+  margin: 0 0 10px;
+  padding-left: 20px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 .hintList li::marker {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 700;
+  font-size: 18px;
   color: var(--accent-burgundy);
 }
 .emptyBoard {
@@ -358,19 +372,20 @@
 .legend {
   display: flex;
   align-items: center;
-  gap: 22px;
-  margin-top: 8px;
+  gap: 18px;
+  margin-top: 10px;
   font-style: italic;
-  font-size: 13.5px;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
 }
 .legend span {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .legendNote {
-  margin-left: 40px;
+  margin-left: 24px;
 }
 
 /* ---------- pop-ups ---------- */
@@ -378,7 +393,8 @@
   top: 40px;
   right: 0;
   width: 340px;
-  max-height: calc(100% - 50px);
+  /* Frame 04c: the pop-up may hang a little past the board's lower edge. */
+  max-height: calc(100% - 14px);
   overflow-y: auto;
 }
 .paperPop {
@@ -404,7 +420,8 @@
   border: 0;
   border-bottom: 1.5px solid var(--ink-charcoal);
   background: transparent;
-  font-size: 26px;
+  font-size: 24px;
+  line-height: 30px;
   padding: 2px 0;
 }
 .verb:focus-visible {
@@ -413,7 +430,8 @@
 }
 .suggest {
   margin-top: 4px;
-  font-size: 13.5px;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
 }
 .suggestBtn {
@@ -422,7 +440,7 @@
   padding: 0;
   text-decoration: underline;
   text-underline-offset: 2px;
-  font-size: 13.5px;
+  font-size: 12.5px;
 }
 .suggestOn {
   color: var(--accent-burgundy);
@@ -438,7 +456,8 @@
 }
 .popLabel {
   font-style: italic;
-  font-size: 13.5px;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--ink-brown);
   padding: 0;
   margin: 12px 0 6px;
@@ -448,8 +467,17 @@
 }
 .certainty {
   display: flex;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 8px;
   flex-wrap: wrap;
+}
+.certainty label {
+  gap: 6px;
+  font-size: 15px;
+}
+/* Frame 04c sets the chosen certainty in regular weight, so all three fit on one line. */
+.certainty label > span:last-child {
+  font-weight: 400;
 }
 .popInput {
   border: 0;
@@ -470,8 +498,9 @@
 }
 .interpLabel {
   font-weight: 600;
-  font-size: 11.5px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--accent-red);
 }
