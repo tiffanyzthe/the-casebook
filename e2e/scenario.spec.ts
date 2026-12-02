@@ -6,6 +6,8 @@ import { fakeMicrophone, noErrors, savedState, watchErrors } from './helpers'
 const NOTE = 'Dorcas heard the quarrel through the boudoir door'
 
 async function drag(page: Page, from: Locator, to: Locator, toPos?: { x: number; y: number }) {
+  // Sort's in-tray is one sideways-scrolling row, so the new card can start out of view.
+  await from.scrollIntoViewIfNeeded()
   const a = await from.boundingBox()
   const b = await to.boundingBox()
   if (!a || !b) throw new Error('missing box')
