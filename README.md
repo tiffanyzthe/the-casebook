@@ -81,7 +81,7 @@ Then press **▶ Run** in Xcode again.
 - **`xcode-select: error: tool 'xcodebuild' requires Xcode`**: Xcode isn't installed or isn't selected. Do step 1 again, including the `sudo xcode-select` line.
 - **The app opens to a blank page**: `dist/` wasn't copied in. Run `npm run build && npx cap sync ios` and run again.
 - **"No such module 'Capacitor'" or a package error in Xcode**: File → Packages → Reset Package Caches, then run again.
-- **Voice notes say the microphone is blocked**: on the iPad, Settings → The Casebook → Microphone → on. Live transcription isn't available inside the iOS app; the recording is still kept and you can type the gist.
+- **Voice notes say the microphone is blocked**: on the iPad, Settings → The Casebook → Microphone → on. In the iOS app the transcript appears a moment after you press Stop (Apple's speech recognizer); if it says transcription is turned off, allow Speech Recognition in the same Settings page. The recording is always kept and you can type the gist.
 
 ## Scripts
 

@@ -77,3 +77,13 @@ clean, then commit, push my branch, and open a pull request.
 
 The plan was approved as written (Figma wasn't connected, so the comparison used the PNG).
 
+
+## 2026-12-01 · Voice transcripts in the iPad app (Hemosoo)
+
+In the iPad app a voice note recorded but never got a transcript. After Claude Code explained why (Web Speech isn't available in an app's web view) and looked into a native speech plugin, the prompt was the grading brief (the mentor grades by using the app, so all functionality must work) plus:
+
+```
+SO I WANT THE PLUGIN TO WORK
+```
+
+`@capacitor-community/speech-recognition` didn't compile with Xcode 15.2 (Capacitor 8 hides some APIs from older Swift compilers), and in the simulator the web view's mic is a test signal, so running both mics at once couldn't be checked. Claude Code instead wrote a small Swift message handler that transcribes the saved recording after Stop, and tested it in the iPad simulator with a spoken clip made by macOS `say`.

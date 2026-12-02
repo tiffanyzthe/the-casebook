@@ -65,6 +65,8 @@
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>The Casebook records voice notes about clues while you read.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>The Casebook turns your voice notes into text so you can read and edit them.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>The Casebook can photograph a page of your book as a clue.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
