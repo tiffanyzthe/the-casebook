@@ -151,9 +151,11 @@ export function useRecorder(onFinalText: (text: string) => void) {
       else setSpeechNote(SPEECH_NOTES['no-speech'] ?? null)
     } catch (err) {
       if (!current()) return
-      const code = err instanceof Error ? err.message : ''
+      const detail = err instanceof Error ? err.message : String(err)
+      // Shows up in Xcode's console ("⚡️ [warn]"), so a failure on a real iPad can be diagnosed.
+      console.warn('Voice note transcription failed:', detail)
       setSpeechNote(
-        NATIVE_NOTES[code] ??
+        NATIVE_NOTES[detail] ??
           "This note couldn't be transcribed. Your recording is kept; type the gist below if you like.",
       )
     } finally {
@@ -241,7 +243,9 @@ export function useRecorder(onFinalText: (text: string) => void) {
     }
     stream.current = s
     const chunks: Blob[] = []
-    const mr = new MediaRecorder(s)
+    // Apple's recognizer reads MP4 audio, and newer iPadOS can also record WebM, so ask for MP4.
+    const mp4 = nativeTranscriber() && MediaRecorder.isTypeSupported('audio/mp4')
+    const mr = new MediaRecorder(s, mp4 ? { mimeType: 'audio/mp4' } : undefined)
     recorder.current = mr
     mr.ondataavailable = (e) => {
       if (e.data.size > 0) chunks.push(e.data)
