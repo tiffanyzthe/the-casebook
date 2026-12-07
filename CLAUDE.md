@@ -30,7 +30,7 @@ Core loop: capture a clue in seconds (auto-stamped with the current chapter) →
 - Drag and drop outside the board (sorting columns, suspect lineup, timeline, in-tray to board): `@dnd-kit/core` + `@dnd-kit/sortable`, always with the touch-aware sensors from `src/lib/sensors.ts`. Never use HTML5 drag and drop (`draggable`, `dataTransfer`): iPad web views don't support it reliably.
 - Styling: plain CSS Modules + design tokens as CSS custom properties in `src/styles/tokens.css`. No Tailwind, no UI kit. At most **3 typefaces** (critique feedback).
 - Icons: use whatever the Figma style guide uses. If it's unclear, use `lucide-react` and log it in DECISIONS.md.
-- Voice: `MediaRecorder` API. Photos: `<input type="file" accept="image/*">` plus drag-drop. Live transcription (Web Speech API) is an add-on that isn't available inside the iOS app; the recording is always kept and the transcript stays editable.
+- Voice: `MediaRecorder` API. Photos: `<input type="file" accept="image/*">` plus drag-drop. Transcription: in the iPad app the recording is handed to Apple's speech recognizer when it stops (`ios/App/App/Transcriber.swift`); in a browser, the Web Speech API transcribes live. The recording is always kept and the transcript stays editable.
 - Tests: `vitest` for store logic (especially the spoiler filter). Playwright for smoke tests of the main scenario: the `ipad` project (WebKit, iPad Pro 11 landscape, touch) is the real target; the `chromium` project at the same size is a second check and runs the touch-drag tests.
 - ESLint + Prettier (format on save keeps diffs between teammates small).
 
@@ -47,7 +47,6 @@ src/
     cast/         Trait-first character cards, relationships, linked clues
     theories/     Suspect lineup (drag rank), theories, MMO, Make Your Case, devil's advocate
     recap/        Spoiler-safe "Previously on" recap
-    club/         Club sharing / meeting mode (scope TBD, see SPEC)
     styleguide/   /styleguide route: the "Hello styles" requirement
   store/          zustand store, types.ts, selectors.ts, seed/
   lib/            media (IndexedDB), time helpers, ids
@@ -68,7 +67,7 @@ Every view reads from the same store, so an edit in one place shows up everywher
 - Deleting a clue or character must cascade cleanly: remove its board nodes and connections, and drop it from theories. Never leave orphan references.
 
 ### Spoiler safety
-All spoiler logic goes through ONE selector, `selectVisibleEvidence(caseId, uptoChapter)` in `selectors.ts`, with unit tests. Recap and club sharing must use it. A clue from a chapter after the one selected must never show up in those views.
+All spoiler logic goes through ONE selector, `selectVisibleEvidence(caseId, uptoChapter)` in `selectors.ts`, with unit tests. Recap must use it. A clue from a chapter after the one selected must never show up in those views.
 
 ## Seed data (realistic user data)
 - Case 1 (main demo): Agatha Christie, *The Mysterious Affair at Styles* (1920, public domain in the US). The reader is partway through the book. Seed about 25–35 clues spread across the chapters read so far, in all three categories plus a few still in the inbox, plus 8–10 characters with trait headlines and relationships, a half-built board, timeline items for the night of the murder, a ranked lineup, and two competing theories.
@@ -86,7 +85,7 @@ All spoiler logic goes through ONE selector, `selectVisibleEvidence(caseId, upto
 - Before saying a task is done: run `npm run typecheck && npm run lint && npm test`, then open the page at 1194×834 in WebKit (Playwright's `ipad` project, or the iOS simulator) and check there are no console errors and nothing scrolls sideways.
 
 ## Git workflow (3 teammates)
-- `main` is always demo-able and auto-deploys. Work on `feat/<area>` branches and merge through small PRs.
+- `main` is always demo-able. Work on `feat/<area>` branches and merge through small PRs.
 - Pull `main` before starting a session. Commit in small, descriptive steps.
 - Don't reformat files outside the task, since that causes merge conflicts.
 

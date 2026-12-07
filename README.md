@@ -102,7 +102,7 @@ This app's code was written with **Claude Code** (Anthropic's Claude), directed 
 
 - Every file Claude Code created or substantially rewrote starts with a header comment: `AI-assisted: generated with Claude Code (Claude), reviewed by <teammate>. See README "AI use".` JSON files can't hold comments, so config files such as `package.json` and `tsconfig*.json` are covered by this note instead.
 - Commits made with Claude Code carry a `Co-Authored-By: Claude` trailer.
-- The prompts we gave Claude Code are logged in [`docs/AI_PROMPTS.md`](docs/AI_PROMPTS.md).
+- The prompts we gave Claude Code, each labelled with what it was used for, are listed in our synopsis document.
 - The design (Figma Hi-Fi 2 frames, features and flows) is the team's own work. Where a frame didn't specify something (an empty state, a pop-up nobody drew), Claude Code made the most minimal choice in the existing style and logged it in [`docs/DECISIONS.md`](docs/DECISIONS.md) for the team to review.
 - No AI runs inside the app. "Make your case", the devil's advocate prompt and the recap are deterministic.
 

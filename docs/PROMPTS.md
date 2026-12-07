@@ -2,7 +2,7 @@
 
 Paste these in order. Run **one prompt per session**, and type `/clear` between features so context stays fresh.
 Start big prompts in **Plan mode** (press Shift+Tab until it says "plan mode"), read the plan, then approve it.
-Log any prompt you change in `docs/AI_PROMPTS.md`. The synopsis needs AI credit.
+Log any prompt you change in `docs/AI_PROMPTS.md` (kept out of git; it feeds the synopsis, which must list every AI prompt with what it was used for).
 
 ---
 

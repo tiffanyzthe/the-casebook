@@ -26,7 +26,7 @@ PNG exports of every frame also live in `design/hifi/` as a fallback.
 | The Book (e-book reader) | [164:810](https://www.figma.com/design/y22hxb6OS1nPPtvOdAFvU9/A5-Murder-Mystery-Evidence?node-id=164-810) | `design/hifi/11_The book.png` | "I. The Book" tab: an in-app reader for the current chapter (page X of Y) with highlights colour-coded fact / testimony / hunch, a selection toolbar (Highlight / Add a note / Clip as evidence → file as fact / testimony / conjecture, with said-by and page), margin notes, clips from this chapter, and a "Linked e-book" panel (EPUB "synced from your e-book library", "Change the source"). **Team to decide:** built as an in-app reader using the public-domain Project Gutenberg texts. |
 | Style guide ("Editorial system") | [94:1418](https://www.figma.com/design/y22hxb6OS1nPPtvOdAFvU9/A5-Murder-Mystery-Evidence?node-id=94-1418) | (no PNG export) | Type styles (Playfair Display, Newsreader, Courier Prime), colour variables, Button, Stamp, Portrait, Clipping states, Running head, paper grain. Built as `/styleguide` (R2). |
 
-No frame in Figma yet for: **Club / Share** (only the Home club card and the "Share with the club" button on Theories). Built as a minimal page; see `docs/DECISIONS.md`.
+No frame in Figma for: **Club / Share** (only the Home club card and the "Share with the club" button on Theories). A minimal club page was built, then removed on 2026-12-02 together with the Home club card and "Share with the club"; see `docs/DECISIONS.md` › Demo-day simplification.
 
 ## Hi-fi critique feedback (must be visibly addressed)
 1. People thought it was a game → make the purpose obvious: tracking evidence while reading a mystery (onboarding line, labels, copy).
@@ -46,7 +46,7 @@ No frame in Figma yet for: **Club / Share** (only the Home club card and the "Sh
 | Motive/psychology matter | Means / Motive / Opportunity per suspect |
 | Known vs. suspected is fuzzy; narrator bias | Fact / Testimony / Conjecture ledger, "said by", narrator flag |
 | Theories evolve; tunnel vision | Drag-rank lineup, multiple theories, Make Your Case + unexplained clues, devil's advocate |
-| Mysteries are social; book clubs read in chunks | Chapter-locked club sharing, meeting mode |
+| Mysteries are social; book clubs read in chunks | Spoiler-safe Recap to read before a club meeting (chapter-locked club sharing and meeting mode were built, then cut on 2026-12-02) |
 | Games "hold on to your evidence" | Board and in-tray hold everything for you |
 
 ## Technical requirements (approved list) with acceptance checks
@@ -104,10 +104,10 @@ Each check is something a TA should be able to do in the running app.
 - [ ] The devil's advocate prompt ("What would have to be true for your #2 to be guilty?") uses the reader's own #2 suspect and never hints at the answer.
 
 ## Open decisions (the team decides; Claude doesn't)
-- **E-book integration**: DECIDED (2026-11-28). Build frame 11 as an in-app reader using the Project Gutenberg texts of *Styles* and *Hound*; other cases can load a plain `.txt` file. No EPUB. Original options were: (a) cut it; (b) "Import highlight": paste a passage plus a location, which becomes a clue with that chapter.
-- **Book club sharing**: DECIDED (2026-11-28): option (a), pre-loaded club members plus meeting mode. Original note (tentative requirement): If "Share with the club" or "Locked at Chapter X" stays in the UI, it must work. Options: (a) seeded club members whose shared lineups unlock only when your chapter reaches theirs, plus meeting mode side by side (hardcoded, which the brief allows if it's indistinguishable from a real backend); (b) real sharing between two browsers using Supabase. Option (b) means bringing two laptops to the demo.
+- **E-book integration**: DECIDED (2026-11-28). Build frame 11 as an in-app reader using the Project Gutenberg texts of *Styles* and *Hound*; other cases can load a plain `.txt` file. No EPUB. Simplified on 2026-12-02 to a plain reader (chapter picker, page turns); highlighting and clipping from the text were removed. Original options were: (a) cut it; (b) "Import highlight": paste a passage plus a location, which becomes a clue with that chapter.
+- **Book club sharing**: DECIDED (2026-11-28): option (a), pre-loaded club members plus meeting mode. Original note (tentative requirement): If "Share with the club" or "Locked at Chapter X" stays in the UI, it must work. Options: (a) seeded club members whose shared lineups unlock only when your chapter reaches theirs, plus meeting mode side by side (hardcoded, which the brief allows if it's indistinguishable from a real backend); (b) real sharing between two browsers using Supabase. Option (b) means bringing two laptops to the demo. **Later cut (2026-12-02):** the club page, meeting mode and "Share with the club" were removed to simplify the app for the demo; club data stays in the store.
 - **Suspicion replay** (post-reveal animation): stretch goal only.
-- **Voice transcription**: DECIDED (2026-11-28): in, using Chrome's Web Speech API live while recording. If it is unavailable or fails, the audio is kept and the transcript stays empty and editable.
+- **Voice transcription**: DECIDED (2026-11-28): in, using Chrome's Web Speech API live while recording. If it is unavailable or fails, the audio is kept and the transcript stays empty and editable. **Updated (2026-12-01) for the iPad app:** Web Speech isn't available there, so the recording is transcribed by Apple's speech recognizer when you press Stop (on-device when supported).
 
 ## Main narrative scenario (what the demo walks through)
 1. Charlotte opens The Casebook and sees her bookshelf. She resumes *Styles* at Chapter 6.
@@ -116,4 +116,4 @@ Each check is something a TA should be able to do in the running app.
 4. On the board she drags it in and connects it to the husband with the label "argued with", marked suspected.
 5. On the timeline she checks who was where at 9:30 p.m. and sees an alibi overlap shaded.
 6. In Theories she moves the husband below the companion, raises confidence, and runs Make Your Case, which lists two unexplained clues.
-7. Before book club she opens Recap at Chapter 6 (nothing from later chapters), then shares her lineup.
+7. Before book club she opens Recap at Chapter 6 (nothing from later chapters).

@@ -10,3 +10,6 @@ playwright-report/
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Prompt log for the synopsis (kept local)
+docs/AI_PROMPTS.md
