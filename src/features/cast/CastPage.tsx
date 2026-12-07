@@ -4,7 +4,6 @@
 import { useMemo, useState } from 'react'
 import { useCaseUi } from '../../app/caseUi'
 import { Button } from '../../components/Button'
-import { Choice } from '../../components/Choice'
 import { EmptyState } from '../../components/EmptyState'
 import { Search } from '../../components/icons'
 import { Portrait } from '../../components/Portrait'
@@ -17,10 +16,6 @@ import { CharacterDetail } from './CharacterDetail'
 import { NEW_CHARACTER } from './CharacterEditor'
 import s from './Cast.module.css'
 
-type Filter = 'all' | 'suspects' | 'witnesses' | 'key'
-type Order = 'role' | 'first' | 'notes'
-
-const isKey = (p: Character) => p.role === 'victim' || p.role === 'other'
 const NONE: string[] = []
 
 export function CastPage() {
@@ -29,8 +24,6 @@ export function CastPage() {
   const cast = useCaseCharacters(c.id)
   const evidence = useStore((st) => st.evidence)
   const lineup = useStore((st) => st.lineups[c.id]?.rankedSuspectIds ?? NONE)
-  const [filter, setFilter] = useState<Filter>('all')
-  const [order, setOrder] = useState<Order>('role')
   const [query, setQuery] = useState('')
   const [openId, setOpenId] = useState<string | null>(null)
 
@@ -48,24 +41,10 @@ export function CastPage() {
   const roleOrder = (p: Character) =>
     p.role === 'suspect' ? 0 : p.role === 'witness' ? 1 : p.role === 'victim' ? 2 : 3
   const q = query.trim().toLowerCase()
+  // Grouped by role: suspects (in lineup order), then witnesses, the victim and others.
   const shown = cast
-    .filter((p) =>
-      filter === 'all'
-        ? true
-        : filter === 'suspects'
-          ? p.role === 'suspect'
-          : filter === 'witnesses'
-            ? p.role === 'witness'
-            : isKey(p),
-    )
     .filter((p) => !q || `${p.name} ${p.trait} ${p.notes}`.toLowerCase().includes(q))
     .sort((a, b) => {
-      if (order === 'first') return a.firstChapter - b.firstChapter || a.name.localeCompare(b.name)
-      if (order === 'notes')
-        return (
-          (notesFor.get(b.id)?.length ?? 0) - (notesFor.get(a.id)?.length ?? 0) ||
-          a.name.localeCompare(b.name)
-        )
       const r = roleOrder(a) - roleOrder(b)
       if (r) return r
       if (a.role === 'suspect') return rank(a) - rank(b)
@@ -95,39 +74,6 @@ export function CastPage() {
           </label>
           <Button onClick={() => ui.openCharacter(NEW_CHARACTER)}>+ Enter a new person</Button>
         </div>
-      </div>
-
-      <div className={s.bar}>
-        <Choice
-          label="Show"
-          value={filter}
-          onChange={setFilter}
-          options={[
-            { value: 'all', label: 'All', count: cast.length },
-            {
-              value: 'suspects',
-              label: 'Suspects',
-              count: cast.filter((p) => p.role === 'suspect').length,
-            },
-            {
-              value: 'witnesses',
-              label: 'Witnesses',
-              count: cast.filter((p) => p.role === 'witness').length,
-            },
-            { value: 'key', label: 'Key figures', count: cast.filter(isKey).length },
-          ]}
-        />
-        <Choice
-          label="Order"
-          size="s"
-          value={order}
-          onChange={setOrder}
-          options={[
-            { value: 'role', label: 'Role' },
-            { value: 'first', label: 'First seen' },
-            { value: 'notes', label: 'Notes' },
-          ]}
-        />
       </div>
 
       {cast.length === 0 ? (

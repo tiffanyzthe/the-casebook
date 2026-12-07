@@ -3,14 +3,18 @@
 // after a recording stops, Quick Capture hands the audio to Apple's speech recognizer here:
 //   window.webkit.messageHandlers.transcriber.postMessage({ audio: <base64>, type, language })
 // resolves to { text } or rejects with one of: bad-request, unsupported-format, not-allowed,
-// unavailable, failed. It's a plain WebKit message handler rather than a Capacitor plugin, so
-// it builds with Xcode 15.2 (Capacitor 8 hides some plugin APIs from older Swift compilers).
+// unavailable, "failed: <reason>". It's a plain WebKit message handler rather than a Capacitor
+// plugin, so it builds with Xcode 15.2 (Capacitor 8 hides some plugin APIs from older compilers).
 import Capacitor
 import Speech
 import UIKit
 import WebKit
 
 class CasebookViewController: CAPBridgeViewController {
+    // The frames are drawn at the full 1194×834 with no status bar; hiding it gives every screen
+    // its 24px back, so screens fit without scrolling.
+    override var prefersStatusBarHidden: Bool { true }
+
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
         webView?.configuration.userContentController.addScriptMessageHandler(
@@ -76,18 +80,30 @@ final class Transcriber: NSObject, WKScriptMessageHandlerWithReply {
             finish(nil, "unavailable")
             return
         }
-        let request = SFSpeechURLRecognitionRequest(url: file)
-        request.shouldReportPartialResults = false
-        // On-device when the iPad supports it: works offline and the audio stays on the iPad.
-        if recognizer.supportsOnDeviceRecognition { request.requiresOnDeviceRecognition = true }
-        tasks[id] = recognizer.recognitionTask(with: request) { result, error in
-            if let result, result.isFinal {
-                finish(result.bestTranscription.formattedString, nil)
-            } else if let error {
-                // 203 (server) and 1110 (on-device) mean "no speech detected": an empty transcript.
-                let code = (error as NSError).code
-                finish(code == 203 || code == 1110 ? "" : nil, code == 203 || code == 1110 ? nil : "failed")
+        // On-device first when the iPad says it can (offline, audio stays on the iPad). If that
+        // fails (say its speech model isn't downloaded), try once more with Apple's servers.
+        func attempt(onDevice: Bool) {
+            let request = SFSpeechURLRecognitionRequest(url: file)
+            request.shouldReportPartialResults = false
+            request.requiresOnDeviceRecognition = onDevice
+            tasks[id] = recognizer.recognitionTask(with: request) { result, error in
+                if let result, result.isFinal {
+                    finish(result.bestTranscription.formattedString, nil)
+                } else if let error = error as NSError? {
+                    // 203 (server) and 1110 (on-device) mean "no speech detected": an empty transcript.
+                    if error.code == 203 || error.code == 1110 {
+                        finish("", nil)
+                    } else if onDevice {
+                        DispatchQueue.main.async { attempt(onDevice: false) }
+                    } else {
+                        // Shown in Xcode's console, so a failure on a real iPad can be diagnosed.
+                        let detail = "\(error.domain) \(error.code): \(error.localizedDescription)"
+                        print("⚡️  Transcriber failed: \(detail)")
+                        finish(nil, "failed: \(detail)")
+                    }
+                }
             }
         }
+        attempt(onDevice: recognizer.supportsOnDeviceRecognition)
     }
 }

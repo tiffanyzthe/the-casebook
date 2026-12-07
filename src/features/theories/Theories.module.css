@@ -2,6 +2,11 @@
 /* Sizes are frame 10's, drawn at the iPad's own 1194×834. */
 .page {
   padding-top: 14px;
+  /* Fits the screen: the head keeps its size; the lineup and the theories each scroll in their
+     own column below it. */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 .head {
   display: flex;
@@ -46,8 +51,11 @@
 .body {
   display: grid;
   grid-template-columns: 220px 1px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 24px;
   padding-top: 14px;
+  flex: 1;
+  min-height: 0;
 }
 .body::before {
   content: '';
@@ -61,6 +69,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
 }
 .lineupTitle {
   font-family: var(--font-body);
@@ -224,6 +234,11 @@
   grid-column: 3;
   grid-row: 1;
   min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  /* Room inside the scroller for the cards' shadows. */
+  margin: 0 -6px;
+  padding: 2px 6px 12px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -669,4 +684,32 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+/* More than two theories: a small "Theories 1–2 of 3" row with ‹ › so the sideways scroll is
+   visible (frame 10 only draws two). */
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--ink-brown);
+}
+.pager span {
+  margin-right: 4px;
+}
+.pagerBtn {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--rule-light);
+  background: none;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink-black);
+}
+.pagerBtn:disabled {
+  opacity: 0.3;
 }

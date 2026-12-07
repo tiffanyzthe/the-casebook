@@ -1,4 +1,18 @@
 /* AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use". */
+
+/* A case: the running head and tabs stay put, and the screen below fills exactly the rest. */
+.caseShell {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
 .chapter {
   display: inline-flex;
   align-items: baseline;

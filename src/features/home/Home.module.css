@@ -81,6 +81,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  margin-left: auto;
 }
 .search {
   display: inline-flex;
@@ -98,12 +99,31 @@
 .searchInput:focus-visible {
   outline: none;
 }
+/* Fits the screen: the masthead and bar keep their size; the three columns fill the rest and
+   each scrolls on its own if it runs long. */
+.page {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+.page > * {
+  flex: none;
+}
+.page > .columns {
+  flex: 1;
+  min-height: 0;
+}
+.columns > * {
+  min-height: 0;
+  overflow-y: auto;
+}
 .columns {
+  grid-template-rows: minmax(0, 1fr);
   display: grid;
   /* Frame 01 at 1194px: lead 548 + 24, a rule, 24 + 262 + 24, a rule, 24 + the notices. */
   grid-template-columns: minmax(0, 573fr) minmax(0, 311fr) minmax(0, 214fr);
   gap: 0;
-  padding-top: 20px;
+  padding-top: 16px;
 }
 .lead {
   display: flex;

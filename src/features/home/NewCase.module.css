@@ -21,13 +21,31 @@
   line-height: 17px;
   color: var(--ink-brown);
 }
+/* Fits the screen: the back link keeps its size; the form and the preview fill the rest, and the
+   form scrolls on its own if it runs long. */
+.page {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+.page > * {
+  flex: none;
+}
+.page > .layout {
+  flex: 1;
+  min-height: 0;
+}
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-rows: minmax(0, 1fr);
   column-gap: 36px;
   align-items: stretch;
   padding-top: 27px;
-  min-height: calc(100dvh - 60px);
+}
+.layout > * {
+  min-height: 0;
+  overflow-y: auto;
 }
 .form {
   display: flex;

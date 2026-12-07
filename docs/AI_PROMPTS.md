@@ -95,3 +95,17 @@ After asking "what else is left to make this application fully functional?", Cla
 ```
 Fix both
 ```
+
+## 2026-12-02 · Voice transcripts on a real iPad (Hemosoo)
+
+Testing on a real iPad, every voice note said it couldn't be transcribed. The prompt was:
+
+```
+Also the voice note says This note couldn't be transcribed. Your recording is kept. Type the gist below if you like. I don't think the transcription is working..
+```
+
+Claude Code made on-device recognition fall back to Apple's servers, asked the recorder for MP4 audio, and logged the exact error to Xcode's console. Checked on the iOS 27.2 simulator (it records MP4 by default) and then on the iPad, where it transcribed.
+
+## 2026-12-02 · Fit the iPad and simplify for the demo (Hemosoo)
+
+Testing on a real iPad: "Why do we have to scroll down that's super chopped. Can you edit so all things fit on the screen at all times", then a list of board and Book problems ("I don't think we need 3 different boards", "the book in line highlighting then clip as evidence doesn't work", "need a way to edit cards on the board itself"), then "there are too many 'possible' features in my opinion. Is it possible to simplify to like 80% of features". Hemosoo picked what to remove from a list of extras that aren't spec checks (book club, lineup replay, sort/filter controls, paper extras) and chose a plain reader for The Book. See DECISIONS › Demo-day simplification.

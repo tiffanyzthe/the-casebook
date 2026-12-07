@@ -15,7 +15,6 @@ const ROUTES = [
   `/case/${CASE}/timeline/at/1290`,
   `/case/${CASE}/theories`,
   `/case/${CASE}/recap`,
-  `/case/${CASE}/club`,
 ]
 // iPad Pro 11" and iPad Air, in landscape.
 const SIZES = [

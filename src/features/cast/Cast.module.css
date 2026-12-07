@@ -1,6 +1,14 @@
 /* AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use". */
 .page {
   padding-top: 20px;
+  /* Fits the screen: the head and filters keep their size, the card grid scrolls between them
+     and "+ Enter a new person", which stays in view. */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.page > * {
+  flex: none;
 }
 .head {
   display: flex;
@@ -56,10 +64,17 @@
   padding: 10px 0;
   border-bottom: 1px solid var(--rule-light);
 }
+.page > .grid {
+  flex: 1;
+  min-height: 0;
+}
 .grid {
   list-style: none;
-  margin: 0;
-  padding: 0;
+  overflow-y: auto;
+  align-content: start;
+  /* Room inside the scroller for the cards' shadows and tilted stamps. */
+  margin: 0 -6px;
+  padding: 4px 6px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

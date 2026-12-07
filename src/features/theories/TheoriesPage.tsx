@@ -1,7 +1,7 @@
 // AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
 // Hypotheses (frame 10): rank suspects by dragging, test each theory against the evidence
 // (what it accounts for, what it leaves unexplained), set confidence, hear the devil's advocate,
-// replay the lineup by chapter, and share it with the club. Deterministic; no AI.
+// all deterministic; no AI.
 import { closestCenter, DndContext, type DragEndEvent } from '@dnd-kit/core'
 import {
   arrayMove,
@@ -11,7 +11,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useShallow } from 'zustand/react/shallow'
 import { Button } from '../../components/Button'
@@ -29,25 +29,12 @@ import {
 } from '../../store/selectors'
 import { useStore } from '../../store/store'
 import type { Case, Character, Theory } from '../../store/types'
-import { ReplayLineup } from './ReplayLineup'
 import { TheoryEditor } from './TheoryEditor'
 import s from './Theories.module.css'
 
 const NONE: string[] = []
 
-function LineupItem({
-  p,
-  rank,
-  caseId,
-  onMove,
-  count,
-}: {
-  p: Character
-  rank: number
-  caseId: string
-  onMove: (dir: -1 | 1) => void
-  count: number
-}) {
+function LineupItem({ p, rank, caseId }: { p: Character; rank: number; caseId: string }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: p.id,
   })
@@ -65,26 +52,6 @@ function LineupItem({
         <span className={s.itemTrait}>{p.trait}</span>
       </span>
       <span className={s.handles}>
-        <span className={s.moveBtns}>
-          <button
-            type="button"
-            className={cx(s.moveBtn, 'tap-target')}
-            onClick={() => onMove(-1)}
-            disabled={rank === 1}
-            aria-label={`Move ${p.name} up`}
-          >
-            ▲
-          </button>
-          <button
-            type="button"
-            className={cx(s.moveBtn, 'tap-target')}
-            onClick={() => onMove(1)}
-            disabled={rank === count}
-            aria-label={`Move ${p.name} down`}
-          >
-            ▼
-          </button>
-        </span>
         <button
           type="button"
           className={s.grip}
@@ -120,19 +87,34 @@ function Theories({ c }: { c: Case }) {
   const people = useStore((st) => st.characters)
   const ranked = useStore((st) => st.lineups[c.id]?.rankedSuspectIds ?? NONE)
   const theories = useStore(useShallow(selectCaseTheories(c.id)))
-  const club = useStore((st) => st.clubs[c.id])
+  const rankOf = (id: string) => (ranked.includes(id) ? ranked.indexOf(id) : Infinity)
+  // Two theories show at a time; more scroll sideways. Track where we are for the ‹ › indicator.
+  const cols = useRef<HTMLDivElement>(null)
+  const [pos, setPos] = useState({ at: 0, max: 0, step: 1 })
+  useEffect(() => {
+    const el = cols.current
+    if (!el) return
+    const read = () =>
+      setPos({
+        at: el.scrollLeft,
+        max: el.scrollWidth - el.clientWidth,
+        step: (el.clientWidth + 24) / 2,
+      })
+    read()
+    el.addEventListener('scroll', read, { passive: true })
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(read)
+    ro?.observe(el)
+    return () => {
+      el.removeEventListener('scroll', read)
+      ro?.disconnect()
+    }
+  }, [theories.length])
+  const firstShown = Math.round(pos.at / pos.step) + 1
   const reorder = useStore((st) => st.reorderLineup)
   const addTheory = useStore((st) => st.addTheory)
-  const shareLineup = useStore((st) => st.shareLineup)
   const [editing, setEditing] = useState<{ id: string; view: 'revise' | 'case' } | null>(null)
-  const [replay, setReplay] = useState(false)
   const sensors = useDragSensors({ coordinateGetter: sortableKeyboardCoordinates })
   const suspects = ranked.map((id) => people[id]).filter((p): p is Character => !!p)
-  // "Shared ✓" only while what the club sees is still your lineup at this chapter.
-  const sharedNow =
-    !!club?.myShare &&
-    club.myShare.chapter === c.currentChapter &&
-    club.myShare.rankedSuspectIds.join() === suspects.map((p) => p.id).join()
   const allSuspects = Object.values(people).filter((p) => p.caseId === c.id && p.role === 'suspect')
 
   const onDragEnd = (e: DragEndEvent) => {
@@ -140,11 +122,6 @@ function Theories({ c }: { c: Case }) {
     const from = ranked.indexOf(String(e.active.id))
     const to = ranked.indexOf(String(e.over.id))
     reorder(c.id, arrayMove(ranked, from, to))
-  }
-  const move = (i: number, dir: -1 | 1) => {
-    const j = i + dir
-    if (j < 0 || j >= ranked.length) return
-    reorder(c.id, arrayMove(ranked, i, j))
   }
   const draft = (suspectId: string) => {
     const id = addTheory(c.id, suspectId)
@@ -191,42 +168,13 @@ function Theories({ c }: { c: Case }) {
               <SortableContext items={ranked} strategy={verticalListSortingStrategy}>
                 <ol className={s.list}>
                   {suspects.map((p, i) => (
-                    <LineupItem
-                      key={p.id}
-                      p={p}
-                      rank={i + 1}
-                      caseId={c.id}
-                      onMove={(d) => move(i, d)}
-                      count={suspects.length}
-                    />
+                    <LineupItem key={p.id} p={p} rank={i + 1} caseId={c.id} />
                   ))}
                 </ol>
               </SortableContext>
             </DndContext>
           )}
           <p className={s.caption}>Filled: you hold evidence for it.</p>
-          <div className={s.lineupFoot}>
-            <Button variant="link" onClick={() => setReplay(true)}>
-              Replay my lineup, chapter by chapter
-            </Button>
-            {club && (
-              <>
-                <Button onClick={() => shareLineup(c.id)} disabled={suspects.length === 0}>
-                  {sharedNow ? 'Shared with the club ✓' : 'Share with the club'}
-                </Button>
-                <p className={s.caption}>
-                  {club.myShare ? (
-                    <>
-                      Shared, locked at {c.chapterLabel} {toRoman(club.myShare.chapter)} for club
-                      members. <Link to={`/case/${c.id}/club`}>See the club →</Link>
-                    </>
-                  ) : (
-                    `Locked at ${c.chapterLabel} ${toRoman(c.currentChapter)} for club members`
-                  )}
-                </p>
-              </>
-            )}
-          </div>
         </aside>
 
         <div className={s.theories}>
@@ -249,17 +197,49 @@ function Theories({ c }: { c: Case }) {
               suspect you take seriously.
             </EmptyState>
           ) : (
-            <div className={s.columns}>
-              {theories.map((t) => (
-                <TheoryColumn
-                  key={t.id}
-                  t={t}
-                  c={c}
-                  onRevise={() => setEditing({ id: t.id, view: 'revise' })}
-                  onMakeCase={() => setEditing({ id: t.id, view: 'case' })}
-                />
-              ))}
-            </div>
+            <>
+              {pos.max > 1 && (
+                <div className={s.pager}>
+                  <span>
+                    Theories {firstShown}–{Math.min(theories.length, firstShown + 1)} of{' '}
+                    {theories.length} · swipe for more
+                  </span>
+                  <button
+                    type="button"
+                    className={cx(s.pagerBtn, 'tap-target')}
+                    aria-label="Previous theories"
+                    disabled={pos.at <= 1}
+                    onClick={() => cols.current?.scrollBy({ left: -pos.step, behavior: 'smooth' })}
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    className={cx(s.pagerBtn, 'tap-target')}
+                    aria-label="Next theories"
+                    disabled={pos.at >= pos.max - 1}
+                    onClick={() => cols.current?.scrollBy({ left: pos.step, behavior: 'smooth' })}
+                  >
+                    ›
+                  </button>
+                </div>
+              )}
+              <div className={s.columns} ref={cols}>
+                {/* In lineup order, so re-ranking suspects moves their theories too. */}
+                {[...theories]
+                  .sort((x, y) => rankOf(x.suspectId) - rankOf(y.suspectId))
+                  .map((t) => (
+                    <TheoryColumn
+                      key={t.id}
+                      t={t}
+                      rank={ranked.indexOf(t.suspectId) + 1}
+                      c={c}
+                      onRevise={() => setEditing({ id: t.id, view: 'revise' })}
+                      onMakeCase={() => setEditing({ id: t.id, view: 'case' })}
+                    />
+                  ))}
+              </div>
+            </>
           )}
           <DevilsAdvocate c={c} suspect={suspects[1]} />
         </div>
@@ -269,18 +249,19 @@ function Theories({ c }: { c: Case }) {
         initialView={editing?.view ?? 'revise'}
         onClose={() => setEditing(null)}
       />
-      <ReplayLineup caseId={c.id} open={replay} onClose={() => setReplay(false)} />
     </div>
   )
 }
 
 function TheoryColumn({
   t,
+  rank,
   c,
   onRevise,
   onMakeCase,
 }: {
   t: Theory
+  rank: number
   c: Case
   onRevise: () => void
   onMakeCase: () => void
@@ -296,6 +277,7 @@ function TheoryColumn({
   const short = c.chapterLabel === 'Episode' ? 'Ep.' : 'Ch.'
   return (
     <article className={s.theory} aria-label={`Theory: ${suspect?.name ?? 'unknown'}`}>
+      <p className={s.listH}>{rank > 0 ? `No. ${rank} in your lineup` : 'Not in your lineup'}</p>
       <h2 className={s.theoryName}>{suspect?.name ?? 'Someone'},</h2>
       <p className={s.theoryTrait}>{suspect?.trait}</p>
       <p className={s.argument}>

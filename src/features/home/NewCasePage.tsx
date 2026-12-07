@@ -82,7 +82,7 @@ export function NewCasePage() {
   }
 
   return (
-    <Page>
+    <Page className={s.page}>
       <div className={s.top}>
         <Link to="/" className={cx(s.back, 'tap-target')}>
           ← Return to the front page

@@ -106,12 +106,6 @@ test('switching cases resets each screen, and a refresh keeps what you picked', 
   await page.goto('/case/hound/recap')
   await expect(page.getByText(/Chapters I–IV, from your own notes/)).toBeVisible()
 
-  // Club: meeting mode survives a refresh.
-  await page.goto('/case/styles/club')
-  await page.getByRole('button', { name: 'Meeting mode' }).click()
-  await page.reload()
-  await expect(page.getByRole('button', { name: 'Leave meeting mode' })).toBeVisible()
-
   // Moment: the account you opened survives a refresh.
   await page.goto('/case/styles/timeline/at/1290')
   const entries = page
@@ -176,21 +170,5 @@ test('a long timeline title wraps, and a new case can mark and remove the time o
     .getByRole('button', { name: 'Remove it' })
     .click()
   await expect(page.getByRole('button', { name: 'mark the time of death' })).toBeVisible()
-  await noErrors(errors)
-})
-
-test('the club meeting never shows a suspect from beyond the slowest reader', async ({ page }) => {
-  const errors = watchErrors(page)
-  await page.goto('/case/styles/club?meeting=1')
-  // Opening a case saves the store, so the seed is in localStorage from here on.
-  await expect.poll(async () => (await savedState(page))?.clubs).toBeTruthy()
-  const state = await savedState(page)
-  const club = (state.clubs as Record<string, { members: { readTo: number }[] }>).styles
-  const safe = Math.min(6, ...(club?.members ?? []).map((m) => m.readTo))
-  const people = state.characters as Record<string, { name: string; firstChapter: number }>
-  const you = page.getByRole('heading', { name: 'You', exact: true }).locator('..')
-  for (const p of Object.values(people)) {
-    if (p.firstChapter > safe) await expect(you.getByText(p.name, { exact: true })).toHaveCount(0)
-  }
   await noErrors(errors)
 })

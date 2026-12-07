@@ -13,11 +13,10 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useCaseUi } from '../../app/caseUi'
 import { useDragSensors } from '../../lib/sensors'
 import { Button } from '../../components/Button'
-import { Choice } from '../../components/Choice'
 import { EmptyState } from '../../components/EmptyState'
 import { EvidenceClipping } from '../../components/EvidenceClipping'
 import { cx } from '../../lib/cx'
-import { orderEvidence, type EvidenceOrder } from '../../lib/sortEvidence'
+import { orderEvidence } from '../../lib/sortEvidence'
 import { useCaseEvidence, useCurrentCase } from '../../store/hooks'
 import { useStore } from '../../store/store'
 import type { Category, Evidence } from '../../store/types'
@@ -100,7 +99,6 @@ export function SortPage() {
   const evidence = useCaseEvidence(c.id)
   const people = useStore((st) => st.characters)
   const move = useStore((st) => st.moveEvidenceToCategory)
-  const [order, setOrder] = useState<EvidenceOrder>('chapter')
   const [dragId, setDragId] = useState<string | null>(null)
   const sensors = useDragSensors({
     keyboardCodes: { start: ['Space'], cancel: ['Escape'], end: ['Space'] },
@@ -108,9 +106,9 @@ export function SortPage() {
 
   const byCat = useMemo(() => {
     const out: Record<Category, Evidence[]> = { inbox: [], fact: [], testimony: [], conjecture: [] }
-    for (const e of orderEvidence(evidence, order, people)) out[e.category].push(e)
+    for (const e of orderEvidence(evidence, 'chapter', people)) out[e.category].push(e)
     return out
-  }, [evidence, order, people])
+  }, [evidence, people])
   const dragging = dragId ? evidence.find((e) => e.id === dragId) : undefined
 
   // The in-tray is one row that scrolls sideways, so a clipping you just captured can sit past
@@ -146,17 +144,6 @@ export function SortPage() {
             a column.
           </p>
         </div>
-        <Choice
-          label="Order"
-          size="s"
-          value={order}
-          onChange={setOrder}
-          options={[
-            { value: 'chapter', label: 'Chapter' },
-            { value: 'person', label: 'Person' },
-            { value: 'newest', label: 'Newest' },
-          ]}
-        />
       </div>
 
       <DndContext

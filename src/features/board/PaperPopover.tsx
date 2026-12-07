@@ -1,13 +1,13 @@
 // AI-assisted: generated with Claude Code (Claude), reviewed by: pending. See README "AI use".
-// "Make the board your own" (frame 04d): paper colour, pattern and thread colour. Changes
+// "Make the board your own" (frame 04d): the paper colour (patterns and thread colours were cut
+// 2026-12-02 to keep the app simple; saved choices still apply). Changes
 // apply as you choose them; "Use this paper for every case" also sets the default.
 import type { RefObject } from 'react'
 import { Button } from '../../components/Button'
 import { Checkbox } from '../../components/Checkbox'
 import { Popover } from '../../components/Popover'
-import { ThreadLine } from '../../components/ThreadLine'
 import { cx } from '../../lib/cx'
-import { PAPERS, PATTERNS, THREADS } from '../../lib/paper'
+import { PAPERS } from '../../lib/paper'
 import { useStore } from '../../store/store'
 import type { Case } from '../../store/types'
 import s from './Board.module.css'
@@ -73,38 +73,6 @@ export function PaperPopover({
           >
             <span className={s.paperChip} style={{ background: p.colour }} />
             {p.name}
-          </button>
-        ))}
-      </div>
-      <p className={s.popLabel}>Pattern</p>
-      <div className={s.inline} role="radiogroup" aria-label="Pattern">
-        {PATTERNS.map((p, i) => (
-          <span key={p.id}>
-            {i > 0 && <span className={s.dot}> · </span>}
-            <button
-              type="button"
-              role="radio"
-              aria-checked={c.boardPattern === p.id}
-              className={cx(s.textOpt, c.boardPattern === p.id && s.textOptOn)}
-              onClick={() => apply({ boardPattern: p.id })}
-            >
-              {p.name}
-            </button>
-          </span>
-        ))}
-      </div>
-      <p className={s.popLabel}>Thread colour</p>
-      <div className={s.inline} role="radiogroup" aria-label="Thread colour">
-        {THREADS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="radio"
-            aria-checked={c.threadColour === t.id}
-            className={cx(s.textOpt, s.threadOpt, c.threadColour === t.id && s.textOptOn)}
-            onClick={() => apply({ threadColour: t.id })}
-          >
-            <ThreadLine certainty="confirmed" colour={t.colour} width={24} /> {t.name}
           </button>
         ))}
       </div>
